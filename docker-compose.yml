@@ -1,6 +1,6 @@
 services:
   php:
-    container_name: php-con
+    container_name: php-con-projstudio
     build:
       context: .
       dockerfile: Dockerfile
@@ -16,7 +16,7 @@ services:
       - app-network
 
   mysql:
-    container_name: mysql-con
+    container_name: mysql-con-projstudio
     image: mysql
     volumes:
       - ./database:/var/lib/mysql
@@ -29,12 +29,12 @@ services:
       - app-network
 
   phpmyadmin:
-    container_name: phpmyadmin-con
+    container_name: phpmyadmin-con-projstudio
     image: phpmyadmin
     depends_on:
       - mysql
     environment:
-      PMA_HOST: mysql-con
+      PMA_HOST: mysql
       PMA_USER: user
       PMA_PASSWORD: password
     ports:
