@@ -1,7 +1,7 @@
 <?php ob_start() ?>
 
 <?php
-render('Profil', true, [
+render('default', true, [
 	'title' => 'Cv teck',
 	'css' => 'cvteck',
 	'content' => ob_get_clean(),

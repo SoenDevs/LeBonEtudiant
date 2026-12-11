@@ -13,3 +13,8 @@ function render($path, $template = false, $data = [])
 		require "views/$path.php";
 	}
 }
+
+function genererMotDePasse()
+{
+	return bin2hex(random_bytes(5));
+}
