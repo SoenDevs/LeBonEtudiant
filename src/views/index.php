@@ -14,20 +14,26 @@
 	</div>
 </section>
 <section class="students">
-	<h1 class="manrope">L'actualité</h1>
-	<?php foreach ($projects as $project){ ?>
-    	<div class="student">
-    		<div class="student__img">
-       			<img src="../assets/<?= $project['image'] ?>" alt="">
-    		</div>
-    		<div class="student__infos">
-    			<h2 class="manrope"><?= $project['titre'] ?></h2>
-    			<p class="manrope"><?= $project['date_projet'] ?></p>
-    			<p class="manrope"><?= $project['accroche'] ?></p>
-    			<a class="manrope" href="<?= $project['lien_portfolio'] ?>">Lien Portfolio</a>
-    		</div>
-    	</div>
-    <?php } ?>
+	<h1 class="bricolage-grotesque">L'actualité</h1>
+	<?php foreach ($projects as $project) { ?>
+		<div class="student">
+			<div class="student__img">
+				<img src="../assets/<?= $project['image'] ?>" alt="">
+			</div>
+			<div class="student__infos">
+				<div>
+					<h2 class="manrope"><?= $project['titre'] ?></h2>
+					<div class="student__pfp">
+						<!-- faudra remplacer par les photos dans la db -->
+						<img src="../assets/img/handshake.jpg" alt="">
+					</div>
+				</div>
+				<p class="manrope"><?= $project['date_projet'] ?></p>
+				<p class="manrope"><?= $project['accroche'] ?></p>
+				<a class="manrope" href="<?= $project['lien_portfolio'] ?>">Lien Portfolio</a>
+			</div>
+		</div>
+	<?php } ?>
 </section>
 
 <?php

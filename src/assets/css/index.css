@@ -102,7 +102,7 @@
     height: 65%;
     width: 100%;
     border-radius: 20px 20px 0 0;
-    background-color: #1C4E6D;
+    background-color: var(--blue);
 }
 
 .student__img > img {
@@ -121,9 +121,29 @@
     gap: 0.5rem;
 }
 
-.student__infos h2 {
+.student__infos > div {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.student__infos > div > h2{
     font-size: 1rem;
     font-weight: 600;
+}
+
+.student__pfp {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    border: solid 2px var(--blue);
+}
+
+.student__pfp > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
 }
 
 .student__infos > p {
