@@ -107,6 +107,11 @@ class Etudiant extends Database
 		$this->id = (int) $value;
 	}
 
+	public function getId()
+	{
+		return $this->id;
+	}
+
 	public function getById()
 	{
 		$sql = $this->db->prepare("SELECT e.*, s.nom AS specialite_nom, s.couleur AS specialite_couleur FROM etudiant e JOIN specialite s ON e.specialite_id = s.id WHERE e.id = :id");
