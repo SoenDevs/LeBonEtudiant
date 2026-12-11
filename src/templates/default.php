@@ -13,12 +13,13 @@
 
 <body>
 	<main>
-	    <?php render("partials/header", true) ?>
+		<?php render("partials/header", true) ?>
+		<?php render("partials/flash", true) ?>
 		<?= $content ?>
 		<?php render("partials/footer", true) ?>
 	</main>
 
-	<script src="/assets/js/Script.js"></script>
+	<script src="/assets/js/script.js"></script>
 </body>
 
 </html>

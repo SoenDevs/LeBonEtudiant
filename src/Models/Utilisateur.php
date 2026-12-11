@@ -37,6 +37,14 @@ class Utilisateur extends Database
 		return $sql->fetch(PDO::FETCH_ASSOC);
 	}
 
+	public function getByEtudiantId()
+	{
+		$sql = $this->db->prepare('SELECT id, email, role, etudiant_id FROM utilisateur WHERE etudiant_id = :etudiant_id');
+		$sql->bindValue(':etudiant_id', $this->etudiant_id, PDO::PARAM_INT);
+		$sql->execute();
+		return $sql->fetch(PDO::FETCH_ASSOC);
+	}
+
 	public function setEmail($value)
 	{
 		$value = trim($value);

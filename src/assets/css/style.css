@@ -54,3 +54,19 @@ body {
     justify-content: space-around;
     align-items: center;
 }
+
+.header a {
+    transition: transform 0.2s;
+}
+
+.header a:active {
+    transform: scale(0.9);
+}
+
+.header a[aria-current="page"] {
+    transform: translateY(-4px);
+}
+
+.header a[aria-current="page"] [fill="#F4EBDD"] {
+    fill: var(--turquoise);
+}
