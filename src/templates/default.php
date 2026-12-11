@@ -17,6 +17,8 @@
 		<?= $content ?>
 		<?php render("partials/footer", true) ?>
 	</main>
+
+	<script src="assets/js/Script.js"></script>
 </body>
 
 </html>
