@@ -25,6 +25,14 @@ class Projet extends Database
 		$sql->execute();
 		return $sql->fetchAll(PDO::FETCH_ASSOC);
 	}
+	
+	public function getRandomProjects()
+	{
+        $sql = $this->db->prepare('SELECT * FROM projet ORDER BY RAND() LIMIT :limit');
+        $sql->bindValue(':limit', 3, PDO::PARAM_INT);
+        $sql->execute();
+        return $sql->fetchAll(PDO::FETCH_ASSOC);
+	}
 
 	public function setId($value)
 	{

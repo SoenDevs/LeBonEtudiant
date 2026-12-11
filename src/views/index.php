@@ -15,17 +15,19 @@
 </section>
 <section class="students">
 	<h1 class="manrope">L'actualité</h1>
-	<div class="student">
-		<div class="student__img">
-			<img src="../assets/img/SwitchNila.png" alt="">
-		</div>
-		<div class="student__infos">
-			<h2 class="manrope">Projet Blender : Switch</h2>
-			<p class="manrope">Oct - 2026</p>
-			<p class="manrope">Accroche</p>
-			<a class="manrope" href="https://pf.soendev.fr">Lien Portefolio</a>
-		</div>
-	</div>
+	<?php foreach ($projects as $project){ ?>
+    	<div class="student">
+    		<div class="student__img">
+       			<img src="../assets/<?= $project['image'] ?>" alt="">
+    		</div>
+    		<div class="student__infos">
+    			<h2 class="manrope"><?= $project['titre'] ?></h2>
+    			<p class="manrope"><?= $project['date_projet'] ?></p>
+    			<p class="manrope"><?= $project['accroche'] ?></p>
+    			<a class="manrope" href="<?= $project['lien_portfolio'] ?>">Lien Portfolio</a>
+    		</div>
+    	</div>
+    <?php } ?>
 </section>
 
 <?php
