@@ -1,0 +1,190 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Manrope:wght@200..800&display=swap');
+
+.manrope {
+    font-family: "Manrope", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.bricolage-grotesque {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 600;
+    font-style: normal;
+    font-variation-settings:
+        "wdth" 100;
+}
+
+:root {
+    --pink: #E02A88;
+    --white: #E5D4D4;
+    --turquoise: #50B9A8;
+    --blue: #1C4E6D;
+}
+
+.white {
+    color: white;
+}
+
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    height: 100vh;
+    width: 100%;
+}
+
+.header {
+    width: 100%;
+    height: 4rem;
+    background-color: var(--blue);
+    border-radius: 15px 15px 0 0;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.hero {
+    position: relative;
+    height: 30vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 1rem;
+    border-radius: 0 0 10px 10px;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5),
+            rgba(0, 0, 0, 0.5)),
+        url("../img/handshake.jpg");
+    background-position: center;
+    background-size: cover;
+}
+
+.hero>p {
+    width: 85%;
+    font-size: 2.5rem;
+    text-align: center;
+}
+
+.hero__logo {
+    position: absolute;
+    width: 42px;
+    height: 42px;
+    top: 5%;
+    left: 5%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 0.25rem;
+    background: var(--blue);
+}
+
+.hero__logo>p {
+    font-size: 5px;
+}
+
+.hero__actions {
+    width: 100%;
+    height: 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+}
+
+.hero__actions>div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero__cv {
+    width: 30%;
+    height: 100%;
+    color: var(--white);
+    border-radius: 5px;
+    background-color: var(--blue);
+}
+
+.hero__wizard {
+    box-sizing: border-box;
+    width: 30%;
+    height: 100%;
+    color: var(--white);
+    border-radius: 5px;
+    border: solid 2px var(--blue);
+}
+
+.students {
+    width: 100%;
+    height: 25rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.students > h1 {
+    align-self: start;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-left: 2rem;
+}
+
+.student {
+    box-sizing: border-box;
+    height: 85%;
+    width: 90%;
+    border-radius: 20px;
+    border: solid 2px var(--blue);
+    background-color: #F4EBDD;
+}
+
+.student__img {
+    height: 65%;
+    width: 100%;
+    border-radius: 20px 20px 0 0;
+    background-color: #1C4E6D;
+}
+
+.student__img > img {
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+    border-radius: 20px 20px 0 0;
+    position: 70% 50%;
+    
+}
+
+.student__infos {
+    width: 100%;
+    height: 100%;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.student__infos h2 {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.student__infos > p {
+    font-size: 0.75rem;
+}
+
+.student__infos > a {
+    font-size: 0.75rem;
+    text-decoration: none;
+    color: black;
+}
