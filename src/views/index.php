@@ -23,9 +23,14 @@
 			<div class="student__infos">
 				<div>
 					<h2 class="manrope"><?= $project['titre'] ?></h2>
-					<div class="student__pfp">
-						<!-- faudra remplacer par les photos dans la db -->
-						<img src="../assets/img/handshake.jpg" alt="">
+					<div class="student__pfps">
+						<?php foreach (explode(',', $project['photos'] ?? '') as $i => $photo) { ?>
+							<?php if ($i < 3) { ?>
+								<img class="student__pfp" src="../assets/<?= $photo ?>" alt="">
+							<?php } elseif ($i === 3) { ?>
+								<span class="student__pfp">+</span>
+							<?php } ?>
+						<?php } ?>
 					</div>
 				</div>
 				<p class="manrope"><?= $project['date_projet'] ?></p>
