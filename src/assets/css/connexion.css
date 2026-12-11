@@ -1,0 +1,51 @@
+.page {
+	max-width: 26rem;
+	margin: auto;
+	padding: 3rem 1rem 6rem;
+	color: var(--blue);
+}
+
+.page__title {
+	margin-bottom: 1rem;
+	font-size: 2rem;
+}
+
+.card {
+	padding: 1rem;
+	border: 2px solid var(--blue);
+	border-radius: 20px;
+	background: #F4EBDD;
+}
+
+.form,
+.field {
+	display: grid;
+	gap: 1rem;
+}
+
+.field {
+	gap: 0.3rem;
+	font-weight: 600;
+}
+
+.field input {
+	padding: 0.6rem;
+	border: 2px solid #DDD;
+	border-radius: 12px;
+	font: inherit;
+}
+
+.error {
+	color: var(--pink);
+	font-size: 0.85rem;
+}
+
+.btn {
+	padding: 0.7rem;
+	border: 0;
+	border-radius: 12px;
+	background: var(--pink);
+	color: white;
+	font: inherit;
+	cursor: pointer;
+}

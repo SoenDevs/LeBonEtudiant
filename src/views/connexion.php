@@ -1,35 +1,29 @@
 <?php ob_start() ?>
 
-<section class="admin admin--connexion">
-	<h1 class="bricolage-grotesque">Connexion</h1>
+<section class="page">
+	<h1 class="page__title bricolage-grotesque">Connexion</h1>
 
-	<form class="admin__form admin__form--connexion manrope" method="post" action="/connexion">
-		<?php if (isset($errors['global'])) { ?>
-			<p class="admin__error"><?= htmlspecialchars($errors['global']) ?></p>
-		<?php } ?>
+	<form class="card form manrope" method="post" action="/connexion">
+		<span class="error"><?= $errors['global'] ?? '' ?></span>
 
-		<label>Email
-			<input type="email" name="email" autocomplete="username" value="<?= htmlspecialchars($old['email'] ?? '') ?>" class="<?= isset($errors['email']) ? 'is-invalid' : '' ?>" required>
-			<?php if (isset($errors['email'])) { ?>
-				<span class="admin__error"><?= htmlspecialchars($errors['email']) ?></span>
-			<?php } ?>
+		<label class="field">Email
+			<input type="email" name="email" value="<?= htmlspecialchars($_POST['email'] ?? '') ?>" required>
+			<span class="error"><?= $errors['email'] ?? '' ?></span>
 		</label>
 
-		<label>Mot de passe
-			<input type="password" name="mot_de_passe" autocomplete="current-password" class="<?= isset($errors['mot_de_passe']) ? 'is-invalid' : '' ?>" required>
-			<?php if (isset($errors['mot_de_passe'])) { ?>
-				<span class="admin__error"><?= htmlspecialchars($errors['mot_de_passe']) ?></span>
-			<?php } ?>
+		<label class="field">Mot de passe
+			<input type="password" name="mot_de_passe" required>
+			<span class="error"><?= $errors['mot_de_passe'] ?? '' ?></span>
 		</label>
 
-		<button class="admin__btn admin__btn--primary" type="submit">Se connecter</button>
+		<button class="btn" type="submit">Se connecter</button>
 	</form>
 </section>
 
 <?php
 render('default', true, [
 	'title' => 'Connexion',
-	'css' => 'admin/admin',
+	'css' => 'connexion',
 	'content' => ob_get_clean(),
 ]);
 ?>
