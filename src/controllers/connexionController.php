@@ -5,9 +5,14 @@ $errors = [];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 	$user = new Models\Utilisateur();
-	remplir($user, ['email' => 'setEmail'], $errors);
 
-	if (($_POST['mot_de_passe'] ?? '') === '') $errors['mot_de_passe'] = 'Le mot de passe est obligatoire.';
+	try {
+		$user->setEmail($_POST['email']);
+	} catch (Exception $e) {
+		$errors['email'] = $e->getMessage();
+	}
+
+	if ($_POST['mot_de_passe'] === '') $errors['mot_de_passe'] = 'Le mot de passe est obligatoire.';
 
 	if (!$errors) {
 		$connecte = $user->login($_POST['mot_de_passe']);
@@ -22,5 +27,4 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 render('connexion', false, [
 	'errors' => $errors,
-	'valeurs' => $_POST,
 ]);

@@ -12,48 +12,43 @@
 
 		<form class="form" method="post" action="/admin/user">
 			<input type="hidden" name="action" value="creer">
-			<?= erreur($errors, 'global') ?>
+			<span class="error"><?= $errors['global'] ?? '' ?></span>
 
 			<label class="field">Prénom
-				<input type="text" name="prenom" maxlength="50" value="<?= e($valeurs['prenom'] ?? '') ?>" required>
-				<?= erreur($errors, 'prenom') ?>
+				<input type="text" name="prenom" value="<?= htmlspecialchars($_POST['prenom'] ?? '') ?>" required>
+				<span class="error"><?= $errors['prenom'] ?? '' ?></span>
 			</label>
 
 			<label class="field">Nom
-				<input type="text" name="nom" maxlength="50" value="<?= e($valeurs['nom'] ?? '') ?>" required>
-				<?= erreur($errors, 'nom') ?>
+				<input type="text" name="nom" value="<?= htmlspecialchars($_POST['nom'] ?? '') ?>" required>
+				<span class="error"><?= $errors['nom'] ?? '' ?></span>
 			</label>
 
-			<label class="field field--full">Email (sert aussi de login)
-				<input type="email" name="email" maxlength="150" autocomplete="off" value="<?= e($valeurs['email'] ?? '') ?>" required>
-				<?= erreur($errors, 'email') ?>
+			<label class="field field--full">Email (login)
+				<input type="email" name="email" value="<?= htmlspecialchars($_POST['email'] ?? '') ?>" required>
+				<span class="error"><?= $errors['email'] ?? '' ?></span>
 			</label>
 
 			<label class="field">Niveau
-				<select name="niveau" required>
-					<?php foreach (['B1', 'B2'] as $n) { ?>
-						<option value="<?= $n ?>" <?= ($valeurs['niveau'] ?? '') === $n ? 'selected' : '' ?>><?= $n ?></option>
-					<?php } ?>
+				<select name="niveau">
+					<option>B1</option>
+					<option>B2</option>
 				</select>
-				<?= erreur($errors, 'niveau') ?>
 			</label>
 
 			<label class="field">Contrat
-				<select name="contrat" required>
-					<?php foreach (['stage' => 'Stage', 'alternance' => 'Alternance'] as $val => $label) { ?>
-						<option value="<?= $val ?>" <?= ($valeurs['contrat'] ?? '') === $val ? 'selected' : '' ?>><?= $label ?></option>
-					<?php } ?>
+				<select name="contrat">
+					<option>stage</option>
+					<option>alternance</option>
 				</select>
-				<?= erreur($errors, 'contrat') ?>
 			</label>
 
 			<label class="field field--full">Spécialité
-				<select name="specialite_id" required>
+				<select name="specialite_id">
 					<?php foreach ($specialites as $s) { ?>
-						<option value="<?= $s['id'] ?>" <?= ($valeurs['specialite_id'] ?? '') == $s['id'] ? 'selected' : '' ?>><?= e($s['nom']) ?></option>
+						<option value="<?= $s['id'] ?>"><?= $s['nom'] ?></option>
 					<?php } ?>
 				</select>
-				<?= erreur($errors, 'specialite_id') ?>
 			</label>
 
 			<button class="btn btn--primary field--full" type="submit">Créer le compte</button>
@@ -63,33 +58,23 @@
 	<ul class="users manrope">
 		<?php foreach ($users as $u) { ?>
 			<li class="user">
-				<div class="user__infos">
-					<p class="user__name"><?= e(trim("{$u['prenom']} {$u['nom']}")) ?: '—' ?></p>
-					<p class="user__email"><?= e($u['email']) ?></p>
-				</div>
-
+				<p class="user__name"><?= htmlspecialchars("{$u['prenom']} {$u['nom']}") ?></p>
+				<p class="user__email"><?= htmlspecialchars($u['email']) ?></p>
 				<span class="badge badge--<?= $u['role'] ?>"><?= $u['role'] ?></span>
 
-				<div class="user__actions">
+				<form class="user__actions" method="post" action="/admin/user">
+					<input type="hidden" name="id" value="<?= $u['id'] ?>">
+					<input type="hidden" name="email" value="<?= htmlspecialchars($u['email']) ?>">
+					<input type="hidden" name="etudiant_id" value="<?= $u['etudiant_id'] ?>">
+
 					<?php if ($u['etudiant_id']) { ?>
 						<a class="btn" href="/admin/membre?id=<?= $u['etudiant_id'] ?>">Modifier</a>
 					<?php } ?>
-
-					<form method="post" action="/admin/user" onsubmit="return confirm('Générer un nouveau mot de passe temporaire ?')">
-						<input type="hidden" name="action" value="reinitialiser">
-						<input type="hidden" name="id" value="<?= $u['id'] ?>">
-						<input type="hidden" name="email" value="<?= e($u['email']) ?>">
-						<button class="btn" type="submit">Réinitialiser</button>
-					</form>
-
+					<button class="btn" name="action" value="reinitialiser" onclick="return confirm('Générer un nouveau mot de passe ?')">Réinitialiser</button>
 					<?php if ($u['etudiant_id']) { ?>
-						<form method="post" action="/admin/user" onsubmit="return confirm('Supprimer cet étudiant et son compte ? Action définitive.')">
-							<input type="hidden" name="action" value="supprimer">
-							<input type="hidden" name="etudiant_id" value="<?= $u['etudiant_id'] ?>">
-							<button class="btn btn--danger" type="submit">Supprimer</button>
-						</form>
+						<button class="btn btn--danger" name="action" value="supprimer" onclick="return confirm('Supprimer cet étudiant ?')">Supprimer</button>
 					<?php } ?>
-				</div>
+				</form>
 			</li>
 		<?php } ?>
 	</ul>

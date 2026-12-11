@@ -1,73 +1,60 @@
-<?php if ($identiteModifiable) { ?>
-	<label class="field">Prénom
-		<input type="text" name="prenom" maxlength="50" value="<?= e($valeurs['prenom'] ?? '') ?>" required>
-		<?= erreur($errors, 'prenom') ?>
-	</label>
+<?php $verrou = $identiteModifiable ? '' : 'disabled' ?>
 
-	<label class="field">Nom
-		<input type="text" name="nom" maxlength="50" value="<?= e($valeurs['nom'] ?? '') ?>" required>
-		<?= erreur($errors, 'nom') ?>
-	</label>
-
-	<label class="field field--full">Email (login)
-		<input type="email" name="email" maxlength="150" value="<?= e($valeurs['email'] ?? '') ?>" required>
-		<?= erreur($errors, 'email') ?>
-	</label>
-<?php } else { ?>
-	<label class="field">Prénom
-		<input type="text" value="<?= e($etudiant['prenom']) ?>" disabled>
-	</label>
-
-	<label class="field">Nom
-		<input type="text" value="<?= e($etudiant['nom']) ?>" disabled>
-	</label>
-
-	<label class="field field--full">Email (login)
-		<input type="email" value="<?= e($etudiant['email']) ?>" disabled>
-		<span class="hint">Nom, prénom et email ne peuvent être changés que par un admin.</span>
-	</label>
-<?php } ?>
-
-<label class="field">Niveau
-	<select name="niveau" required>
-		<?php foreach (['B1', 'B2'] as $n) { ?>
-			<option value="<?= $n ?>" <?= ($valeurs['niveau'] ?? '') === $n ? 'selected' : '' ?>><?= $n ?></option>
-		<?php } ?>
-	</select>
-	<?= erreur($errors, 'niveau') ?>
+<label class="field">Prénom
+	<input type="text" name="prenom" value="<?= htmlspecialchars($etudiant['prenom']) ?>" <?= $verrou ?> required>
+	<span class="error"><?= $errors['prenom'] ?? '' ?></span>
 </label>
 
-<label class="field">Contrat recherché
-	<select name="contrat" required>
-		<?php foreach (['stage' => 'Stage', 'alternance' => 'Alternance'] as $val => $label) { ?>
-			<option value="<?= $val ?>" <?= ($valeurs['contrat'] ?? '') === $val ? 'selected' : '' ?>><?= $label ?></option>
+<label class="field">Nom
+	<input type="text" name="nom" value="<?= htmlspecialchars($etudiant['nom']) ?>" <?= $verrou ?> required>
+	<span class="error"><?= $errors['nom'] ?? '' ?></span>
+</label>
+
+<label class="field field--full">Email (login)
+	<input type="email" name="email" value="<?= htmlspecialchars($etudiant['email'] ?? '') ?>" <?= $verrou ?> required>
+	<span class="error"><?= $errors['email'] ?? '' ?></span>
+</label>
+
+<label class="field">Niveau
+	<select name="niveau">
+		<?php foreach (['B1', 'B2'] as $n) { ?>
+			<option <?= $etudiant['niveau'] === $n ? 'selected' : '' ?>><?= $n ?></option>
 		<?php } ?>
 	</select>
-	<?= erreur($errors, 'contrat') ?>
+	<span class="error"><?= $errors['niveau'] ?? '' ?></span>
+</label>
+
+<label class="field">Contrat
+	<select name="contrat">
+		<?php foreach (['stage', 'alternance'] as $c) { ?>
+			<option <?= $etudiant['contrat'] === $c ? 'selected' : '' ?>><?= $c ?></option>
+		<?php } ?>
+	</select>
+	<span class="error"><?= $errors['contrat'] ?? '' ?></span>
 </label>
 
 <label class="field field--full">Spécialité
-	<select name="specialite_id" required>
+	<select name="specialite_id">
 		<?php foreach ($specialites as $s) { ?>
-			<option value="<?= $s['id'] ?>" <?= ($valeurs['specialite_id'] ?? '') == $s['id'] ? 'selected' : '' ?>><?= e($s['nom']) ?></option>
+			<option value="<?= $s['id'] ?>" <?= $etudiant['specialite_id'] == $s['id'] ? 'selected' : '' ?>><?= $s['nom'] ?></option>
 		<?php } ?>
 	</select>
-	<?= erreur($errors, 'specialite_id') ?>
+	<span class="error"><?= $errors['specialite_id'] ?? '' ?></span>
 </label>
 
-<label class="field field--full">Phrase d'accroche
-	<textarea name="accroche" maxlength="255" rows="3"><?= e($valeurs['accroche'] ?? '') ?></textarea>
-	<?= erreur($errors, 'accroche') ?>
+<label class="field field--full">Accroche
+	<textarea name="accroche" rows="3"><?= htmlspecialchars($etudiant['accroche'] ?? '') ?></textarea>
+	<span class="error"><?= $errors['accroche'] ?? '' ?></span>
 </label>
 
-<label class="field">Lien portfolio
-	<input type="url" name="portfolio_url" maxlength="255" placeholder="https://" value="<?= e($valeurs['portfolio_url'] ?? '') ?>">
-	<?= erreur($errors, 'portfolio_url') ?>
+<label class="field">Portfolio
+	<input type="url" name="portfolio_url" value="<?= htmlspecialchars($etudiant['portfolio_url'] ?? '') ?>">
+	<span class="error"><?= $errors['portfolio_url'] ?? '' ?></span>
 </label>
 
 <label class="field">Téléphone
-	<input type="tel" name="telephone" maxlength="20" value="<?= e($valeurs['telephone'] ?? '') ?>">
-	<?= erreur($errors, 'telephone') ?>
+	<input type="tel" name="telephone" value="<?= htmlspecialchars($etudiant['telephone'] ?? '') ?>">
+	<span class="error"><?= $errors['telephone'] ?? '' ?></span>
 </label>
 
 <fieldset class="field field--full">
@@ -75,12 +62,12 @@
 	<div class="chips">
 		<?php foreach ($competences as $c) { ?>
 			<label class="chip">
-				<input type="checkbox" name="competences[]" value="<?= $c['id'] ?>" <?= in_array((int) $c['id'], $mesCompetences, true) ? 'checked' : '' ?>>
-				<span><?= e($c['nom']) ?></span>
+				<input type="checkbox" name="competences[]" value="<?= $c['id'] ?>" <?= in_array($c['id'], $mesCompetences) ? 'checked' : '' ?>>
+				<span><?= $c['nom'] ?></span>
 			</label>
 		<?php } ?>
 	</div>
-	<?= erreur($errors, 'competences') ?>
+	<span class="error"><?= $errors['competences'] ?? '' ?></span>
 </fieldset>
 
 <fieldset class="field field--full">
@@ -88,10 +75,10 @@
 	<div class="chips">
 		<?php foreach ($logiciels as $l) { ?>
 			<label class="chip">
-				<input type="checkbox" name="logiciels[]" value="<?= $l['id'] ?>" <?= in_array((int) $l['id'], $mesLogiciels, true) ? 'checked' : '' ?>>
-				<span><?= e($l['nom']) ?></span>
+				<input type="checkbox" name="logiciels[]" value="<?= $l['id'] ?>" <?= in_array($l['id'], $mesLogiciels) ? 'checked' : '' ?>>
+				<span><?= $l['nom'] ?></span>
 			</label>
 		<?php } ?>
 	</div>
-	<?= erreur($errors, 'logiciels') ?>
+	<span class="error"><?= $errors['logiciels'] ?? '' ?></span>
 </fieldset>
