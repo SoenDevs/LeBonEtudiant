@@ -23,13 +23,17 @@
 
 :root {
     --pink: #E02A88;
-    --white: #E5D4D4;
+    --white: #F4EBDD;
     --turquoise: #50B9A8;
     --blue: #1C4E6D;
 }
 
 .white {
-    color: white;
+    color: white !important;
+}
+
+.blue {
+    color: var(--blue) !important;
 }
 
 a {

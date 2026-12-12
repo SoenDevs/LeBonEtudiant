@@ -76,7 +76,7 @@
     width: 90%;
     border-radius: 20px;
     border: solid 2px var(--blue);
-    background-color: #F4EBDD;
+    background-color: var(--white);
 }
 
 .student__img {

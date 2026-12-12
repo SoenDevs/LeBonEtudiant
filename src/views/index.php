@@ -8,7 +8,7 @@
 	</div>
 </section>
 <section class="students">
-	<h1 class="bricolage-grotesque">L'actualité</h1>
+	<h1 class="blue bricolage-grotesque">L'actualité</h1>
 	<?php foreach ($projects as $project) { ?>
 		<div class="student">
 			<div class="student__img">

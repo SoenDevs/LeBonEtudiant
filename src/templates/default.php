@@ -18,6 +18,7 @@
 		<?php render("partials/footer", true) ?>
 	</main>
 
+	<script type="module" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"></script>
 	<script src="/assets/js/Script.js"></script>
 </body>
 
