@@ -1,0 +1,216 @@
+.slides {
+	max-width: 26rem;
+	margin: auto;
+	padding: 1.25rem 1rem 6rem;
+	color: var(--blue);
+}
+
+.haut {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.haut h1 {
+	font-size: 2rem;
+}
+
+.haut a {
+	padding: 0.3rem 0.4rem;
+	border: 2px solid var(--blue);
+	border-radius: 8px;
+	color: var(--blue);
+	font-size: 1.6rem;
+}
+
+.question {
+	margin: 1rem 0;
+	font-size: 1.6rem;
+	text-align: center;
+}
+
+/* La pile : 2 cartes bleues derrière + la carte de l'étudiant */
+.pile {
+	position: relative;
+	height: 26rem;
+}
+
+.fond-gauche,
+.fond-droite {
+	position: absolute;
+	top: 6%;
+	bottom: 4%;
+	width: 70%;
+	border-radius: 18px;
+	background: var(--blue);
+}
+
+.fond-gauche {
+	left: 0;
+	transform: rotate(-4deg);
+}
+
+.fond-droite {
+	right: 0;
+	transform: rotate(4deg);
+}
+
+.carte,
+.fin {
+	position: absolute;
+	inset: 0 9%;
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	padding: 0.65rem;
+	border: 1.5px solid var(--blue);
+	border-radius: 16px;
+	background: white;
+	color: black;
+}
+
+.carte {
+	touch-action: pan-y;
+	user-select: none;
+	cursor: grab;
+}
+
+.carte img {
+	flex: 1;
+	min-height: 0;
+	border-radius: 14px;
+	object-fit: cover;
+	pointer-events: none;
+}
+
+.entete {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.carte h2 {
+	font-size: 1.35rem;
+}
+
+.info {
+	color: black;
+	font-size: 0.8rem;
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.bio {
+	padding: 0.4rem 0.5rem;
+	border: 1.5px solid var(--blue);
+	border-radius: 4px;
+	font-size: 0.8rem;
+}
+
+/* Écran "vous avez tout vu" */
+.fin {
+	align-items: center;
+	justify-content: center;
+	font-weight: 700;
+}
+
+.fin ion-icon {
+	color: var(--turquoise);
+	font-size: 3rem;
+}
+
+.fin button {
+	padding: 0.6rem 1.2rem;
+	border: 0;
+	border-radius: 12px;
+	background: var(--pink);
+	color: white;
+	font: inherit;
+	cursor: pointer;
+}
+
+/* Boutons ✕ et ♥ */
+.choix {
+	display: flex;
+	justify-content: center;
+	gap: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.choix button {
+	width: 4.5rem;
+	height: 4.5rem;
+	border: 0;
+	border-radius: 50%;
+	font-size: 2.75rem;
+	cursor: pointer;
+}
+
+.non {
+	background: #F7C6DE;
+	color: var(--pink);
+}
+
+.oui {
+	background: #CBE9E3;
+	color: var(--turquoise);
+}
+
+/* Historique */
+.historique {
+	list-style: none;
+}
+
+.historique li {
+	display: flex;
+	align-items: center;
+	gap: 0.65rem;
+	padding: 0.9rem 0;
+	border-bottom: 1px solid var(--blue);
+}
+
+.lien {
+	display: flex;
+	flex: 1;
+	align-items: center;
+	gap: 0.65rem;
+	text-decoration: none;
+}
+
+.lien img {
+	width: 2.9rem;
+	height: 2.9rem;
+	border: 2px solid var(--turquoise);
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+.nom {
+	margin-bottom: 0.3rem;
+	color: black;
+	font-weight: 700;
+}
+
+.droite {
+	display: grid;
+	justify-items: end;
+	gap: 0.5rem;
+}
+
+.mail {
+	padding: 0.2rem 0.5rem;
+	border: 1px solid var(--blue);
+	border-radius: 4px;
+	color: var(--blue);
+	font-size: 0.65rem;
+	text-decoration: none;
+}
+
+.vide {
+	margin-top: 2rem;
+	text-align: center;
+}
+
+body {
+	overflow-x: hidden;
+}
