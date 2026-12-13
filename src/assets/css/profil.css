@@ -1,20 +1,18 @@
 .profil {
-	max-width: 30rem;
+	max-width: 32rem;
 	margin: auto;
 	padding-bottom: 1rem;
 }
 
-/* Les bordures et le padding sont compris dans la largeur */
 .profil * {
 	box-sizing: border-box;
 }
 
-/* Grande photo en haut */
 .photo {
 	position: relative;
-	height: 20rem;
+	height: 22rem;
 	overflow: hidden;
-	border-radius: 0 0 18px 18px;
+	border-radius: 0 0 24px 24px;
 	background: var(--blue);
 }
 
@@ -27,9 +25,10 @@
 .photo a {
 	position: absolute;
 	top: 0.75rem;
-	left: 1.25rem;
-	padding: 0.3rem 0.4rem;
-	border-radius: 6px;
+	left: 1rem;
+	display: flex;
+	padding: 0.4rem;
+	border-radius: 10px;
 	background: var(--white);
 	color: var(--blue);
 	font-size: 1.4rem;
@@ -37,10 +36,8 @@
 
 .contenu {
 	display: grid;
-	gap: 0.75rem;
-	max-width: 30rem;
-	margin: auto;
-	padding: 0.75rem 1.75rem;
+	gap: 0.85rem;
+	padding: 1rem 1.25rem;
 }
 
 .entete {
@@ -52,17 +49,23 @@
 
 .profil h1 {
 	font-size: 2.1rem;
+	line-height: 1.1;
 }
 
 .profil h2 {
-	margin-top: 0.75rem;
+	margin-top: 1rem;
 	color: var(--blue);
-	font-size: 1.1rem;
+	font-size: 1.2rem;
+}
+
+.profil .niveau {
+	font-size: 1rem;
 }
 
 .profil select {
 	width: auto;
 	appearance: none;
+	cursor: pointer;
 }
 
 .contrat {
@@ -70,78 +73,133 @@
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 0.75rem;
+	color: var(--blue);
 	font-weight: 700;
 }
 
-/* Boîtes encadrées : email, téléphone, bio, portfolio */
+.contrat label {
+	display: flex;
+	align-items: center;
+	gap: 0.3rem;
+}
+
+.contrat input {
+	accent-color: var(--blue);
+}
+
 .boite {
 	display: flex;
 	align-items: center;
 	gap: 0.75rem;
-	padding: 0.5rem 0.75rem;
+	padding: 0.65rem 0.85rem;
 	border: 2px solid var(--blue);
-	border-radius: 4px;
-	color: black;
+	border-radius: 12px;
+	background: white;
+	color: var(--blue);
 	font-weight: 700;
 	text-decoration: none;
+	overflow-wrap: anywhere;
+}
+
+.boite ion-icon {
+	flex-shrink: 0;
+	font-size: 1.25rem;
 }
 
 .boite .texte {
 	flex: 1;
+	min-width: 0;
 	padding: 0;
 	border: 0;
-	color: black;
+	background: none;
+	color: var(--blue);
 	font-weight: 700;
+}
+
+.boite input[type="file"] {
+	flex: 1;
+	min-width: 0;
+	padding: 0.3rem;
+}
+
+.boite label {
+	display: flex;
+	align-items: center;
+	gap: 0.3rem;
+	font-size: 0.85rem;
 }
 
 .bio {
 	display: grid;
+	gap: 0.3rem;
+	color: black;
 	font-weight: 400;
+}
+
+.bio span {
+	display: flex;
+	align-items: center;
+	gap: 0.3rem;
+	color: var(--blue);
+	font-weight: 700;
 }
 
 .bio textarea {
 	padding: 0;
 	border: 0;
+	background: none;
 }
 
 .aide {
+	margin-top: -0.4rem;
 	color: var(--blue);
 	font-size: 0.75rem;
+	opacity: 0.8;
+}
+
+.profil details {
+	padding: 0.85rem;
+	border: 2px dashed var(--blue);
+	border-radius: 12px;
+}
+
+.profil details[open] {
+	display: grid;
+	gap: 0.75rem;
 }
 
 .profil summary {
-	margin-bottom: 0.5rem;
 	color: var(--blue);
 	font-weight: 700;
 	cursor: pointer;
 }
 
-/* Mes projets : grille de 2 colonnes */
 .mini-projets {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
-	gap: 1rem;
+	gap: 0.85rem;
 }
 
 .mini-projet {
 	min-width: 0;
 	overflow: hidden;
 	border: 2px solid var(--blue);
-	border-radius: 14px;
-	background: #C8D1D8;
+	border-radius: 16px;
+	background: var(--white);
 }
 
 .mini-projet > img {
 	width: 100%;
 	aspect-ratio: 4 / 3;
 	object-fit: cover;
+	background: var(--blue);
 }
 
 .mini-projet .infos {
 	display: grid;
-	gap: 0.2rem;
-	padding: 0.5rem;
-	font-size: 0.65rem;
+	gap: 0.25rem;
+	padding: 0.6rem;
+	font-size: 0.7rem;
 }
 
 .mini-projet .entete {
@@ -150,11 +208,12 @@
 
 .mini-projet h3 {
 	color: var(--blue);
-	font-size: 0.85rem;
+	font-size: 0.9rem;
 }
 
 .mini-projet a {
-	color: black;
+	color: var(--blue);
+	font-weight: 700;
 }
 
 .mini-projet .groupe img,
@@ -163,14 +222,14 @@
 	height: 1.4rem;
 }
 
-/* Gros boutons du profil */
 .profil .btn {
 	display: block;
 	width: 100%;
-	border-radius: 4px;
+	border-color: var(--blue);
+	border-radius: 12px;
 	background: var(--blue);
 	color: var(--white);
-	font-size: 1.1rem;
+	font-size: 1.05rem;
 }
 
 .profil .btn-rose {
@@ -181,6 +240,40 @@
 
 .profil .btn-contour {
 	border-color: var(--pink);
-	background: #F2B1D3;
+	background: white;
 	color: var(--pink);
+}
+
+@media (min-width: 900px) {
+	.profil {
+		display: grid;
+		grid-template-columns: 22rem 1fr;
+		gap: 2.5rem;
+		align-items: start;
+		max-width: 68rem;
+		padding: 2rem;
+	}
+
+	.photo {
+		position: sticky;
+		top: 1.5rem;
+		height: 28rem;
+		border-radius: 24px;
+	}
+
+	.contenu {
+		padding: 0;
+	}
+
+	.profil h1 {
+		font-size: 2.6rem;
+	}
+
+	.mini-projets {
+		grid-template-columns: 1fr 1fr 1fr;
+	}
+
+	.profil .btn {
+		width: auto;
+	}
 }

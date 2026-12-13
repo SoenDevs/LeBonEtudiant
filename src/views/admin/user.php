@@ -55,7 +55,11 @@
 	<ul class="utilisateurs manrope">
 		<?php foreach ($users as $u) { ?>
 			<li>
-				<strong><?= htmlspecialchars($u['prenom'] . ' ' . $u['nom']) ?></strong>
+				<?php if ($u['prenom']) { ?>
+					<strong><?= htmlspecialchars($u['prenom'] . ' ' . $u['nom']) ?></strong>
+				<?php } else { ?>
+					<strong>Administrateur</strong>
+				<?php } ?>
 				<p><?= htmlspecialchars($u['email']) ?></p>
 				<span class="badge badge-<?= $u['role'] ?>"><?= $u['role'] ?></span>
 

@@ -1,9 +1,9 @@
-/* Pages admin, connexion et "mes projets" */
 .page {
-	max-width: 60rem;
+	max-width: 70rem;
 	margin: auto;
-	padding: 1.25rem 1rem 1rem;
+	padding: 1.5rem 1rem 1rem;
 	color: var(--blue);
+	font-family: "Manrope", sans-serif;
 }
 
 .petite {
@@ -11,34 +11,54 @@
 }
 
 .page h1 {
-	margin-bottom: 1.25rem;
-	font-size: 2.25rem;
+	margin: 0.5rem 0 1.5rem;
+	font-size: 2rem;
+	line-height: 1.1;
+}
+
+.page h2 {
+	margin-bottom: 0.75rem;
+	font-size: 1.3rem;
 }
 
 .retour {
+	display: inline-block;
+	padding: 0.3rem 0.8rem;
+	border-radius: 99px;
+	background: var(--white);
 	color: var(--blue);
+	font-size: 0.85rem;
 	font-weight: 700;
 	text-decoration: none;
 }
 
-/* Tuiles de l'accueil admin */
 .tuiles {
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
 	gap: 1rem;
 }
 
 .tuile {
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	min-height: 7rem;
 	padding: 1.25rem;
 	border-radius: 20px;
 	background: var(--blue);
 	color: white;
+	font-size: 1.1rem;
+	font-weight: 700;
 	text-decoration: none;
+	transition: transform 0.2s;
+}
+
+.tuile:hover {
+	transform: translateY(-3px);
 }
 
 .tuile strong {
-	display: block;
-	font-size: 2rem;
+	font-size: 2.5rem;
+	line-height: 1;
 }
 
 .tuile-turquoise {
@@ -49,21 +69,20 @@
 	background: var(--pink);
 }
 
-/* Cadre (formulaires repliables, cartes) */
 .cadre {
-	margin-bottom: 1rem;
-	padding: 1rem;
+	margin-bottom: 1.25rem;
+	padding: 1.25rem;
 	border: 2px solid var(--blue);
 	border-radius: 20px;
-	background: var(--white);
+	background: white;
 }
 
 .cadre summary {
-	font-weight: 700;
+	color: var(--pink);
+	font-weight: 800;
 	cursor: pointer;
 }
 
-/* Formulaires */
 .form {
 	display: grid;
 	gap: 1rem;
@@ -75,7 +94,12 @@
 	display: grid;
 	gap: 0.35rem;
 	border: 0;
+	font-size: 0.9rem;
 	font-weight: 700;
+}
+
+.form legend {
+	margin-bottom: 0.35rem;
 }
 
 input[type="text"],
@@ -90,24 +114,37 @@ select,
 textarea {
 	width: 100%;
 	box-sizing: border-box;
-	padding: 0.65rem 0.75rem;
-	border: 2px solid #D9D2C5;
+	padding: 0.7rem 0.85rem;
+	border: 2px solid #E4DDD0;
 	border-radius: 12px;
-	background: white;
+	background: #FBF8F3;
 	color: var(--blue);
 	font: inherit;
+	font-weight: 500;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+	border-color: var(--turquoise);
+	outline: none;
+	background: white;
+}
+
+textarea {
+	resize: vertical;
 }
 
 .erreur {
 	color: var(--pink);
 	font-size: 0.85rem;
+	font-weight: 600;
 }
 
 .erreur:empty {
 	display: none;
 }
 
-/* Cases à cocher en forme de pastilles */
 .chips {
 	display: flex;
 	flex-wrap: wrap;
@@ -120,12 +157,12 @@ textarea {
 
 .chip span {
 	display: inline-block;
-	padding: 0.4rem 0.8rem;
+	padding: 0.4rem 0.85rem;
 	border: 2px solid var(--blue);
 	border-radius: 99px;
 	background: white;
 	font-size: 0.85rem;
-	font-weight: 500;
+	font-weight: 600;
 	cursor: pointer;
 }
 
@@ -134,9 +171,8 @@ textarea {
 	color: white;
 }
 
-/* Boutons */
 .btn {
-	padding: 0.6rem 1rem;
+	padding: 0.65rem 1.1rem;
 	border: 2px solid var(--blue);
 	border-radius: 12px;
 	background: white;
@@ -148,10 +184,18 @@ textarea {
 	cursor: pointer;
 }
 
+.btn:hover {
+	background: var(--white);
+}
+
 .btn-rose {
 	border-color: var(--pink);
 	background: var(--pink);
 	color: white;
+}
+
+.btn-rose:hover {
+	background: #C01F72;
 }
 
 .btn-danger {
@@ -161,6 +205,7 @@ textarea {
 
 .actions {
 	display: flex;
+	flex-wrap: wrap;
 	justify-content: flex-end;
 	gap: 0.5rem;
 }
@@ -168,23 +213,34 @@ textarea {
 .recherche {
 	display: flex;
 	gap: 0.5rem;
-	margin-bottom: 1rem;
+	margin-bottom: 1.25rem;
+}
+
+.recherche input {
+	border-color: var(--blue);
+	border-radius: 99px;
+	background: white;
+}
+
+.recherche .btn {
+	border-radius: 99px;
 }
 
 .vide {
 	padding: 2rem;
 	text-align: center;
+	opacity: 0.7;
 }
 
-/* Liste des projets */
 .projets {
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
 	gap: 1rem;
 	list-style: none;
 }
 
 .projet {
+	display: flex;
+	flex-direction: column;
 	overflow: hidden;
 	border: 2px solid var(--blue);
 	border-radius: 20px;
@@ -195,15 +251,27 @@ textarea {
 	width: 100%;
 	aspect-ratio: 16 / 9;
 	object-fit: cover;
+	background: var(--blue);
 }
 
 .projet .infos {
-	display: grid;
-	gap: 0.6rem;
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 0.5rem;
 	padding: 1rem;
+	font-size: 0.9rem;
 }
 
-/* Admin : utilisateurs */
+.projet h2 {
+	font-size: 1.15rem;
+}
+
+.projet .actions {
+	margin-top: auto;
+	padding-top: 0.5rem;
+}
+
 .utilisateurs {
 	display: grid;
 	gap: 0.75rem;
@@ -212,29 +280,34 @@ textarea {
 
 .utilisateurs li {
 	display: grid;
-	gap: 0.5rem;
+	gap: 0.35rem;
 	padding: 1rem;
-	border: 2px solid #DDD;
+	border: 2px solid var(--blue);
 	border-radius: 20px;
+	background: white;
+}
+
+.utilisateurs p {
+	font-size: 0.85rem;
+	overflow-wrap: anywhere;
 }
 
 .badge {
 	justify-self: start;
-	padding: 0.2rem 0.6rem;
+	padding: 0.15rem 0.6rem;
 	border-radius: 99px;
 	background: var(--turquoise);
 	color: white;
-	font-size: 0.8rem;
+	font-size: 0.75rem;
+	font-weight: 700;
 }
 
 .badge-admin {
 	background: var(--pink);
 }
 
-/* Admin : compétences & logiciels */
 .catalogue {
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
 	gap: 1rem;
 	align-items: start;
 }
@@ -242,5 +315,52 @@ textarea {
 .item {
 	display: flex;
 	gap: 0.4rem;
-	margin-top: 0.4rem;
+	margin-top: 0.5rem;
+}
+
+.item .btn {
+	padding: 0.5rem 0.75rem;
+}
+
+@media (min-width: 700px) {
+	.page {
+		padding: 2rem 2rem 1rem;
+	}
+
+	.page h1 {
+		font-size: 2.5rem;
+	}
+
+	.tuiles {
+		grid-template-columns: 1fr 1fr 1fr;
+	}
+
+	.form {
+		grid-template-columns: 1fr 1fr;
+	}
+
+	.form fieldset,
+	.form > button,
+	.form > .erreur,
+	.form label:has(textarea) {
+		grid-column: 1 / -1;
+	}
+
+	.form > button {
+		justify-self: start;
+		padding: 0.75rem 2rem;
+	}
+
+	.projets,
+	.utilisateurs,
+	.catalogue {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+
+@media (min-width: 1000px) {
+	.projets,
+	.utilisateurs {
+		grid-template-columns: 1fr 1fr 1fr;
+	}
 }

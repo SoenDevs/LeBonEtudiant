@@ -44,6 +44,7 @@ shuffle($restants);
 
 render('slides', false, [
 	'historique' => isset($_GET['historique']),
+	'tout' => isset($_GET['tout']),
 	'carte' => $restants[0] ?? null,
 	'gardes' => $gardes,
 ]);
