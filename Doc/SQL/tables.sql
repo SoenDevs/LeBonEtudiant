@@ -57,17 +57,6 @@ CREATE TABLE IF NOT EXISTS `etudiant_projet` (
 	`role_projet` varchar(100),
 	PRIMARY KEY (`etudiant_id`, `projet_id`)
 );
-CREATE TABLE IF NOT EXISTS `demande_contact` (
-	`id` int AUTO_INCREMENT NOT NULL,
-	`nom` varchar(100) NOT NULL,
-	`entreprise` varchar(100),
-	`email` varchar(150) NOT NULL,
-	`telephone` varchar(20),
-	`message` text,
-	`date_demande` datetime DEFAULT CURRENT_TIMESTAMP,
-	`etudiant_id` int,
-	PRIMARY KEY (`id`)
-);
 CREATE TABLE IF NOT EXISTS `utilisateur` (
 	`id` int AUTO_INCREMENT NOT NULL,
 	`email` varchar(150) NOT NULL UNIQUE,
@@ -83,7 +72,6 @@ ALTER TABLE `etudiant_logiciel` ADD CONSTRAINT `fk_etudiant_logiciel_etudiant_id
 ALTER TABLE `etudiant_logiciel` ADD CONSTRAINT `fk_etudiant_logiciel_logiciel_id` FOREIGN KEY (`logiciel_id`) REFERENCES `logiciel` (`id`) ON DELETE CASCADE;
 ALTER TABLE `etudiant_projet` ADD CONSTRAINT `fk_etudiant_projet_etudiant_id` FOREIGN KEY (`etudiant_id`) REFERENCES `etudiant` (`id`) ON DELETE CASCADE;
 ALTER TABLE `etudiant_projet` ADD CONSTRAINT `fk_etudiant_projet_projet_id` FOREIGN KEY (`projet_id`) REFERENCES `projet` (`id`) ON DELETE CASCADE;
-ALTER TABLE `demande_contact` ADD CONSTRAINT `fk_demande_contact_etudiant_id` FOREIGN KEY (`etudiant_id`) REFERENCES `etudiant` (`id`) ON DELETE SET NULL;
 ALTER TABLE `utilisateur` ADD CONSTRAINT `fk_utilisateur_etudiant_id` FOREIGN KEY (`etudiant_id`) REFERENCES `etudiant` (`id`) ON DELETE CASCADE;
 
 SET NAMES utf8mb4;
@@ -272,14 +260,6 @@ INSERT INTO `etudiant_projet` (`etudiant_id`, `projet_id`, `role_projet`) VALUES
 	(12, 10, 'Développeur WordPress'),
 	(15, 10, 'Intégratrice'),
 	(6, 10, 'Chargé de communication');
-
-INSERT INTO `demande_contact` (`nom`, `entreprise`, `email`, `telephone`, `message`, `date_demande`, `etudiant_id`) VALUES
-	('Thomas Moreau', 'Moreau Menuiserie', 't.moreau@entreprise.example.com', '06 12 34 56 78', 'Bonjour, je cherche un alternant pour refaire notre site web.', '2026-12-08 09:15:00', 2),
-	('Claire Fontaine', 'Agence Horizon', 'c.fontaine@horizon.example.com', '07 98 76 54 32', 'Nous aurions besoin d''un stagiaire en design pour 2 mois.', '2026-12-09 14:02:00', 4),
-	('Marc Girard', 'Boulangerie Girard', 'contact@boulangerie.example.com', NULL, 'Pouvez-vous m''aider à animer mes réseaux sociaux ?', '2026-12-09 17:45:00', NULL),
-	('Sophie Lambert', 'TechNova', 's.lambert@technova.example.com', '01 23 45 67 89', 'Profil de Léa très intéressant, pouvons-nous convenir d''un RDV ?', '2026-12-10 10:30:00', 1),
-	('Karim Benali', 'Benali Immobilier', 'k.benali@immo.example.com', '06 55 44 33 22', 'Je cherche quelqu''un pour la publicité en ligne.', '2026-12-10 16:20:00', 9),
-	('Julie Mercier', 'Studio Mercier', 'julie@studio.example.com', NULL, 'Bonjour, quelles sont les dates de stage possibles ?', '2026-12-11 08:50:00', NULL);
 
 INSERT INTO `utilisateur` (`email`, `mot_de_passe`, `role`, `etudiant_id`) VALUES
 	('admin@lamanu.example.com', '$2y$10$nnHYhQoRwRWRrlPFqHTHteTJVAGl4DNdWeCg89jun3GLJk6VKnIAm', 'admin', NULL),
