@@ -218,3 +218,23 @@ body {
 	background: #FBE4F0;
 	color: var(--pink);
 }
+
+/* Footer en bas de page */
+.footer {
+	padding: 1.5rem 1rem 5.5rem;
+	color: #8A9BA8;
+	font-size: 0.75rem;
+	line-height: 1.6;
+	text-align: center;
+}
+
+/* Liens discrets : même couleur que le texte, soulignés au survol */
+.footer a {
+	color: inherit;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.footer a:hover {
+	text-decoration: underline;
+}
