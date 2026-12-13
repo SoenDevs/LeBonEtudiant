@@ -23,13 +23,17 @@
 
 :root {
     --pink: #E02A88;
-    --white: #E5D4D4;
+    --white: #F4EBDD;
     --turquoise: #50B9A8;
     --blue: #1C4E6D;
 }
 
 .white {
-    color: white;
+    color: white !important;
+}
+
+.blue {
+    color: var(--blue) !important;
 }
 
 a {
@@ -39,6 +43,20 @@ a {
 body {
     height: 100vh;
     width: 100%;
+}
+
+.logo {
+    width: 100%;
+    height: 5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: var(--blue);
+}
+
+.logo>p {
+    font-size: 1.5rem;
 }
 
 .header {

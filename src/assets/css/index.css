@@ -1,5 +1,4 @@
 .hero {
-    position: relative;
     height: 30vh;
     width: 100%;
     display: flex;
@@ -19,24 +18,6 @@
     width: 85%;
     font-size: 2.5rem;
     text-align: center;
-}
-
-.hero__logo {
-    position: absolute;
-    width: 42px;
-    height: 42px;
-    top: 5%;
-    left: 5%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    gap: 0.25rem;
-    background: var(--blue);
-}
-
-.hero__logo>p {
-    font-size: 5px;
 }
 
 .hero__actions {
@@ -95,7 +76,7 @@
     width: 90%;
     border-radius: 20px;
     border: solid 2px var(--blue);
-    background-color: #F4EBDD;
+    background-color: var(--white);
 }
 
 .student__img {
@@ -132,8 +113,10 @@
     font-weight: 600;
 }
 
-.student__pfps {
-    display: flex;
+.student__pfp > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 .student__pfp {
@@ -142,11 +125,11 @@
     width: 2rem;
     height: 2rem;
     margin-left: -0.5rem;
+    object-fit: cover;
     border-radius: 50%;
     border: solid 2px var(--blue);
     background-color: var(--blue);
     color: white;
-    object-fit: cover;
 }
 
 .student__infos > p {

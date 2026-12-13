@@ -1,0 +1,32 @@
+.cvtech {
+    height: auto;
+    width: 100%;
+}
+
+.cvtech__head {
+    height: 3rem;
+    width: 90%;
+    display: flex;
+    justify-content: space-between;
+    padding-top: 2rem;
+    padding-left: 1rem;
+    font-size: 2rem;
+}
+
+.cvtech__students {
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.cvtech__student {
+    width: 175px;
+    height: 196px;
+    padding: 8px 8px 12px 8px;
+    border-radius: 10px;
+    border: 2px solid var(--blue);
+}
