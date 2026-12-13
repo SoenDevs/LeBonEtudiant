@@ -13,9 +13,9 @@ class Competence extends Database
 	public function setId($value)
 	{
 		if ($value === '' || $value === null) throw new Exception("L'identifiant de la compétence est obligatoire.");
-		if (!ctype_digit((string) $value)) throw new Exception("L'identifiant ne doit contenir que des chiffres.");
+		if (!is_numeric($value)) throw new Exception("L'identifiant ne doit contenir que des chiffres.");
 
-		$this->id = (int) $value;
+		$this->id = $value;
 	}
 
 	public function setNom($value)
@@ -34,19 +34,18 @@ class Competence extends Database
 		return $sql->fetchAll(PDO::FETCH_ASSOC);
 	}
 
-	public function getById()
+	public function findOrCreate()
 	{
-		$sql = $this->db->prepare('SELECT * FROM competence WHERE id = :id');
-		$sql->bindValue(':id', $this->id, PDO::PARAM_INT);
+		$sql = $this->db->prepare('SELECT id FROM competence WHERE nom = :nom');
+		$sql->bindValue(':nom', $this->nom, PDO::PARAM_STR);
 		$sql->execute();
-		return $sql->fetch(PDO::FETCH_ASSOC);
-	}
+		$id = $sql->fetchColumn();
+		if ($id) return $id;
 
-	public function add()
-	{
 		$sql = $this->db->prepare('INSERT INTO `competence`(`nom`) VALUES (:nom)');
 		$sql->bindValue(':nom', $this->nom, PDO::PARAM_STR);
-		return $sql->execute();
+		$sql->execute();
+		return $this->db->lastInsertId();
 	}
 
 	public function update()

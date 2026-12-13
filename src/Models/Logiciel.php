@@ -9,14 +9,13 @@ class Logiciel extends Database
 {
 	private $id;
 	private $nom;
-	private $icone;
 
 	public function setId($value)
 	{
 		if ($value === '' || $value === null) throw new Exception("L'identifiant du logiciel est obligatoire.");
-		if (!ctype_digit((string) $value)) throw new Exception("L'identifiant ne doit contenir que des chiffres.");
+		if (!is_numeric($value)) throw new Exception("L'identifiant ne doit contenir que des chiffres.");
 
-		$this->id = (int) $value;
+		$this->id = $value;
 	}
 
 	public function setNom($value)
@@ -28,14 +27,6 @@ class Logiciel extends Database
 		$this->nom = $value;
 	}
 
-	public function setIcone($value)
-	{
-		$value = trim($value);
-		if (mb_strlen($value) > 255) throw new Exception("Le chemin de l'icône doit contenir au maximum 255 caractères.");
-
-		$this->icone = $value === '' ? null : $value;
-	}
-
 	public function getAll()
 	{
 		$sql = $this->db->prepare('SELECT * FROM logiciel ORDER BY nom');
@@ -43,27 +34,24 @@ class Logiciel extends Database
 		return $sql->fetchAll(PDO::FETCH_ASSOC);
 	}
 
-	public function getById()
+	public function findOrCreate()
 	{
-		$sql = $this->db->prepare('SELECT * FROM logiciel WHERE id = :id');
-		$sql->bindValue(':id', $this->id, PDO::PARAM_INT);
-		$sql->execute();
-		return $sql->fetch(PDO::FETCH_ASSOC);
-	}
-
-	public function add()
-	{
-		$sql = $this->db->prepare('INSERT INTO `logiciel`(`nom`, `icone`) VALUES (:nom,:icone)');
+		$sql = $this->db->prepare('SELECT id FROM logiciel WHERE nom = :nom');
 		$sql->bindValue(':nom', $this->nom, PDO::PARAM_STR);
-		$sql->bindValue(':icone', $this->icone, PDO::PARAM_STR);
-		return $sql->execute();
+		$sql->execute();
+		$id = $sql->fetchColumn();
+		if ($id) return $id;
+
+		$sql = $this->db->prepare('INSERT INTO `logiciel`(`nom`) VALUES (:nom)');
+		$sql->bindValue(':nom', $this->nom, PDO::PARAM_STR);
+		$sql->execute();
+		return $this->db->lastInsertId();
 	}
 
 	public function update()
 	{
-		$sql = $this->db->prepare('UPDATE `logiciel` SET `nom` = :nom, `icone` = :icone WHERE `id` = :id');
+		$sql = $this->db->prepare('UPDATE `logiciel` SET `nom` = :nom WHERE `id` = :id');
 		$sql->bindValue(':nom', $this->nom, PDO::PARAM_STR);
-		$sql->bindValue(':icone', $this->icone, PDO::PARAM_STR);
 		$sql->bindValue(':id', $this->id, PDO::PARAM_INT);
 		return $sql->execute();
 	}

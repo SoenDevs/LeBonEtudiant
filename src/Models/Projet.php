@@ -15,9 +15,7 @@ class Projet extends Database
 	private $image;
 	private $lien_portfolio;
 
-	// Pour la table etudiant_projet (membres du projet)
 	private $etudiant_id;
-	private $role_projet;
 
 	public function getAll()
 	{
@@ -25,21 +23,21 @@ class Projet extends Database
 		$sql->execute();
 		return $sql->fetchAll(PDO::FETCH_ASSOC);
 	}
-	
+
 	public function getRandomProjects()
 	{
-        $sql = $this->db->prepare('SELECT p.*, (SELECT GROUP_CONCAT(e.photo) FROM etudiant_projet ep JOIN etudiant e ON e.id = ep.etudiant_id WHERE ep.projet_id = p.id) AS photos FROM projet p ORDER BY RAND() LIMIT :limit');
-        $sql->bindValue(':limit', 3, PDO::PARAM_INT);
-        $sql->execute();
-        return $sql->fetchAll(PDO::FETCH_ASSOC);
+		$sql = $this->db->prepare('SELECT * FROM projet ORDER BY RAND() LIMIT :limit');
+		$sql->bindValue(':limit', 3, PDO::PARAM_INT);
+		$sql->execute();
+		return $sql->fetchAll(PDO::FETCH_ASSOC);
 	}
 
 	public function setId($value)
 	{
 		if ($value === '' || $value === null) throw new Exception("L'identifiant du projet est obligatoire.");
-		if (!ctype_digit((string) $value)) throw new Exception("L'identifiant ne doit contenir que des chiffres.");
+		if (!is_numeric($value)) throw new Exception("L'identifiant ne doit contenir que des chiffres.");
 
-		$this->id = (int) $value;
+		$this->id = $value;
 	}
 
 	public function getById()
@@ -61,7 +59,6 @@ class Projet extends Database
 
 	public function setGroupe($value)
 	{
-		// Vide = projet solo
 		$value = trim($value);
 		if (mb_strlen($value) > 100) throw new Exception('Le nom du groupe doit contenir au maximum 100 caractères.');
 
@@ -111,8 +108,7 @@ class Projet extends Database
 		$this->bindAll($sql);
 		$result = $sql->execute();
 
-		// On garde l'id pour pouvoir ajouter les membres juste après
-		if ($result) $this->id = (int) $this->db->lastInsertId();
+		if ($result) $this->id = $this->db->lastInsertId();
 		return $result;
 	}
 
@@ -141,46 +137,25 @@ class Projet extends Database
 		$sql->bindValue(':lien_portfolio', $this->lien_portfolio, PDO::PARAM_STR);
 	}
 
-	// ---------- Membres du projet (table etudiant_projet) ----------
-
 	public function setEtudiantId($value)
 	{
 		if ($value === '' || $value === null) throw new Exception("L'étudiant est obligatoire.");
-		if (!ctype_digit((string) $value)) throw new Exception("L'identifiant de l'étudiant ne doit contenir que des chiffres.");
+		if (!is_numeric($value)) throw new Exception("L'identifiant de l'étudiant ne doit contenir que des chiffres.");
 
-		$this->etudiant_id = (int) $value;
+		$this->etudiant_id = $value;
 	}
 
-	public function setRoleProjet($value)
-	{
-		$value = trim($value);
-		if (mb_strlen($value) > 100) throw new Exception('Le rôle doit contenir au maximum 100 caractères.');
-
-		$this->role_projet = $value === '' ? null : $value;
-	}
 
 	public function getMembres()
 	{
-		// Tous les étudiants du projet, avec leur rôle (pour les liens vers leur profil)
-		$sql = $this->db->prepare('SELECT e.id, e.prenom, e.nom, e.photo, ep.role_projet FROM etudiant_projet ep JOIN etudiant e ON e.id = ep.etudiant_id WHERE ep.projet_id = :id ORDER BY e.prenom');
+		$sql = $this->db->prepare('SELECT e.id, e.prenom, e.nom, e.photo FROM etudiant_projet ep JOIN etudiant e ON e.id = ep.etudiant_id WHERE ep.projet_id = :id ORDER BY e.prenom');
 		$sql->bindValue(':id', $this->id, PDO::PARAM_INT);
-		$sql->execute();
-		return $sql->fetchAll(PDO::FETCH_ASSOC);
-	}
-
-	public function getCoequipiers()
-	{
-		// Les membres du projet sauf l'étudiant défini avec setEtudiantId()
-		$sql = $this->db->prepare('SELECT e.id, e.prenom, e.nom, e.photo, ep.role_projet FROM etudiant_projet ep JOIN etudiant e ON e.id = ep.etudiant_id WHERE ep.projet_id = :id AND ep.etudiant_id != :etudiant_id ORDER BY e.prenom');
-		$sql->bindValue(':id', $this->id, PDO::PARAM_INT);
-		$sql->bindValue(':etudiant_id', $this->etudiant_id, PDO::PARAM_INT);
 		$sql->execute();
 		return $sql->fetchAll(PDO::FETCH_ASSOC);
 	}
 
 	public function isMembre()
 	{
-		// Un étudiant ne peut modifier que ses propres projets
 		$sql = $this->db->prepare('SELECT COUNT(*) FROM etudiant_projet WHERE projet_id = :id AND etudiant_id = :etudiant_id');
 		$sql->bindValue(':id', $this->id, PDO::PARAM_INT);
 		$sql->bindValue(':etudiant_id', $this->etudiant_id, PDO::PARAM_INT);
@@ -190,11 +165,9 @@ class Projet extends Database
 
 	public function addMembre()
 	{
-		// Ajoute l'étudiant au projet, ou met à jour son rôle s'il y est déjà
-		$sql = $this->db->prepare('INSERT INTO `etudiant_projet`(`etudiant_id`, `projet_id`, `role_projet`) VALUES (:etudiant_id,:projet_id,:role_projet) ON DUPLICATE KEY UPDATE `role_projet` = VALUES(`role_projet`)');
+		$sql = $this->db->prepare('INSERT IGNORE INTO `etudiant_projet`(`etudiant_id`, `projet_id`) VALUES (:etudiant_id,:projet_id)');
 		$sql->bindValue(':etudiant_id', $this->etudiant_id, PDO::PARAM_INT);
 		$sql->bindValue(':projet_id', $this->id, PDO::PARAM_INT);
-		$sql->bindValue(':role_projet', $this->role_projet, PDO::PARAM_STR);
 		return $sql->execute();
 	}
 

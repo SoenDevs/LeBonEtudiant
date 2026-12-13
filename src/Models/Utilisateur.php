@@ -15,7 +15,6 @@ class Utilisateur extends Database
 
 	public function getAll()
 	{
-		// Sans les mots de passe
 		$sql = $this->db->prepare('SELECT u.id, u.email, u.role, u.etudiant_id, e.prenom, e.nom FROM utilisateur u LEFT JOIN etudiant e ON e.id = u.etudiant_id ORDER BY u.role, u.email');
 		$sql->execute();
 		return $sql->fetchAll(PDO::FETCH_ASSOC);
@@ -24,17 +23,9 @@ class Utilisateur extends Database
 	public function setId($value)
 	{
 		if ($value === '' || $value === null) throw new Exception("L'identifiant de l'utilisateur est obligatoire.");
-		if (!ctype_digit((string) $value)) throw new Exception("L'identifiant ne doit contenir que des chiffres.");
+		if (!is_numeric($value)) throw new Exception("L'identifiant ne doit contenir que des chiffres.");
 
-		$this->id = (int) $value;
-	}
-
-	public function getById()
-	{
-		$sql = $this->db->prepare('SELECT id, email, role, etudiant_id FROM utilisateur WHERE id = :id');
-		$sql->bindValue(':id', $this->id, PDO::PARAM_INT);
-		$sql->execute();
-		return $sql->fetch(PDO::FETCH_ASSOC);
+		$this->id = $value;
 	}
 
 	public function getByEtudiantId()
@@ -57,31 +48,21 @@ class Utilisateur extends Database
 
 	public function setMotDePasse($value)
 	{
-		// Reçoit le mot de passe en clair et le stocke haché
 		if ($value === '') throw new Exception('Le mot de passe est obligatoire.');
 		if (mb_strlen($value) < 8) throw new Exception('Le mot de passe doit contenir au moins 8 caractères.');
 
 		$this->mot_de_passe = password_hash($value, PASSWORD_DEFAULT);
 	}
 
-	public function setRole($value)
-	{
-		if ($value === '') throw new Exception('Le rôle est obligatoire.');
-		if (!\in_array($value, ['admin', 'etudiant'])) throw new Exception("Ce rôle n'existe pas.");
-
-		$this->role = $value;
-	}
-
 	public function setEtudiantId($value)
 	{
-		// Vide pour un admin, id de la fiche pour un étudiant
 		if ($value === '' || $value === null) {
 			$this->etudiant_id = null;
 			return;
 		}
-		if (!ctype_digit((string) $value)) throw new Exception("L'identifiant de l'étudiant ne doit contenir que des chiffres.");
+		if (!is_numeric($value)) throw new Exception("L'identifiant de l'étudiant ne doit contenir que des chiffres.");
 
-		$this->etudiant_id = (int) $value;
+		$this->etudiant_id = $value;
 	}
 
 	public function emailExists()
@@ -94,7 +75,6 @@ class Utilisateur extends Database
 
 	public function login($mot_de_passe)
 	{
-		// À appeler après setEmail(). Renvoie l'utilisateur (sans le mot de passe) ou false.
 		$sql = $this->db->prepare('SELECT * FROM utilisateur WHERE email = :email');
 		$sql->bindValue(':email', $this->email, PDO::PARAM_STR);
 		$sql->execute();
@@ -120,7 +100,6 @@ class Utilisateur extends Database
 
 	public function update()
 	{
-		// Email, rôle et fiche liée (le mot de passe se change avec updateMotDePasse)
 		$sql = $this->db->prepare('UPDATE `utilisateur` SET `email` = :email, `role` = :role, `etudiant_id` = :etudiant_id WHERE `id` = :id');
 		$sql->bindValue(':email', $this->email, PDO::PARAM_STR);
 		$sql->bindValue(':role', $this->role, PDO::PARAM_STR);
@@ -137,10 +116,4 @@ class Utilisateur extends Database
 		return $sql->execute();
 	}
 
-	public function delete()
-	{
-		$sql = $this->db->prepare('DELETE FROM `utilisateur` WHERE `id` = :id');
-		$sql->bindValue(':id', $this->id, PDO::PARAM_INT);
-		return $sql->execute();
-	}
 }

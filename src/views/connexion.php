@@ -1,29 +1,29 @@
 <?php ob_start() ?>
 
-<section class="page">
-	<h1 class="page__title bricolage-grotesque">Connexion</h1>
+<section class="page petite">
+	<h1 class="bricolage-grotesque">Connexion</h1>
 
-	<form class="card form manrope" method="post" action="/connexion">
-		<span class="error"><?= $errors['global'] ?? '' ?></span>
+	<form class="cadre form manrope" method="post" action="/connexion">
+		<span class="erreur"><?= $errors['global'] ?? '' ?></span>
 
-		<label class="field">Email
+		<label>Email
 			<input type="email" name="email" value="<?= htmlspecialchars($_POST['email'] ?? '') ?>" required>
-			<span class="error"><?= $errors['email'] ?? '' ?></span>
+			<span class="erreur"><?= $errors['email'] ?? '' ?></span>
 		</label>
 
-		<label class="field">Mot de passe
+		<label>Mot de passe
 			<input type="password" name="mot_de_passe" required>
-			<span class="error"><?= $errors['mot_de_passe'] ?? '' ?></span>
+			<span class="erreur"><?= $errors['mot_de_passe'] ?? '' ?></span>
 		</label>
 
-		<button class="btn" type="submit">Se connecter</button>
+		<button class="btn btn-rose" type="submit">Se connecter</button>
 	</form>
 </section>
 
 <?php
 render('default', true, [
 	'title' => 'Connexion',
-	'css' => 'connexion',
+	'css' => ['espace'],
 	'content' => ob_get_clean(),
 ]);
 ?>

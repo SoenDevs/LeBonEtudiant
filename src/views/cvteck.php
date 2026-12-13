@@ -25,7 +25,7 @@
 <?php
 render('default', true, [
 	'title' => 'Cv teck',
-	'css' => 'cvteck',
+	'css' => ['cvteck'],
 	'content' => ob_get_clean(),
 ]);
 ?>

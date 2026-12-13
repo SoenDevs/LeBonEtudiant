@@ -5,14 +5,25 @@ $user = new Models\Utilisateur();
 
 try {
 	$etudiant->setId($_GET['id'] ?? '');
-	$fiche = $etudiant->getById();
-	if (!$fiche) throw new Exception("Cet étudiant n'existe pas.");
-	$user->setEtudiantId($fiche['id']);
-	$compte = $user->getByEtudiantId();
 } catch (Exception $e) {
-	$_SESSION['flash'] = ['type' => 'erreur', 'texte' => $e->getMessage()];
+	$_SESSION['error'] = $e->getMessage();
 	redirectTo('/admin/user');
 }
+
+$fiche = $etudiant->getById();
+if (!$fiche) {
+	$_SESSION['error'] = "Cet étudiant n'existe pas.";
+	redirectTo('/admin/user');
+}
+
+try {
+	$user->setEtudiantId($fiche['id']);
+} catch (Exception $e) {
+	$_SESSION['error'] = $e->getMessage();
+	redirectTo('/admin/user');
+}
+
+$compte = $user->getByEtudiantId();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 	try {
@@ -29,10 +40,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 	try {
 		$user->setEmail($_POST['email']);
-		$etudiant->setEmail($_POST['email']);
-		if ($_POST['email'] !== $compte['email'] && $user->emailExists()) throw new Exception('Un compte existe déjà avec cet email.');
 	} catch (Exception $e) {
 		$errors['email'] = $e->getMessage();
+	}
+
+	try {
+		$etudiant->setEmail($_POST['email']);
+	} catch (Exception $e) {
+		$errors['email'] = $e->getMessage();
+	}
+
+	if ($_POST['email'] !== $compte['email'] && $user->emailExists()) {
+		$errors['email'] = 'Un compte existe déjà avec cet email.';
 	}
 
 	try {
@@ -89,20 +108,70 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 		$errors['logiciels'] = $e->getMessage();
 	}
 
+	try {
+		$etudiant->setPhoto($fiche['photo'] ?? '');
+	} catch (Exception $e) {
+		$errors['global'] = $e->getMessage();
+	}
+
+	try {
+		$etudiant->setEmailPublic($fiche['email_public']);
+	} catch (Exception $e) {
+		$errors['global'] = $e->getMessage();
+	}
+
+	try {
+		$user->setId($compte['id']);
+	} catch (Exception $e) {
+		$errors['global'] = $e->getMessage();
+	}
+
 	if (!$errors) {
 		try {
-			$etudiant->setPhoto($fiche['photo'] ?? '');
 			$etudiant->update();
+		} catch (Exception $e) {
+			$errors['global'] = $e->getMessage();
+		}
+
+		try {
 			$etudiant->updateCompetences();
+		} catch (Exception $e) {
+			$errors['global'] = $e->getMessage();
+		}
+
+		try {
 			$etudiant->updateLogiciels();
-			$user->setId($compte['id']);
+		} catch (Exception $e) {
+			$errors['global'] = $e->getMessage();
+		}
+
+		try {
 			$user->update();
-			$_SESSION['flash'] = ['type' => 'succes', 'texte' => 'Fiche enregistrée.'];
-			redirectTo('/admin/user');
 		} catch (Exception $e) {
 			$errors['global'] = $e->getMessage();
 		}
 	}
+
+	if (!$errors) {
+		$_SESSION['success'] = 'Fiche enregistrée.';
+		redirectTo('/admin/user');
+	}
+}
+
+$form = $fiche;
+$form['email'] = $compte['email'];
+if ($_POST) {
+	$form = $_POST;
+}
+
+$mesCompetences = [];
+foreach ($etudiant->getCompetences() as $c) {
+	$mesCompetences[$c['id']] = $c['nom'];
+}
+
+$mesLogiciels = [];
+foreach ($etudiant->getLogiciels() as $l) {
+	$mesLogiciels[$l['id']] = $l['nom'];
 }
 
 $specialite = new Models\Specialite();
@@ -110,12 +179,12 @@ $competence = new Models\Competence();
 $logiciel = new Models\Logiciel();
 
 render('admin/membre', false, [
-	'etudiant' => $_POST + ['email' => $compte['email']] + $fiche,
+	'etudiant' => $form,
 	'id' => $fiche['id'],
 	'errors' => $errors,
 	'specialites' => $specialite->getAll(),
 	'competences' => $competence->getAll(),
 	'logiciels' => $logiciel->getAll(),
-	'mesCompetences' => $_POST ? ($_POST['competences'] ?? []) : array_column($etudiant->getCompetences(), 'id'),
-	'mesLogiciels' => $_POST ? ($_POST['logiciels'] ?? []) : array_column($etudiant->getLogiciels(), 'id'),
+	'mesCompetences' => $mesCompetences,
+	'mesLogiciels' => $mesLogiciels,
 ]);
