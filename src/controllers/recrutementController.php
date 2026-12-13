@@ -1,4 +1,0 @@
-<?php
-
-render('recrutement', false, [
-]);
