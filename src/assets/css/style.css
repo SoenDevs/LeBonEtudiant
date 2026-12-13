@@ -88,3 +88,133 @@ body {
 .header a[aria-current="page"] [fill="#F4EBDD"] {
     fill: var(--turquoise);
 }
+
+/* Petites étiquettes : niveau, spécialité, statut */
+.ligne {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.4rem;
+}
+
+.niveau,
+.specialite,
+.statut,
+.tag {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.25rem;
+	padding: 0.2rem 0.65rem;
+	border: 1.5px solid transparent;
+	border-radius: 99px;
+	font-family: "Manrope", sans-serif;
+	font-size: 0.75rem;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.niveau {
+	border-radius: 6px;
+	background: var(--blue);
+	color: white;
+	font-weight: 800;
+}
+
+.specialite {
+	background: var(--turquoise);
+	color: white;
+}
+
+.tag {
+	border-color: var(--blue);
+	color: var(--blue);
+}
+
+.disponible {
+	border-color: #2E9E4F;
+	background: #E3F6E7;
+	color: #2E9E4F;
+}
+
+.en_discussion {
+	border-color: #D9820B;
+	background: #FFF0D9;
+	color: #D9820B;
+}
+
+.occupe {
+	border-color: var(--pink);
+	background: #FBE4F0;
+	color: var(--pink);
+}
+
+/* Têtes des membres d'un projet + popup */
+.groupe {
+	display: flex;
+	padding-left: 0.5rem;
+	border: 0;
+	background: none;
+	cursor: pointer;
+}
+
+.groupe img,
+.groupe ion-icon {
+	width: 2rem;
+	height: 2rem;
+	margin-left: -0.5rem;
+	border: 2px solid var(--blue);
+	border-radius: 50%;
+	background: white;
+	object-fit: cover;
+}
+
+.popup {
+	margin: auto;
+	width: 19rem;
+	padding: 1.25rem 1.5rem;
+	border: 3px solid var(--blue);
+	border-radius: 16px;
+	background: #F4F1EC;
+	color: var(--blue);
+}
+
+.popup::backdrop {
+	background: rgba(0, 0, 0, 0.35);
+}
+
+.popup p {
+	font-size: 1.2rem;
+	font-weight: 700;
+	text-align: center;
+}
+
+.popup a {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	padding: 0.75rem 0;
+	border-bottom: 1px solid var(--blue);
+	color: var(--blue);
+	text-decoration: none;
+}
+
+.popup img {
+	width: 3rem;
+	height: 3rem;
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+/* Message success / error en haut de page */
+.message {
+	margin: 1rem;
+	padding: 1rem;
+	border-radius: 12px;
+	background: #E3F4F1;
+	color: var(--blue);
+}
+
+.message-error {
+	background: #FBE4F0;
+	color: var(--pink);
+}

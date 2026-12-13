@@ -1,0 +1,246 @@
+/* Pages admin, connexion et "mes projets" */
+.page {
+	max-width: 60rem;
+	margin: auto;
+	padding: 1.25rem 1rem 6rem;
+	color: var(--blue);
+}
+
+.petite {
+	max-width: 26rem;
+}
+
+.page h1 {
+	margin-bottom: 1.25rem;
+	font-size: 2.25rem;
+}
+
+.retour {
+	color: var(--blue);
+	font-weight: 700;
+	text-decoration: none;
+}
+
+/* Tuiles de l'accueil admin */
+.tuiles {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+	gap: 1rem;
+}
+
+.tuile {
+	padding: 1.25rem;
+	border-radius: 20px;
+	background: var(--blue);
+	color: white;
+	text-decoration: none;
+}
+
+.tuile strong {
+	display: block;
+	font-size: 2rem;
+}
+
+.tuile-turquoise {
+	background: var(--turquoise);
+}
+
+.tuile-rose {
+	background: var(--pink);
+}
+
+/* Cadre (formulaires repliables, cartes) */
+.cadre {
+	margin-bottom: 1rem;
+	padding: 1rem;
+	border: 2px solid var(--blue);
+	border-radius: 20px;
+	background: var(--white);
+}
+
+.cadre summary {
+	font-weight: 700;
+	cursor: pointer;
+}
+
+/* Formulaires */
+.form {
+	display: grid;
+	gap: 1rem;
+	margin-top: 1rem;
+}
+
+.form label,
+.form fieldset {
+	display: grid;
+	gap: 0.35rem;
+	border: 0;
+	font-weight: 700;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="url"],
+input[type="tel"],
+input[type="date"],
+input[type="search"],
+input[type="file"],
+select,
+textarea {
+	width: 100%;
+	box-sizing: border-box;
+	padding: 0.65rem 0.75rem;
+	border: 2px solid #D9D2C5;
+	border-radius: 12px;
+	background: white;
+	color: var(--blue);
+	font: inherit;
+}
+
+.erreur {
+	color: var(--pink);
+	font-size: 0.85rem;
+}
+
+.erreur:empty {
+	display: none;
+}
+
+/* Cases à cocher en forme de pastilles */
+.chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.chip input {
+	display: none;
+}
+
+.chip span {
+	display: inline-block;
+	padding: 0.4rem 0.8rem;
+	border: 2px solid var(--blue);
+	border-radius: 99px;
+	background: white;
+	font-size: 0.85rem;
+	font-weight: 500;
+	cursor: pointer;
+}
+
+.chip input:checked + span {
+	background: var(--blue);
+	color: white;
+}
+
+/* Boutons */
+.btn {
+	padding: 0.6rem 1rem;
+	border: 2px solid var(--blue);
+	border-radius: 12px;
+	background: white;
+	color: var(--blue);
+	font: inherit;
+	font-weight: 700;
+	text-align: center;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.btn-rose {
+	border-color: var(--pink);
+	background: var(--pink);
+	color: white;
+}
+
+.btn-danger {
+	border-color: var(--pink);
+	color: var(--pink);
+}
+
+.actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 0.5rem;
+}
+
+.recherche {
+	display: flex;
+	gap: 0.5rem;
+	margin-bottom: 1rem;
+}
+
+.vide {
+	padding: 2rem;
+	text-align: center;
+}
+
+/* Liste des projets */
+.projets {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+	gap: 1rem;
+	list-style: none;
+}
+
+.projet {
+	overflow: hidden;
+	border: 2px solid var(--blue);
+	border-radius: 20px;
+	background: white;
+}
+
+.projet img {
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+}
+
+.projet .infos {
+	display: grid;
+	gap: 0.6rem;
+	padding: 1rem;
+}
+
+/* Admin : utilisateurs */
+.utilisateurs {
+	display: grid;
+	gap: 0.75rem;
+	list-style: none;
+}
+
+.utilisateurs li {
+	display: grid;
+	gap: 0.5rem;
+	padding: 1rem;
+	border: 2px solid #DDD;
+	border-radius: 20px;
+}
+
+.badge {
+	justify-self: start;
+	padding: 0.2rem 0.6rem;
+	border-radius: 99px;
+	background: var(--turquoise);
+	color: white;
+	font-size: 0.8rem;
+}
+
+.badge-admin {
+	background: var(--pink);
+}
+
+/* Admin : compétences & logiciels */
+.catalogue {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+	gap: 1rem;
+	align-items: start;
+}
+
+.item {
+	display: flex;
+	gap: 0.4rem;
+	margin-top: 0.4rem;
+}

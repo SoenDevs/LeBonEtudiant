@@ -1,5 +1,9 @@
 <?php
-const STATUTS = ['disponible' => 'Disponible', 'en_discussion' => 'En discussion', 'occupe' => 'Occupé'];
+const STATUTS = [
+	'disponible' => ['label' => 'Disponible', 'icone' => 'checkmark-circle'],
+	'en_discussion' => ['label' => 'En discussion', 'icone' => 'chatbubble-ellipses'],
+	'occupe' => ['label' => 'Occupé', 'icone' => 'close-circle'],
+];
 
 function redirectTo($path)
 {
