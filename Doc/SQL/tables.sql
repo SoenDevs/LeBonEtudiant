@@ -14,6 +14,7 @@ CREATE TABLE IF NOT EXISTS `etudiant` (
 	`accroche` varchar(255),
 	`portfolio_url` varchar(255),
 	`email` varchar(150),
+	`email_public` tinyint(1) NOT NULL DEFAULT 0,
 	`telephone` varchar(20),
 	`statut` enum('disponible','en_discussion','occupe') NOT NULL DEFAULT 'disponible',
 	`specialite_id` int NOT NULL,
