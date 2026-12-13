@@ -28,7 +28,7 @@ class Projet extends Database
 	
 	public function getRandomProjects()
 	{
-        $sql = $this->db->prepare('SELECT * FROM projet ORDER BY RAND() LIMIT :limit');
+        $sql = $this->db->prepare('SELECT p.*, (SELECT GROUP_CONCAT(e.photo) FROM etudiant_projet ep JOIN etudiant e ON e.id = ep.etudiant_id WHERE ep.projet_id = p.id) AS photos FROM projet p ORDER BY RAND() LIMIT :limit');
         $sql->bindValue(':limit', 3, PDO::PARAM_INT);
         $sql->execute();
         return $sql->fetchAll(PDO::FETCH_ASSOC);

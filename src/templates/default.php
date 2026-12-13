@@ -13,7 +13,8 @@
 
 <body>
 	<main>
-	    <?php render("partials/header", true) ?>
+		<?php render("partials/header", true) ?>
+		<?php render("partials/flash", true) ?>
 		<?= $content ?>
 		<?php render("partials/footer", true) ?>
 	</main>

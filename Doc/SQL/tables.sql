@@ -85,8 +85,6 @@ ALTER TABLE `etudiant_projet` ADD CONSTRAINT `fk_etudiant_projet_projet_id` FORE
 ALTER TABLE `demande_contact` ADD CONSTRAINT `fk_demande_contact_etudiant_id` FOREIGN KEY (`etudiant_id`) REFERENCES `etudiant` (`id`) ON DELETE SET NULL;
 ALTER TABLE `utilisateur` ADD CONSTRAINT `fk_utilisateur_etudiant_id` FOREIGN KEY (`etudiant_id`) REFERENCES `etudiant` (`id`) ON DELETE CASCADE;
 
--- ===== DONNÉES DE TEST (fictives) =====
-
 SET NAMES utf8mb4;
 
 INSERT INTO `specialite` (`id`, `nom`, `couleur`) VALUES

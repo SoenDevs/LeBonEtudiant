@@ -1,13 +1,18 @@
 <?php ob_start() ?>
 
-<section class="admin">
-	<a class="admin__back manrope" href="/deconnexion">Se déconnecter</a>
-	<h1 class="bricolage-grotesque">Administration</h1>
+<section class="page">
+	<div class="page__top manrope">
+		<span class="eyebrow">Espace admin</span>
+		<a class="link" href="/deconnexion">Se déconnecter</a>
+	</div>
 
-	<div class="admin__cards">
-		<a class="admin__card manrope" href="/admin/user">
-			<span class="admin__card-number"><?= $nbUsers ?></span>
-			<span>Utilisateurs</span>
+	<h1 class="page__title bricolage-grotesque">Administration</h1>
+
+	<div class="tiles manrope">
+		<a class="tile" href="/admin/user">
+			<span class="tile__number"><?= $nbUsers ?></span>
+			<span class="tile__label">Utilisateurs</span>
+			<span class="tile__meta">Créer, modifier, réinitialiser, supprimer</span>
 		</a>
 	</div>
 </section>
