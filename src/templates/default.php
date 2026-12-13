@@ -17,6 +17,7 @@
 		<?php render("partials/message", true) ?>
 		<?= $content ?>
 		<?php render("partials/footer", true) ?>
+		<?php render("partials/nav", true) ?>
 	</main>
 
 	<script type="module" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"></script>
