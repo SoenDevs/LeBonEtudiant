@@ -1,17 +1,13 @@
 <?php ob_start() ?>
 
-<section class="slides">
-	<div class="haut">
-		<?php if ($historique) { ?>
-			<h1 class="bricolage-grotesque">Mon historique</h1>
-			<a href="/slides"><ion-icon name="arrow-forward"></ion-icon></a>
-		<?php } else { ?>
+<section class="slides <?= $historique ? 'voir-historique' : '' ?>">
+
+	<div class="bloc-slides">
+		<div class="haut">
 			<h1 class="bricolage-grotesque">Slides</h1>
 			<a href="/slides?historique"><ion-icon name="list"></ion-icon></a>
-		<?php } ?>
-	</div>
+		</div>
 
-	<?php if (!$historique) { ?>
 		<p class="question bricolage-grotesque">Qui fera la différence ?</p>
 
 		<div class="pile">
@@ -22,37 +18,39 @@
 				<article class="carte manrope">
 					<img src="/assets/<?= $carte['photo'] ?>" onerror="this.src='/assets/img/profil-defaut.svg'" alt="">
 
-					<div class="entete">
-						<h2 class="bricolage-grotesque"><?= htmlspecialchars($carte['prenom'] . ' ' . $carte['nom']) ?></h2>
-						<span class="niveau"><?= $carte['niveau'] ?></span>
-					</div>
-
-					<div class="ligne">
-						<span class="specialite"><?= htmlspecialchars($carte['specialite_nom']) ?></span>
-						<span class="statut <?= $carte['statut'] ?>">
-							<ion-icon name="<?= STATUTS[$carte['statut']]['icone'] ?>"></ion-icon>
-							<?= STATUTS[$carte['statut']]['label'] ?>
-						</span>
-					</div>
-
-					<p class="info"><ion-icon name="checkbox"></ion-icon> <?= ucfirst($carte['contrat']) ?></p>
-
-					<?php if ($carte['email_public']) { ?>
-						<p class="info"><ion-icon name="mail-outline"></ion-icon> <?= htmlspecialchars($carte['email']) ?></p>
-					<?php } else { ?>
-						<p class="info"><ion-icon name="mail-outline"></ion-icon> contact-compiegne@lamanu.fr</p>
-					<?php } ?>
-
-					<?php if ($carte['accroche']) { ?>
-						<div class="bio">
-							<p><ion-icon name="person"></ion-icon> Bio</p>
-							<p><?= htmlspecialchars($carte['accroche']) ?></p>
+					<div class="details">
+						<div class="entete">
+							<h2 class="bricolage-grotesque"><?= htmlspecialchars($carte['prenom'] . ' ' . $carte['nom']) ?></h2>
+							<span class="niveau"><?= $carte['niveau'] ?></span>
 						</div>
-					<?php } ?>
 
-					<?php if ($carte['portfolio_url']) { ?>
-						<a class="info" href="<?= htmlspecialchars($carte['portfolio_url']) ?>" target="_blank"><ion-icon name="link"></ion-icon> Lien portfolio</a>
-					<?php } ?>
+						<div class="ligne">
+							<span class="specialite"><?= htmlspecialchars($carte['specialite_nom']) ?></span>
+							<span class="statut <?= $carte['statut'] ?>">
+								<ion-icon name="<?= STATUTS[$carte['statut']]['icone'] ?>"></ion-icon>
+								<?= STATUTS[$carte['statut']]['label'] ?>
+							</span>
+						</div>
+
+						<p class="info"><ion-icon name="checkbox"></ion-icon> <?= ucfirst($carte['contrat']) ?></p>
+
+						<?php if ($carte['email_public']) { ?>
+							<p class="info"><ion-icon name="mail-outline"></ion-icon> <?= htmlspecialchars($carte['email']) ?></p>
+						<?php } else { ?>
+							<p class="info"><ion-icon name="mail-outline"></ion-icon> contact-compiegne@lamanu.fr</p>
+						<?php } ?>
+
+						<?php if ($carte['accroche']) { ?>
+							<div class="bio">
+								<p><ion-icon name="person"></ion-icon> Bio</p>
+								<p><?= htmlspecialchars($carte['accroche']) ?></p>
+							</div>
+						<?php } ?>
+
+						<?php if ($carte['portfolio_url']) { ?>
+							<a class="info" href="<?= htmlspecialchars($carte['portfolio_url']) ?>" target="_blank"><ion-icon name="link"></ion-icon> Lien portfolio</a>
+						<?php } ?>
+					</div>
 				</article>
 			<?php } else { ?>
 				<form class="fin manrope" method="post">
@@ -72,41 +70,53 @@
 
 			<script src="/assets/js/slides.js"></script>
 		<?php } ?>
+	</div>
 
-	<?php } else { ?>
+	<div class="bloc-historique">
+		<div class="haut">
+			<h1 class="bricolage-grotesque">Mon historique</h1>
+			<a href="/slides"><ion-icon name="arrow-forward"></ion-icon></a>
+		</div>
+
 		<ul class="historique manrope">
-			<?php foreach ($gardes as $et) { ?>
-				<li>
-					<a class="lien" href="/profil?id=<?= $et['id'] ?>">
-						<img src="/assets/<?= $et['photo'] ?>" onerror="this.src='/assets/img/profil-defaut.svg'" alt="">
-						<div>
-							<p class="nom"><?= htmlspecialchars($et['prenom'] . ' ' . $et['nom']) ?></p>
-							<div class="ligne">
-								<span class="specialite"><?= htmlspecialchars($et['specialite_nom']) ?></span>
-								<span class="statut <?= $et['statut'] ?>">
-									<ion-icon name="<?= STATUTS[$et['statut']]['icone'] ?>"></ion-icon>
-									<?= STATUTS[$et['statut']]['label'] ?>
-								</span>
+			<?php foreach ($gardes as $i => $et) { ?>
+				<?php if ($i < 6 || $tout) { ?>
+					<li>
+						<a class="lien" href="/profil?id=<?= $et['id'] ?>">
+							<img src="/assets/<?= $et['photo'] ?>" onerror="this.src='/assets/img/profil-defaut.svg'" alt="">
+							<div>
+								<p class="nom bricolage-grotesque"><?= htmlspecialchars($et['prenom'] . ' ' . $et['nom']) ?></p>
+								<div class="ligne">
+									<span class="specialite"><?= htmlspecialchars($et['specialite_nom']) ?></span>
+									<span class="statut <?= $et['statut'] ?>">
+										<ion-icon name="<?= STATUTS[$et['statut']]['icone'] ?>"></ion-icon>
+										<?= STATUTS[$et['statut']]['label'] ?>
+									</span>
+								</div>
 							</div>
-						</div>
-					</a>
+						</a>
 
-					<div class="droite">
-						<span class="niveau"><?= $et['niveau'] ?></span>
-						<?php if ($et['email_public']) { ?>
-							<a class="mail" href="mailto:<?= htmlspecialchars($et['email']) ?>">Envoyer un mail</a>
-						<?php } else { ?>
-							<a class="mail" href="mailto:contact-compiegne@lamanu.fr">Envoyer un mail</a>
-						<?php } ?>
-					</div>
-				</li>
+						<div class="droite">
+							<span class="niveau"><?= $et['niveau'] ?></span>
+							<?php if ($et['email_public']) { ?>
+								<a class="mail" href="mailto:<?= htmlspecialchars($et['email']) ?>">Envoyer un mail</a>
+							<?php } else { ?>
+								<a class="mail" href="mailto:contact-compiegne@lamanu.fr">Envoyer un mail</a>
+							<?php } ?>
+						</div>
+					</li>
+				<?php } ?>
 			<?php } ?>
 		</ul>
+
+		<?php if (count($gardes) > 6 && !$tout) { ?>
+			<a class="voir-plus manrope" href="/slides?historique&tout">Voir plus</a>
+		<?php } ?>
 
 		<?php if (!$gardes) { ?>
 			<p class="vide manrope">Aucun profil gardé pour l'instant. Glissez une carte vers la droite pour la garder ici.</p>
 		<?php } ?>
-	<?php } ?>
+	</div>
 </section>
 
 <?php

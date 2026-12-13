@@ -1,8 +1,24 @@
+body {
+	overflow-x: hidden;
+}
+
 .slides {
 	max-width: 26rem;
 	margin: auto;
 	padding: 1.25rem 1rem 1rem;
 	color: var(--blue);
+}
+
+.bloc-historique {
+	display: none;
+}
+
+.voir-historique .bloc-slides {
+	display: none;
+}
+
+.voir-historique .bloc-historique {
+	display: block;
 }
 
 .haut {
@@ -16,20 +32,21 @@
 }
 
 .haut a {
-	padding: 0.3rem 0.4rem;
+	display: flex;
+	padding: 0.4rem;
 	border: 2px solid var(--blue);
-	border-radius: 8px;
+	border-radius: 12px;
+	background: white;
 	color: var(--blue);
-	font-size: 1.6rem;
+	font-size: 1.5rem;
 }
 
 .question {
-	margin: 1rem 0;
-	font-size: 1.6rem;
+	margin: 1rem 0 1.25rem;
+	font-size: 1.5rem;
 	text-align: center;
 }
 
-/* La pile : 2 cartes bleues derrière + la carte de l'étudiant */
 .pile {
 	position: relative;
 	height: 26rem;
@@ -41,7 +58,7 @@
 	top: 6%;
 	bottom: 4%;
 	width: 70%;
-	border-radius: 18px;
+	border-radius: 20px;
 	background: var(--blue);
 }
 
@@ -53,6 +70,7 @@
 .fond-droite {
 	right: 0;
 	transform: rotate(4deg);
+	opacity: 0.85;
 }
 
 .carte,
@@ -63,10 +81,11 @@
 	flex-direction: column;
 	gap: 0.5rem;
 	padding: 0.65rem;
-	border: 1.5px solid var(--blue);
-	border-radius: 16px;
+	border: 2px solid var(--blue);
+	border-radius: 20px;
 	background: white;
 	color: black;
+	box-shadow: 0 10px 25px rgba(28, 78, 109, 0.25);
 }
 
 .carte {
@@ -75,18 +94,30 @@
 	cursor: grab;
 }
 
+.carte:active {
+	cursor: grabbing;
+}
+
 .carte img {
 	flex: 1;
 	min-height: 0;
 	border-radius: 14px;
+	background: var(--blue);
 	object-fit: cover;
 	pointer-events: none;
+}
+
+.details {
+	display: flex;
+	flex-direction: column;
+	gap: 0.45rem;
 }
 
 .entete {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
+	gap: 0.5rem;
 }
 
 .carte h2 {
@@ -94,24 +125,39 @@
 }
 
 .info {
+	display: flex;
+	align-items: center;
+	gap: 0.35rem;
+	overflow-wrap: anywhere;
 	color: black;
 	font-size: 0.8rem;
 	font-weight: 700;
 	text-decoration: none;
 }
 
+.info ion-icon {
+	flex-shrink: 0;
+	color: var(--blue);
+}
+
 .bio {
-	padding: 0.4rem 0.5rem;
+	padding: 0.45rem 0.6rem;
 	border: 1.5px solid var(--blue);
-	border-radius: 4px;
+	border-radius: 6px;
 	font-size: 0.8rem;
 }
 
-/* Écran "vous avez tout vu" */
+.bio p:first-child {
+	font-weight: 700;
+}
+
 .fin {
 	align-items: center;
 	justify-content: center;
+	gap: 0.75rem;
+	padding: 1.5rem;
 	font-weight: 700;
+	text-align: center;
 }
 
 .fin ion-icon {
@@ -120,7 +166,7 @@
 }
 
 .fin button {
-	padding: 0.6rem 1.2rem;
+	padding: 0.7rem 1.4rem;
 	border: 0;
 	border-radius: 12px;
 	background: var(--pink);
@@ -129,21 +175,31 @@
 	cursor: pointer;
 }
 
-/* Boutons ✕ et ♥ */
 .choix {
 	display: flex;
 	justify-content: center;
-	gap: 1.25rem;
+	gap: 1.5rem;
 	margin-top: 1.25rem;
 }
 
 .choix button {
+	display: grid;
+	place-items: center;
 	width: 4.5rem;
 	height: 4.5rem;
 	border: 0;
 	border-radius: 50%;
-	font-size: 2.75rem;
+	font-size: 2.5rem;
 	cursor: pointer;
+	transition: transform 0.15s;
+}
+
+.choix button:hover {
+	transform: scale(1.08);
+}
+
+.choix button:active {
+	transform: scale(0.9);
 }
 
 .non {
@@ -156,15 +212,15 @@
 	color: var(--turquoise);
 }
 
-/* Historique */
 .historique {
+	margin-top: 1rem;
 	list-style: none;
 }
 
 .historique li {
 	display: flex;
 	align-items: center;
-	gap: 0.65rem;
+	gap: 0.75rem;
 	padding: 0.9rem 0;
 	border-bottom: 1px solid var(--blue);
 }
@@ -173,21 +229,25 @@
 	display: flex;
 	flex: 1;
 	align-items: center;
-	gap: 0.65rem;
+	gap: 0.75rem;
+	min-width: 0;
 	text-decoration: none;
 }
 
 .lien img {
-	width: 2.9rem;
-	height: 2.9rem;
-	border: 2px solid var(--turquoise);
+	flex-shrink: 0;
+	width: 3rem;
+	height: 3rem;
+	border: 2px solid var(--blue);
 	border-radius: 50%;
+	background: var(--blue);
 	object-fit: cover;
 }
 
 .nom {
 	margin-bottom: 0.3rem;
 	color: black;
+	font-size: 1.1rem;
 	font-weight: 700;
 }
 
@@ -198,19 +258,158 @@
 }
 
 .mail {
-	padding: 0.2rem 0.5rem;
-	border: 1px solid var(--blue);
+	padding: 0.25rem 0.55rem;
+	border: 1.5px solid var(--blue);
 	border-radius: 4px;
 	color: var(--blue);
-	font-size: 0.65rem;
+	font-size: 0.7rem;
+	font-weight: 600;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.mail:hover {
+	background: var(--blue);
+	color: white;
+}
+
+.voir-plus {
+	display: block;
+	margin-top: 1rem;
+	color: var(--blue);
+	font-weight: 700;
+	text-align: right;
 	text-decoration: none;
 }
 
 .vide {
 	margin-top: 2rem;
 	text-align: center;
+	opacity: 0.7;
 }
 
-body {
-	overflow-x: hidden;
+@media (min-width: 700px) {
+	.slides {
+		max-width: 30rem;
+		padding-top: 2rem;
+	}
+
+	.haut h1 {
+		font-size: 2.5rem;
+	}
+
+	.question {
+		font-size: 1.8rem;
+	}
+
+	.carte h2 {
+		font-size: 1.6rem;
+	}
+
+	.info,
+	.bio {
+		font-size: 0.9rem;
+	}
+}
+
+@media (min-width: 1000px) {
+	.slides {
+		max-width: 68rem;
+		padding: 2rem 2.5rem 1rem;
+	}
+
+	.bloc-slides,
+	.voir-historique .bloc-slides,
+	.bloc-historique {
+		display: block;
+	}
+
+	.bloc-historique {
+		margin-top: 5rem;
+	}
+
+	.haut a {
+		display: none;
+	}
+
+	.haut h1 {
+		font-size: 3rem;
+	}
+
+	.question {
+		margin: -0.5rem 0 2rem;
+		font-size: 2.2rem;
+	}
+
+	.pile {
+		height: 33rem;
+	}
+
+	.fond-gauche {
+		inset: 0 8%;
+		width: auto;
+		border-radius: 6px;
+		transform: none;
+	}
+
+	.fond-droite {
+		display: none;
+	}
+
+	.carte,
+	.fin {
+		inset: 0 6%;
+		height: 16.5rem;
+		margin: auto 0;
+		border-radius: 6px;
+		background: #F3F0EA;
+	}
+
+	.carte {
+		flex-direction: row;
+		gap: 2.5rem;
+		padding: 1rem 4rem 1rem 5rem;
+	}
+
+	.carte img {
+		flex: none;
+		width: 13rem;
+		height: 100%;
+		border-radius: 12px;
+	}
+
+	.details {
+		flex: 1;
+		justify-content: center;
+	}
+
+	.carte h2 {
+		font-size: 2.2rem;
+	}
+
+	.bio {
+		max-width: 28rem;
+		min-height: 3.5rem;
+	}
+
+	.choix {
+		margin-top: 1rem;
+	}
+
+	.historique li {
+		padding: 1.25rem 0;
+	}
+
+	.lien {
+		gap: 1.5rem;
+	}
+
+	.lien img {
+		width: 3.75rem;
+		height: 3.75rem;
+	}
+
+	.nom {
+		font-size: 2rem;
+	}
 }
