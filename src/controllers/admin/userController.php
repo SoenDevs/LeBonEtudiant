@@ -20,10 +20,18 @@ if ($action === 'creer') {
 
 	try {
 		$user->setEmail($_POST['email']);
-		$etudiant->setEmail($_POST['email']);
-		if ($user->emailExists()) throw new Exception('Un compte existe déjà avec cet email.');
 	} catch (Exception $e) {
 		$errors['email'] = $e->getMessage();
+	}
+
+	try {
+		$etudiant->setEmail($_POST['email']);
+	} catch (Exception $e) {
+		$errors['email'] = $e->getMessage();
+	}
+
+	if ($user->emailExists()) {
+		$errors['email'] = 'Un compte existe déjà avec cet email.';
 	}
 
 	try {
@@ -47,40 +55,80 @@ if ($action === 'creer') {
 	if (!$errors) {
 		try {
 			$etudiant->add();
-			$mdp = genererMotDePasse();
-			$user->setMotDePasse($mdp);
-			$user->setEtudiantId($etudiant->getId());
-			$user->add();
-			$_SESSION['flash'] = ['type' => 'succes', 'texte' => 'Compte créé.', 'email' => $_POST['email'], 'mdp' => $mdp];
-			redirectTo('/admin/user');
 		} catch (Exception $e) {
 			$errors['global'] = $e->getMessage();
 		}
 	}
+
+	$mdp = genererMotDePasse();
+
+	if (!$errors) {
+		try {
+			$user->setMotDePasse($mdp);
+		} catch (Exception $e) {
+			$errors['global'] = $e->getMessage();
+		}
+
+		try {
+			$user->setEtudiantId($etudiant->getId());
+		} catch (Exception $e) {
+			$errors['global'] = $e->getMessage();
+		}
+	}
+
+	if (!$errors) {
+		try {
+			$user->add();
+		} catch (Exception $e) {
+			$errors['global'] = $e->getMessage();
+		}
+	}
+
+	if (!$errors) {
+		$_SESSION['success'] = "Compte créé. Login : {$_POST['email']} / Mot de passe : $mdp";
+		redirectTo('/admin/user');
+	}
 }
 
 if ($action === 'reinitialiser') {
+	$user = new Models\Utilisateur();
+	$mdp = genererMotDePasse();
+
 	try {
-		$user = new Models\Utilisateur();
 		$user->setId($_POST['id']);
-		$mdp = genererMotDePasse();
-		$user->setMotDePasse($mdp);
-		$user->updateMotDePasse();
-		$_SESSION['flash'] = ['type' => 'succes', 'texte' => 'Mot de passe réinitialisé.', 'email' => $_POST['email'], 'mdp' => $mdp];
 	} catch (Exception $e) {
-		$_SESSION['flash'] = ['type' => 'erreur', 'texte' => $e->getMessage()];
+		$_SESSION['error'] = $e->getMessage();
+	}
+
+	try {
+		$user->setMotDePasse($mdp);
+	} catch (Exception $e) {
+		$_SESSION['error'] = $e->getMessage();
+	}
+
+	try {
+		$user->updateMotDePasse();
+		$_SESSION['success'] = "Mot de passe réinitialisé. Login : {$_POST['email']} / Mot de passe : $mdp";
+	} catch (Exception $e) {
+		$_SESSION['error'] = $e->getMessage();
 	}
 	redirectTo('/admin/user');
 }
 
 if ($action === 'supprimer') {
+	$etudiant = new Models\Etudiant();
+
 	try {
-		$etudiant = new Models\Etudiant();
 		$etudiant->setId($_POST['etudiant_id']);
-		$etudiant->delete();
-		$_SESSION['flash'] = ['type' => 'succes', 'texte' => 'Étudiant supprimé.'];
 	} catch (Exception $e) {
-		$_SESSION['flash'] = ['type' => 'erreur', 'texte' => $e->getMessage()];
+		$_SESSION['error'] = $e->getMessage();
+	}
+
+	try {
+		$etudiant->delete();
+		$_SESSION['success'] = 'Étudiant supprimé.';
+	} catch (Exception $e) {
+		$_SESSION['error'] = $e->getMessage();
 	}
 	redirectTo('/admin/user');
 }
