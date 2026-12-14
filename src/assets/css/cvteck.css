@@ -22,14 +22,15 @@
 }
 
 
-.cvtech__filters > div {
+.cvtech__filters > a {
+    text-decoration: none;
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 0 0.5rem 0 0.5rem;
     box-sizing: border-box;
     border-radius: 5px;
-    border: solid 2px var(--blue);
+    border: solid 1px var(--blue);
     transition: 0.3s;
 }
 
@@ -110,12 +111,98 @@
     color: white;
 }
 
-.cvtech__dispo {
+.cvtech__disponible {
     box-sizing: border-box;
     padding: 0.2rem 0.5rem 0.2rem 0.5rem;
     font-size: 0.7rem;
-    border: solid 2px var(--dispoPrim);
+    border: solid 1px var(--dispoPrim);
     border-radius: 3rem;
     color: var(--dispoPrim);
     background-color: var(--dispoSec);
+}
+
+.cvtech__en_discussion {
+    box-sizing: border-box;
+    padding: 0.2rem 0.5rem 0.2rem 0.5rem;
+    font-size: 0.7rem;
+    border: solid 1px #9D8606;
+    border-radius: 3rem;
+    color: #9D8606;
+    background-color: #ECE7C8;
+}
+
+.cvtech__occupe {
+    box-sizing: border-box;
+    padding: 0.2rem 0.5rem 0.2rem 0.5rem;
+    font-size: 0.7rem;
+    border: solid 1px #BB0404;
+    border-radius: 3rem;
+    color: #BB0404;
+    background-color: #FFCFD0;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin: 24px 0;
+    font-family: sans-serif;
+    font-size: 14px;
+}
+
+.pagination a {
+    padding: 8px 14px;
+    color: var(--blue);
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+.pagination span {
+    padding: 8px 12px;
+    color: #495057;
+    font-weight: 500;
+}
+
+@media (min-width: 1024px) {
+    .cvtech__students {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-evenly;
+        gap: 24px;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 24px;
+        box-sizing: border-box;
+    }
+
+    .cvtech__students > a {
+        display: block;
+        width: 30%;
+    }
+
+    .cvtech__student {
+        width: 100%;
+        height: 310px;
+        padding: 14px 14px 18px 14px;
+        border-radius: 14px;
+        box-sizing: border-box;
+    }
+
+    .cvtech__infos > div > p {
+        font-size: 1.05rem;
+    }
+
+    .cvtech__infos > p {
+        font-size: 0.9rem;
+    }
+
+    .cvtech__year,
+    .cvtech__spe,
+    .cvtech__disponible,
+    .cvtech__en_discussion,
+    .cvtech__occupe {
+        font-size: 1rem;
+    }
 }

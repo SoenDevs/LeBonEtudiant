@@ -15,7 +15,20 @@
     background-size: cover;
 }
 
-.hero>p {
+.hero__texte {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.hero__image,
+.hero__pastilles {
+    display: none;
+}
+
+.hero__texte>p {
     width: 85%;
     font-size: 2.5rem;
     text-align: center;
@@ -34,6 +47,14 @@
     display: flex;
     justify-content: center;
     align-items: center;
+}
+
+.hero__cv,
+.hero__wizard {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
 }
 
 .hero__cv {
@@ -190,7 +211,15 @@ input[type="checkbox"]:checked::before {
     padding: 1.5rem 0 1rem 0;
 }
 
-.students>h1 {
+.students__liste {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.students > h1 {
     align-self: start;
     font-size: 1.5rem;
     font-weight: 600;
@@ -265,4 +294,118 @@ input[type="checkbox"]:checked::before {
     font-size: 0.75rem;
     text-decoration: none;
     color: black;
+}
+
+.student--cra h2 { color: #E91E8C; }
+.student--dev h2 { color: rgb(71, 166, 151); }
+.student--mark h2 { color: var(--blue); }
+
+/* ---------- PC ---------- */
+@media (min-width: 1024px) {
+    .hero {
+        position: relative;
+        height: calc(100vh - 5rem);
+        min-height: 40rem;
+        flex-direction: row;
+        justify-content: flex-start;
+        border-radius: 0;
+        background: none;
+        overflow: hidden;
+    }
+
+    .hero__texte {
+        width: 50%;
+        align-items: flex-start;
+        padding-left: 4rem;
+        gap: 3rem;
+        z-index: 1;
+    }
+
+    .hero__texte>p {
+        width: auto;
+        font-size: 5rem;
+        line-height: 1.3;
+        text-align: left;
+        color: var(--blue) !important;
+    }
+
+    .hero__actions {
+        justify-content: flex-start;
+        height: 2.8rem;
+    }
+
+    .hero__cv,
+    .hero__wizard {
+        width: 14rem;
+        font-size: 1.1rem;
+    }
+
+    .hero__wizard {
+        border: solid 2px var(--blue);
+        color: var(--blue);
+    }
+
+    /* Grand rond avec la photo, coupé par le bord droit */
+    .hero__image {
+        display: block;
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 50%;
+        height: 100%;
+        background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url("../img/handshake.jpg");
+        background-size: cover;
+        background-position: center;
+        clip-path: ellipse(75% 62% at 85% 50%);
+    }
+
+    /* Les 3 ronds de couleur sur le bord de l'image */
+    .hero__pastilles {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        position: absolute;
+        top: 50%;
+        left: calc(55% - 2.5rem);
+        transform: translateY(-50%);
+    }
+
+    .hero__pastilles span {
+        width: 5rem;
+        height: 5rem;
+        border-radius: 50%;
+        background: var(--turquoise);
+    }
+
+    .hero__pastilles span:nth-child(2) {
+        margin-left: -0.6rem;
+        background: var(--pink);
+    }
+
+    .hero__pastilles span:nth-child(3) {
+        background: var(--blue);
+    }
+
+    .students {
+        padding: 2rem 0 6rem;
+    }
+
+    .students > h1 {
+        margin-left: 4rem;
+        font-size: 4rem;
+    }
+
+    .students__liste {
+        flex-direction: row;
+        justify-content: center;
+        gap: 4rem;
+    }
+
+    .student {
+        width: 22rem;
+    }
+
+    .student__img {
+        height: 13rem;
+    }
 }

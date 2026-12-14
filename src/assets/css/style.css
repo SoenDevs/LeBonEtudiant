@@ -232,20 +232,132 @@ body {
 	color: var(--pink);
 }
 
+/* ---------- Footer (mobile) ---------- */
 .footer {
-	padding: 1.5rem 1rem 5.5rem;
-	color: #8A9BA8;
-	font-size: 0.75rem;
-	line-height: 1.6;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 2rem;
+	padding: 2.5rem 1rem 6rem;
+	background: var(--blue);
+	color: white;
 	text-align: center;
 }
 
 .footer a {
-	color: inherit;
-	font-weight: 600;
+	color: white;
 	text-decoration: none;
 }
 
 .footer a:hover {
 	text-decoration: underline;
+}
+
+.footer__logo {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.5rem;
+	font-size: 1.2rem;
+}
+
+.footer__colonne {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.4rem;
+}
+
+.footer__titre {
+	margin-bottom: 0.4rem;
+	font-size: 1.1rem;
+	font-weight: 700;
+}
+
+.footer__partenaire {
+	padding: 0.6rem 0.8rem;
+	border-radius: 4px;
+	background: white;
+}
+
+.footer__partenaire img {
+	display: block;
+	width: 6rem;
+}
+
+.footer__reseaux {
+	display: flex;
+	gap: 1rem;
+	font-size: 2rem;
+}
+
+.footer__credits {
+	color: #B8C7D1;
+	font-size: 0.7rem;
+}
+
+/* ---------- Header : la nav du haut est cachée sur mobile ---------- */
+.barre__nav {
+	display: none;
+}
+
+/* ---------- PC ---------- */
+@media (min-width: 1024px) {
+	/* On enlève la nav du bas */
+	.header {
+		display: none;
+	}
+
+	.barre {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		height: 5rem;
+		padding: 0 2rem;
+		background: var(--blue);
+	}
+
+	.logo {
+		width: auto;
+	}
+
+	.barre__nav {
+		display: flex;
+		align-items: center;
+		gap: 4rem;
+	}
+
+	.barre__nav a {
+		color: white;
+		font-size: 1.2rem;
+		text-decoration: none;
+	}
+
+	.barre__nav a:hover,
+	.barre__nav a[aria-current="page"] {
+		color: var(--turquoise);
+	}
+
+	.barre__nav ion-icon {
+		display: block;
+		font-size: 2.2rem;
+	}
+
+	.barre__bouton {
+		padding: 0.3rem 1.5rem;
+		border: 2px solid white;
+		border-radius: 4px;
+	}
+
+	.footer {
+		flex-direction: row;
+		justify-content: space-around;
+		align-items: flex-start;
+		padding: 2.5rem 2rem;
+		text-align: left;
+	}
+
+	.footer__colonne {
+		align-items: flex-start;
+	}
 }
