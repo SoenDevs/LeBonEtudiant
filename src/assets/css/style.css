@@ -92,6 +92,14 @@
 	transform: translateY(-50%);
 }
 
+/* Sur PC : pas de vagues ni de petits ronds (sauf les grandes vagues de l'accueil) */
+@media (min-width: 1024px) {
+	.deco,
+	.rond-titre::before {
+		display: none;
+	}
+}
+
 a,
 button {
 	-webkit-tap-highlight-color: transparent;
