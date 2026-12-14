@@ -10,7 +10,8 @@
 <section class="students">
 	<h1 class="blue bricolage-grotesque">L'actualité</h1>
 	<?php foreach ($projects as $project) { ?>
-		<div class="student">
+		<?php $m = $project['membres'][0] ?? []; ?>
+		<div class="student <?= ($m['specialite_id'] ?? null) == 1 ? 'student--dev' : (($m['specialite_id'] ?? null) == 2 ? 'student--cra' : 'student--mark') ?>">
 			<div class="student__img">
 				<img src="/assets/<?= $project['image'] ?>" onerror="this.src='/assets/img/projet-defaut.svg'" alt="">
 			</div>

@@ -148,7 +148,7 @@ class Projet extends Database
 
 	public function getMembres()
 	{
-		$sql = $this->db->prepare('SELECT e.id, e.prenom, e.nom, e.photo FROM etudiant_projet ep JOIN etudiant e ON e.id = ep.etudiant_id WHERE ep.projet_id = :id ORDER BY e.prenom');
+		$sql = $this->db->prepare('SELECT e.id, e.prenom, e.nom, e.photo, e.specialite_id FROM etudiant_projet ep JOIN etudiant e ON e.id = ep.etudiant_id WHERE ep.projet_id = :id ORDER BY e.prenom');
 		$sql->bindValue(':id', $this->id, PDO::PARAM_INT);
 		$sql->execute();
 		return $sql->fetchAll(PDO::FETCH_ASSOC);
