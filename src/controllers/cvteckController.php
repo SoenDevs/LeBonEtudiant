@@ -13,7 +13,7 @@ $contrat = isset($_GET['contrat']) ? htmlspecialchars($_GET['contrat']) : '';
 render('cvteck', false, [
     'fiches' => $etudiant->getBypage(8, ($pageActuelle - 1) * 8, $niveau, $specialite, $contrat),
     'pageActuelle' => $pageActuelle,
-    'totalPages' => round($etudiant->getTotalPage($niveau, $specialite, $contrat)),
+    'totalPages' => ceil($etudiant->getTotalPage($niveau, $specialite, $contrat)),
     'niveau' => $niveau,
     'specialite' => $specialite,
     'contrat' => $contrat,

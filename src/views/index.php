@@ -1,10 +1,25 @@
 <?php ob_start() ?>
 
 <section class="hero">
-	<p class="white bricolage-grotesque">Nos étudiants, à portée de main</p>
-	<div class="hero__actions">
-		<a class="manrope hero__cv" href="/cvteck">CVthèque</a>
-		<button class="manrope hero__wizard">Wizard</button>
+	<!-- Grandes vagues : seulement sur PC (coordonnées de la maquette PC) -->
+	<svg class="hero__vagues" viewBox="0 0 1512 1100" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+		<path d="M0 346 C40 375, 80 390, 120 375 C170 350, 230 250, 280 170 C320 105, 370 80, 420 80 C480 80, 520 110, 580 125 C650 140, 720 110, 800 0" stroke="#50B9A8" />
+		<path d="M575 0 C530 60, 500 160, 540 230 C580 300, 700 350, 735 430 C770 520, 720 600, 670 660 C620 720, 610 820, 660 870 C690 900, 720 890, 740 894" stroke="#E02A88" />
+		<path d="M835 666 C810 750, 750 820, 660 821 C580 822, 520 770, 440 764 C360 760, 310 820, 285 920 C260 1010, 200 1080, 110 1081 C60 1082, 20 1065, 0 1046" stroke="#E02A88" />
+	</svg>
+	<div class="hero__texte">
+		<p class="white bricolage-grotesque">Nos étudiants,<br>à portée de main.</p>
+		<div class="hero__actions">
+			<a class="manrope hero__cv" href="/cvteck">CVthèque</a>
+			<button class="manrope hero__wizard">Wizard</button>
+		</div>
+	</div>
+	<!-- Image ronde + pastilles : seulement sur PC -->
+	<div class="hero__image"></div>
+	<div class="hero__pastilles">
+		<span></span>
+		<span></span>
+		<span></span>
 	</div>
 	<div class="wizard-popup" id="wizardPopup">
 		<div class="popup__head">

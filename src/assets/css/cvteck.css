@@ -48,11 +48,24 @@
     transition: 0.3s;
 }
 
-.cvtech__filter--clicked {
+.cvtech__filters > .cvtech__filter--clicked {
     color: white;
     background-color: var(--blue);
     box-shadow: 2px 2px 5px #000;
     transform: translateY(-5px);
+    /* La page se recharge au clic : on rejoue la levée à l'arrivée */
+    animation: lever 0.3s ease-out;
+}
+
+@keyframes lever {
+    from {
+        transform: translateY(0);
+        box-shadow: none;
+    }
+    to {
+        transform: translateY(-5px);
+        box-shadow: 2px 2px 5px #000;
+    }
 }
 
 .cvtech__students {
@@ -180,20 +193,30 @@
 }
 
 @media (min-width: 1024px) {
-    .cvtech__students {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-evenly;
-        gap: 24px;
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 0 24px;
+    /* Même cadre que la page Slides : bloc centré de 68rem */
+    .cvtech {
         box-sizing: border-box;
+        max-width: 73rem;
+        margin: 0 auto;
+        padding: 2rem 2.5rem 1rem;
+    }
+
+    .cvtech__head {
+        width: 100%;
+        height: auto;
+        gap: 1rem;
+        padding: 0 0 2rem;
+        font-size: 3rem;
+    }
+
+    .cvtech__students {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
     }
 
     .cvtech__students > a {
         display: block;
-        width: 30%;
     }
 
     .cvtech__student {

@@ -24,7 +24,8 @@
 }
 
 .hero__image,
-.hero__pastilles {
+.hero__pastilles,
+.hero__vagues {
     display: none;
 }
 
@@ -329,8 +330,26 @@ input[type="checkbox"]:checked::before {
         justify-content: flex-start;
         border-radius: 0;
         background: none;
-        overflow: hidden;
+        overflow: visible;
         background-color: #F5F1EA;
+    }
+
+    /* Grandes vagues : elles s'étirent avec le hero et descendent sur "L'actualité" */
+    .hero__vagues {
+        display: block;
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 2;
+        width: 100%;
+        height: 122.8%;
+        pointer-events: none;
+    }
+
+    .hero__vagues path {
+        stroke-width: 4;
+        stroke-linecap: round;
+        vector-effect: non-scaling-stroke;
     }
 
     .hero__texte {
@@ -418,6 +437,7 @@ input[type="checkbox"]:checked::before {
     .students__liste {
         flex-direction: row;
         justify-content: center;
+        align-items: flex-start;
         gap: 4rem;
     }
 
