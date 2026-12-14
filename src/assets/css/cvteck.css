@@ -4,18 +4,37 @@
 }
 
 .cvtech__head {
-    height: 3rem;
+    height: 6rem;
     width: 90%;
     display: flex;
-    justify-content: space-between;
-    padding-top: 2rem;
+    justify-content: space-evenly;
+    flex-direction: column;
+    padding-top: 1rem;
     padding-left: 1rem;
     font-size: 2rem;
 }
 
+.cvtech__filters {
+    width: 100%;
+    display: flex;
+    gap: 0.42rem;
+    font-size: 1rem;
+}
+
+.cvtech__filters > div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0.5rem 0 0.5rem;
+    box-sizing: border-box;
+    border-radius: 5px;
+    border: solid 2px var(--blue);
+    color: var(--blue);
+}
+
 .cvtech__students {
     width: 100%;
-
+    height: auto;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -29,4 +48,65 @@
     padding: 8px 8px 12px 8px;
     border-radius: 10px;
     border: 2px solid var(--blue);
+}
+
+.cvtech__student > img {
+    width: 100%;
+    height: 50%;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.cvtech__infos {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+    height: 50%;
+}
+
+.cvtech__infos > div {
+    height: 25%;
+    width: 100%;
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.cvtech__infos > p {
+    font-size: 0.7rem;
+}
+
+.cvtech__infos > div > p {
+    font-weight: 800;
+}
+
+.cvtech__year {
+    height: 85%;
+    width: 25%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 3rem;
+    background-color: var(--blue);
+    color: white;
+}
+
+.cvtech__spe {
+    padding: 0.25rem 0.75rem 0.25rem 0.75rem;
+    font-size: 0.7rem;
+    background-color: var(--blue);
+    border-radius: 3rem;
+    color: white;
+}
+
+.cvtech__dispo {
+    box-sizing: border-box;
+    padding: 0.2rem 0.5rem 0.2rem 0.5rem;
+    font-size: 0.7rem;
+    border: solid 2px var(--dispoPrim);
+    border-radius: 3rem;
+    color: var(--dispoPrim);
+    background-color: var(--dispoSec);
 }

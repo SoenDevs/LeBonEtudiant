@@ -1,14 +1,14 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Manrope:wght@200..800&display=swap');
+
 * {
 	margin: 0;
 	padding: 0;
 }
 
-@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Manrope:wght@200..800&display=swap');
-
 .manrope {
     font-family: "Manrope", sans-serif;
     font-optical-sizing: auto;
-    font-weight: 400;
+    font-weight: 600;
     font-style: normal;
 }
 
@@ -26,6 +26,8 @@
     --white: #F4EBDD;
     --turquoise: #50B9A8;
     --blue: #1C4E6D;
+	--dispoPrim: #1c8c1d;
+	--dispoSec: #dfffcf;
 }
 
 .white {
@@ -38,6 +40,13 @@
 
 a {
     -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    background: none;
+    border: none;
+    outline: none;
+    box-shadow: none;
 }
 
 body {
