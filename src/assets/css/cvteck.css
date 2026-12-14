@@ -101,12 +101,32 @@
     color: white;
 }
 
-.cvtech__dispo {
+.cvtech__disponible {
     box-sizing: border-box;
     padding: 0.2rem 0.5rem 0.2rem 0.5rem;
     font-size: 0.7rem;
-    border: solid 2px var(--dispoPrim);
+    border: solid 1px var(--dispoPrim);
     border-radius: 3rem;
     color: var(--dispoPrim);
     background-color: var(--dispoSec);
+}
+
+.cvtech__en_discussion {
+    box-sizing: border-box;
+    padding: 0.2rem 0.5rem 0.2rem 0.5rem;
+    font-size: 0.7rem;
+    border: solid 1px #9D8606;
+    border-radius: 3rem;
+    color: #9D8606;
+    background-color: #ECE7C8;
+}
+
+.cvtech__occupe {
+    box-sizing: border-box;
+    padding: 0.2rem 0.5rem 0.2rem 0.5rem;
+    font-size: 0.7rem;
+    border: solid 1px #BB0404;
+    border-radius: 3rem;
+    color: #BB0404;
+    background-color: #FFCFD0;
 }
