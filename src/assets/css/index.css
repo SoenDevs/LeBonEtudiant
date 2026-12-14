@@ -79,6 +79,21 @@
     background-color: var(--white);
 }
 
+.student--dev {
+    background-color: rgba(71, 166, 151, 0.20);
+    border: solid 2px rgba(71, 166, 151);
+}
+
+.student--cra {
+    background-color: rgba(233, 30, 140, 0.20);
+    border: solid 2px #E91E8C;
+}
+
+.student--mark {
+    background-color: rgba(28, 78, 109, 0.20);
+    border: solid 2px #1C4E6D;
+}
+
 .student__img {
     height: 65%;
     width: 100%;
