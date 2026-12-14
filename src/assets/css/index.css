@@ -200,7 +200,19 @@ input[type="checkbox"]:checked::before {
     transition: width 0.6s ease-in-out;
 }
 
+.party1 {
+	top: -1%;
+	left: -5%;
+}
+
+.party2 {
+	top: -6%;
+	left: 35%;
+}
+
 .students {
+    position: relative;
+    overflow: hidden;
     width: 100%;
     min-height: 25rem;
     display: flex;
@@ -221,7 +233,7 @@ input[type="checkbox"]:checked::before {
 
 .students > h1 {
     align-self: start;
-    font-size: 1.5rem;
+    font-size: 2rem;
     font-weight: 600;
     margin-left: 5%;
 }
