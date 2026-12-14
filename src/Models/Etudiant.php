@@ -31,6 +31,36 @@ class Etudiant extends Database
 		return $sql->fetchAll(PDO::FETCH_ASSOC);
 	}
 
+	private function filtres($niveau, $specialite, $contrat) {
+		$where = " WHERE 1 = 1";
+		if ($niveau != '') $where .= " AND e.niveau = :niveau";
+		if ($specialite != '') $where .= " AND e.specialite_id = :specialite";
+		if ($contrat != '') $where .= " AND e.contrat = :contrat";
+		return $where;
+	}
+
+	public function getBypage($elementsParPage, $offset, $niveau, $specialite, $contrat) {
+        $sql = $this->db->prepare("SELECT e.*, s.nom AS specialite_nom, s.couleur AS specialite_couleur FROM etudiant e JOIN specialite s ON e.specialite_id = s.id" . $this->filtres($niveau, $specialite, $contrat) . " ORDER BY e.nom, e.prenom LIMIT :limit OFFSET :offset");
+        if ($niveau != '') $sql->bindValue(':niveau', $niveau);
+        if ($specialite != '') $sql->bindValue(':specialite', $specialite);
+        if ($contrat != '') $sql->bindValue(':contrat', $contrat);
+        $sql->bindValue(':limit', $elementsParPage, PDO::PARAM_INT);
+        $sql->bindValue(':offset', $offset, PDO::PARAM_INT);
+        $sql->execute();
+        return $sql->fetchAll(PDO::FETCH_ASSOC);
+	}
+
+	public function getTotalPage($niveau, $specialite, $contrat) {
+        $sql = $this->db->prepare("SELECT COUNT(*) FROM etudiant e" . $this->filtres($niveau, $specialite, $contrat));
+        if ($niveau != '') $sql->bindValue(':niveau', $niveau);
+        if ($specialite != '') $sql->bindValue(':specialite', $specialite);
+        if ($contrat != '') $sql->bindValue(':contrat', $contrat);
+        $sql->execute();
+        $total = $sql->fetch(PDO::FETCH_COLUMN);
+
+        return $total / 8;
+	}
+
 	public function setId($value)
 	{
 		if ($value === '' || $value === null) throw new Exception("L'identifiant de l'étudiant est obligatoire.");
