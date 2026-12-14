@@ -3,8 +3,8 @@
 <section class="hero">
 	<p class="white bricolage-grotesque">Nos étudiants, à portée de main</p>
 	<div class="hero__actions">
-		<div class="manrope hero__cv">CVthèque</div>
-		<div class="manrope hero__wizard">Wizard</div>
+		<button class="manrope hero__cv">CVthèque</button>
+		<button class="manrope hero__wizard">Wizard</button>
 	</div>
 </section>
 <section class="students">

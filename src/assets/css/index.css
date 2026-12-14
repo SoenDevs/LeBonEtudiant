@@ -49,7 +49,7 @@
     height: 100%;
     color: var(--white);
     border-radius: 5px;
-    border: solid 2px var(--blue);
+    border: solid 3px var(--white);
 }
 
 .students {
