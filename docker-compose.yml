@@ -8,8 +8,7 @@ services:
     volumes:
       - ./src:/var/www/html/
     environment:
-      XDEBUG_MODE: debug,developer
-      XDEBUG_CONFIG: remote_enable=1 remote_autostart=1
+      XDEBUG_MODE: off
     ports:
       - 80:80
     networks:

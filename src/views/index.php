@@ -1,18 +1,65 @@
 <?php ob_start() ?>
 
 <section class="hero">
-	<div class="hero__texte">
-		<p class="white bricolage-grotesque">Nos étudiants,<br>à portée de main.</p>
-		<div class="hero__actions">
-			<a class="manrope hero__cv" href="/cvteck">CVthèque</a>
-			<a class="manrope hero__wizard" href="/wizard">Wizard</a>
-		</div>
+	<p class="white bricolage-grotesque">Nos étudiants, à portée de main</p>
+	<div class="hero__actions">
+		<a class="manrope hero__cv" href="/cvteck">CVthèque</a>
+		<button class="manrope hero__wizard">Wizard</button>
 	</div>
-	<div class="hero__image"></div>
-	<div class="hero__pastilles">
-		<span></span>
-		<span></span>
-		<span></span>
+	<div class="wizard-popup" id="wizardPopup">
+		<div class="popup__head">
+			<ion-icon id="popup__close" class="blue" name="close"></ion-icon>
+			<h2 class="blue bricolage-grotesque">Wizard</h2>
+		</div>
+		<div class="wizard-step active">
+			<p class="blue bricolage-grotesque popup__title">Qui recherchez-vous ?</p>
+			<div class="popup__check">
+				<div>
+					<input type="checkbox" id="checkB1">
+					<label class="blue manrope" for="checkB1">Un(e) premier(ère) année</label>
+				</div>
+				<div>
+					<input type="checkbox" id="checkB2">
+					<label class="blue manrope" for="checkB2">Un(e) deuxième année</label>
+				</div>
+			</div>
+		</div>
+		<div class="wizard-step">
+			<p class="blue bricolage-grotesque popup__title">Quelle spécialité ?</p>
+			<div class="popup__check">
+				<div>
+					<input type="checkbox" id="checkS1">
+					<label class="blue manrope" for="checkS1">Développement</label>
+				</div>
+				<div>
+					<input type="checkbox" id="checkS2">
+					<label class="blue manrope" for="checkS2">Création</label>
+				</div>
+				<div>
+					<input type="checkbox" id="checkS3">
+					<label class="blue manrope" for="checkS3">Marketing</label>
+				</div>
+			</div>
+		</div>
+		<div class="wizard-step">
+			<p class="blue bricolage-grotesque popup__title">Quel type de contrat ?</p>
+			<div class="popup__check">
+				<div>
+					<input type="checkbox" id="checkN1">
+					<label class="blue manrope" for="checkN1">Stage</label>
+				</div>
+				<div>
+					<input type="checkbox" id="checkN2">
+					<label class="blue manrope" for="checkN2">Alternance</label>
+				</div>
+			</div>
+		</div>
+
+		<button class="manrope popup__btn" id="wizardNext">Suivant</button>
+
+		<div class="popup__bar">
+			<div class="popup__progress"></div>
+		</div>
 	</div>
 </section>
 <section class="students">
@@ -60,6 +107,7 @@
 	</div>
 </section>
 
+<script src="../assets/js/index.js"></script>
 <?php
 render('default', true, [
 	'title' => 'Acceuil',
