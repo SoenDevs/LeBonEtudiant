@@ -21,6 +21,7 @@
     font-size: 1rem;
 }
 
+
 .cvtech__filters > div {
     display: flex;
     align-items: center;
@@ -29,7 +30,14 @@
     box-sizing: border-box;
     border-radius: 5px;
     border: solid 2px var(--blue);
-    color: var(--blue);
+    transition: 0.3s;
+}
+
+.cvtech__filter--clicked {
+    color: white;
+    background-color: var(--blue);
+    box-shadow: 2px 2px 5px #000;
+    transform: translateY(-5px);
 }
 
 .cvtech__students {
