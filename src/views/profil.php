@@ -5,6 +5,10 @@
 <?php } ?>
 
 <section class="profil manrope">
+	<?php render('partials/vague', true, ['forme' => 3, 'classe' => 'rose pr-vague1']) ?>
+	<span class="deco rond rose pr-rond1"></span>
+	<span class="deco rond turquoise pr-rond2"></span>
+	<?php render('partials/vague', true, ['forme' => 1, 'classe' => 'turquoise pr-vague2']) ?>
 	<div class="photo">
 		<img src="/assets/<?= $fiche['photo'] ?>" onerror="this.src='/assets/img/profil-defaut.svg'" alt="">
 		<?php if (!$moi) { ?>
