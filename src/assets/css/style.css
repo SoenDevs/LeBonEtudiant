@@ -38,7 +38,8 @@
     color: var(--blue) !important;
 }
 
-a {
+a,
+button {
     -webkit-tap-highlight-color: transparent;
 }
 
@@ -62,6 +63,7 @@ body {
     justify-content: center;
     gap: 0.5rem;
     background: var(--blue);
+	text-decoration: none;
 }
 
 .logo>p {

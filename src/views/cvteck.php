@@ -3,11 +3,11 @@
 	<div class="cvtech__head">
 		<p class="blue bricolage-grotesque">Nos étudiants</p>
 		<div class="cvtech__filters">
-			<div class="manrope">B1</div>
-			<div class="manrope">B2</div>
-			<div class="manrope">Designer</div>
-			<div class="manrope">Développeur</div>
-			<div class="manrope">Marketing</div>
+			<div class="blue manrope cvtech__filter">B1</div>
+			<div class="blue manrope cvtech__filter">B2</div>
+			<div class="blue manrope cvtech__filter">Designer</div>
+			<div class="blue manrope cvtech__filter">Développeur</div>
+			<div class="blue manrope cvtech__filter">Marketing</div>
 		</div>
 	</div>
 	<div class="cvtech__students">
@@ -31,6 +31,7 @@
 		<?php } ?>
 	</div>
 </section>
+<script src="../assets/js/cvteck.js"></script>
 <?php
 render('default', true, [
 	'title' => 'Cv teck',
