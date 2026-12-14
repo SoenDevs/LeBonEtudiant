@@ -11,23 +11,24 @@
 		</div>
 	</div>
 	<div class="cvtech__students">
-		<div class="cvtech__student">
-			<img src="../assets/img/etudiants/6b1ea6b21aeaa.png" alt="">
-			<div class="cvtech__infos">
-				<div>
-					<p class="manrope">Soen Audran</p>
-					<div class="manrope cvtech__year">B2</div>
-				</div>
-				<div>
-					<div class="manrope cvtech__spe">Développeur</div>
-					<div class="manrope cvtech__dispo">Disponible</div>
-				</div>
-				<p class="manrope">Pixel à l’avenir coder la fois un...</p>
-			</div>
-		</div>
-		<div class="cvtech__student"></div>
-		<div class="cvtech__student"></div>
-		<div class="cvtech__student"></div>
+    	<?php foreach ($fiches as $fiche) { ?>
+            <a href="profil?id=<?= $fiche['id'] ?>" style="text-decoration : none; color: black;">
+                <div class="cvtech__student">
+             			<img src="../assets/<?= $fiche['photo'] ?>" onerror="this.src='/assets/img/profil-defaut.svg'" alt="">
+             			<div class="cvtech__infos">
+            				<div>
+               					<p class="manrope"><?= $fiche['prenom'].' '. $fiche['nom'] ?></p>
+           					<div class="manrope cvtech__year"><?= $fiche['niveau'] ?></div>
+            				</div>
+            				<div>
+           					<div class="manrope cvtech__spe" style="background-color: <?= $fiche['specialite_couleur'] ?>;"><?= $fiche['specialite_nom'] == "Développement Web" ? "Développeur" : ($fiche['specialite_nom'] == "Marketing Digital" ? "Marketing" : "Designer" ) ?></div>
+           					<div class="manrope cvtech__<?= $fiche['statut'] ?>"><?= ucfirst(str_replace("_", " ", $fiche['statut'])) ?></div>
+            				</div>
+            				<p class="manrope"><?= $fiche['accroche'] ?></p>
+             			</div>
+          		</div>
+            </a>
+		<?php } ?>
 	</div>
 </section>
 <?php
