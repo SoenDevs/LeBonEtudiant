@@ -2,3 +2,234 @@
 	margin: 0;
 	padding: 0;
 }
+
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Manrope:wght@200..800&display=swap');
+
+.manrope {
+    font-family: "Manrope", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.bricolage-grotesque {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 600;
+    font-style: normal;
+    font-variation-settings:
+        "wdth" 100;
+}
+
+:root {
+    --pink: #E02A88;
+    --white: #F4EBDD;
+    --turquoise: #50B9A8;
+    --blue: #1C4E6D;
+}
+
+.white {
+    color: white !important;
+}
+
+.blue {
+    color: var(--blue) !important;
+}
+
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    height: 100vh;
+    width: 100%;
+}
+
+.logo {
+    width: 100%;
+    height: 5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: var(--blue);
+}
+
+.logo>p {
+    font-size: 1.5rem;
+}
+
+.header {
+    width: 100%;
+    height: 4rem;
+    background-color: var(--blue);
+    border-radius: 15px 15px 0 0;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.header a {
+    transition: transform 0.2s;
+}
+
+.header a:active {
+    transform: scale(0.9);
+}
+
+.header a[aria-current="page"] {
+    transform: translateY(-4px);
+}
+
+.header a[aria-current="page"] [fill="#F4EBDD"] {
+    fill: var(--turquoise);
+}
+
+.ligne {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.4rem;
+}
+
+.niveau,
+.specialite,
+.statut,
+.tag {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.25rem;
+	padding: 0.2rem 0.65rem;
+	border: 1.5px solid transparent;
+	border-radius: 99px;
+	font-family: "Manrope", sans-serif;
+	font-size: 0.75rem;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.niveau {
+	border-radius: 6px;
+	background: var(--blue);
+	color: white;
+	font-weight: 800;
+}
+
+.specialite {
+	background: var(--turquoise);
+	color: white;
+}
+
+.tag {
+	border-color: var(--blue);
+	color: var(--blue);
+}
+
+.disponible {
+	border-color: #2E9E4F;
+	background: #E3F6E7;
+	color: #2E9E4F;
+}
+
+.en_discussion {
+	border-color: #D9820B;
+	background: #FFF0D9;
+	color: #D9820B;
+}
+
+.occupe {
+	border-color: var(--pink);
+	background: #FBE4F0;
+	color: var(--pink);
+}
+
+.groupe {
+	display: flex;
+	padding-left: 0.5rem;
+	border: 0;
+	background: none;
+	cursor: pointer;
+}
+
+.groupe img,
+.groupe ion-icon {
+	width: 2rem;
+	height: 2rem;
+	margin-left: -0.5rem;
+	border: 2px solid var(--blue);
+	border-radius: 50%;
+	background: white;
+	object-fit: cover;
+}
+
+.popup {
+	margin: auto;
+	width: 19rem;
+	padding: 1.25rem 1.5rem;
+	border: 3px solid var(--blue);
+	border-radius: 16px;
+	background: #F4F1EC;
+	color: var(--blue);
+}
+
+.popup::backdrop {
+	background: rgba(0, 0, 0, 0.35);
+}
+
+.popup p {
+	font-size: 1.2rem;
+	font-weight: 700;
+	text-align: center;
+}
+
+.popup a {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	padding: 0.75rem 0;
+	border-bottom: 1px solid var(--blue);
+	color: var(--blue);
+	text-decoration: none;
+}
+
+.popup img {
+	width: 3rem;
+	height: 3rem;
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+.message {
+	margin: 1rem;
+	padding: 1rem;
+	border-radius: 12px;
+	background: #E3F4F1;
+	color: var(--blue);
+}
+
+.message-error {
+	background: #FBE4F0;
+	color: var(--pink);
+}
+
+.footer {
+	padding: 1.5rem 1rem 5.5rem;
+	color: #8A9BA8;
+	font-size: 0.75rem;
+	line-height: 1.6;
+	text-align: center;
+}
+
+.footer a {
+	color: inherit;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.footer a:hover {
+	text-decoration: underline;
+}

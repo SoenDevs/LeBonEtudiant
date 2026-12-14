@@ -1,35 +1,18 @@
 <?php
+$projetModel = new Models\Projet();
+$projects = [];
 
-$error = [];
-
-if (!empty($_POST)) {
-	$user = new Models\User();
-
+foreach ($projetModel->getRandomProjects() as $p) {
+	$projet = new Models\Projet();
 	try {
-		$user->setUsername($_POST['username']);
-	} catch (\Exception $e) {
-		$error['username'] = $e->getMessage();
+		$projet->setId($p['id']);
+	} catch (Exception $e) {
+		continue;
 	}
-	try {
-		$user->setEmail($_POST['email']);
-	} catch (\Exception $e) {
-		$error['email'] = $e->getMessage();
-	}
-	try {
-		$user->setPassword($_POST['password']);
-	} catch (\Exception $e) {
-		$error['password'] = $e->getMessage();
-	}
-
-	if (empty($error)) {
-		if ($user->register()) {
-			redirectTo('/');
-		} else {
-			$error['global'] = 'Echec de l\'enregistrement';
-		}
-	}
+	$p['membres'] = $projet->getMembres();
+	$projects[] = $p;
 }
 
 render('index', false, [
-	'error' => $error,
+	'projects' => $projects,
 ]);

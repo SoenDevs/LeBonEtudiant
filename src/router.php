@@ -1,20 +1,23 @@
 <?php
+session_start();
 require 'utils/utils.php';
 require 'utils/splAutoload.php';
 
-$path = $_SERVER['REDIRECT_URL'];
+$segments = array_values(array_filter(explode('/', $_SERVER['REDIRECT_URL'])));
+$dossier = $segments[0] ?? 'index';
 
+if (in_array($dossier, ['admin', 'etudiant'])) {
+	$role = $_SESSION['user']['role'] ?? null;
+	if (!$role) redirectTo('/connexion');
+	if ($role !== $dossier) redirectTo('/' . $role);
 
-if ($path == '/') {
-	require 'controllers/indexController.php';
+	$controlleur = "controllers/$dossier/" . ($segments[1] ?? 'index') . 'Controller.php';
 } else {
-	$path = explode('/', $path)[1];
+	$controlleur = "controllers/{$dossier}Controller.php";
+}
 
-	$controlleur = 'controllers/' . $path . 'Controller.php';
-
-	if (file_exists($controlleur)) {
-		require $controlleur;
-	} else {
-		require 'views/404.php';
-	}
+if (file_exists($controlleur)) {
+	require $controlleur;
+} else {
+	require 'views/404.php';
 }
