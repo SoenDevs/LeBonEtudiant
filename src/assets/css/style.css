@@ -38,9 +38,58 @@
 	color: var(--blue) !important;
 }
 
-.absolute {
+:root {
+	--px: min(calc(100vw / 402), 1px);
+}
+
+.deco {
 	position: absolute;
 	z-index: -1;
+	pointer-events: none;
+}
+
+.vague {
+	height: auto;
+	overflow: visible;
+}
+
+.vague.rose {
+	color: var(--pink);
+}
+
+.vague.turquoise {
+	color: var(--turquoise);
+}
+
+.rond {
+	aspect-ratio: 1;
+	border-radius: 50%;
+}
+
+.rond.rose {
+	background: var(--pink);
+}
+
+.rond.turquoise {
+	background: var(--turquoise);
+}
+
+/* Petit rond turquoise derrière le début d'un titre */
+.rond-titre {
+	position: relative;
+}
+
+.rond-titre::before {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	left: -0.3em;
+	top: 50%;
+	width: 0.55em;
+	aspect-ratio: 1;
+	border-radius: 50%;
+	background: var(--turquoise);
+	transform: translateY(-50%);
 }
 
 a,
@@ -58,6 +107,16 @@ button {
 body {
 	height: 100vh;
 	width: 100%;
+}
+
+main {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.page-contenu {
+    flex: 1;
 }
 
 .logo {

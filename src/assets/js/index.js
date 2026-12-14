@@ -3,21 +3,50 @@ const wizardPopup = document.querySelector('#wizardPopup');
 const wizardClose = document.getElementById('popup__close');
 
 const wizardSteps = document.querySelectorAll('.wizard-step');
+const wizardPrev = document.getElementById('wizardPrev');
 const wizardNext = document.getElementById('wizardNext');
 const wizardProgress = document.querySelector('.popup__progress');
+const cases = wizardPopup.querySelectorAll('input[type="checkbox"]');
 
 let currentStep = 0;
 
+// Affiche l'étape en cours, la barre et les bons boutons
+function afficherEtape() {
+    wizardSteps.forEach((step, i) => step.classList.toggle('active', i === currentStep));
+    wizardProgress.style.width = (currentStep * 33.33) + '%';
+
+    // Pas de "Précédent" sur la première question
+    wizardPrev.style.display = currentStep === 0 ? 'none' : '';
+
+    if (currentStep === wizardSteps.length - 1) {
+        wizardNext.textContent = 'Rechercher';
+    } else {
+        wizardNext.textContent = 'Suivant';
+    }
+}
+
 function resetWizard() {
     currentStep = 0;
-    wizardSteps.forEach(step => step.classList.remove('active'));
-    wizardSteps[0].classList.add('active');
-    wizardPopup.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
-        checkbox.checked = false;
-    });
-    wizardProgress.style.width = '0%';
-    wizardNext.textContent = 'Suivant';
+    cases.forEach(checkbox => checkbox.checked = false);
+    wizardNext.disabled = false;
+    afficherEtape();
 }
+
+// Valeur cochée pour une question ('' si rien n'est coché)
+function valeur(nom) {
+    const coche = wizardPopup.querySelector(`input[name="${nom}"]:checked`);
+    return coche ? coche.value : '';
+}
+
+// Une seule réponse par question : cocher une case décoche les autres
+cases.forEach(checkbox => {
+    checkbox.addEventListener('change', () => {
+        if (!checkbox.checked) return;
+        wizardPopup.querySelectorAll(`input[name="${checkbox.name}"]`).forEach(autre => {
+            if (autre !== checkbox) autre.checked = false;
+        });
+    });
+});
 
 wizardBtn.addEventListener('click', () => {
     wizardPopup.classList.add('active');
@@ -28,22 +57,25 @@ wizardClose.addEventListener('click', () => {
     resetWizard();
 });
 
+wizardPrev.addEventListener('click', () => {
+    if (currentStep > 0) {
+        currentStep--;
+        afficherEtape();
+    }
+});
+
 wizardNext.addEventListener('click', () => {
     if (currentStep < wizardSteps.length - 1) {
-        wizardSteps[currentStep].classList.remove('active');
         currentStep++;
-        wizardSteps[currentStep].classList.add('active');
-        wizardProgress.style.width = (currentStep * 33.33) + '%';
-        if (currentStep === wizardSteps.length - 1) {
-            wizardNext.textContent = 'Rechercher';
-        }
+        afficherEtape();
     } else {
+        // Dernière question : on lance la recherche sur la CVthèque
         wizardNext.disabled = true;
         wizardProgress.style.width = '100%';
         setTimeout(() => {
-            wizardPopup.classList.remove('active');
-            resetWizard();
-            wizardNext.disabled = false;
+            window.location.href = `/cvteck?specialite=${valeur('specialite')}&niveau=${valeur('niveau')}&contrat=${valeur('contrat')}`;
         }, 600);
     }
 });
+
+afficherEtape();

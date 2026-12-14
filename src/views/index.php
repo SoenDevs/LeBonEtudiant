@@ -15,11 +15,11 @@
 			<p class="blue bricolage-grotesque popup__title">Qui recherchez-vous ?</p>
 			<div class="popup__check">
 				<div>
-					<input type="checkbox" id="checkB1">
+					<input type="checkbox" id="checkB1" name="niveau" value="B1">
 					<label class="blue manrope" for="checkB1">Un(e) premier(ère) année</label>
 				</div>
 				<div>
-					<input type="checkbox" id="checkB2">
+					<input type="checkbox" id="checkB2" name="niveau" value="B2">
 					<label class="blue manrope" for="checkB2">Un(e) deuxième année</label>
 				</div>
 			</div>
@@ -28,15 +28,15 @@
 			<p class="blue bricolage-grotesque popup__title">Quelle spécialité ?</p>
 			<div class="popup__check">
 				<div>
-					<input type="checkbox" id="checkS1">
+					<input type="checkbox" id="checkS1" name="specialite" value="2">
 					<label class="blue manrope" for="checkS1">Développement</label>
 				</div>
 				<div>
-					<input type="checkbox" id="checkS2">
+					<input type="checkbox" id="checkS2" name="specialite" value="1">
 					<label class="blue manrope" for="checkS2">Création</label>
 				</div>
 				<div>
-					<input type="checkbox" id="checkS3">
+					<input type="checkbox" id="checkS3" name="specialite" value="3">
 					<label class="blue manrope" for="checkS3">Marketing</label>
 				</div>
 			</div>
@@ -45,17 +45,20 @@
 			<p class="blue bricolage-grotesque popup__title">Quel type de contrat ?</p>
 			<div class="popup__check">
 				<div>
-					<input type="checkbox" id="checkN1">
+					<input type="checkbox" id="checkN1" name="contrat" value="stage">
 					<label class="blue manrope" for="checkN1">Stage</label>
 				</div>
 				<div>
-					<input type="checkbox" id="checkN2">
+					<input type="checkbox" id="checkN2" name="contrat" value="alternance">
 					<label class="blue manrope" for="checkN2">Alternance</label>
 				</div>
 			</div>
 		</div>
 
-		<button class="manrope popup__btn" id="wizardNext">Suivant</button>
+		<div class="popup__boutons">
+			<button class="manrope popup__btn popup__btn--precedent" id="wizardPrev">Précédent</button>
+			<button class="manrope popup__btn" id="wizardNext">Suivant</button>
+		</div>
 
 		<div class="popup__bar">
 			<div class="popup__progress"></div>
@@ -63,6 +66,12 @@
 	</div>
 </section>
 <section class="students">
+	<?php render('partials/vague', true, ['forme' => 1, 'classe' => 'turquoise ix-vague1']) ?>
+	<?php render('partials/vague', true, ['forme' => 2, 'classe' => 'rose ix-vague2']) ?>
+	<span class="deco rond rose ix-rond1"></span>
+	<span class="deco rond rose ix-rond2"></span>
+	<?php render('partials/vague', true, ['forme' => 2, 'classe' => 'rose ix-vague3']) ?>
+	<?php render('partials/vague', true, ['forme' => 3, 'classe' => 'turquoise ix-vague4']) ?>
 	<h1 class="blue bricolage-grotesque">L'actualité</h1>
 	<div class="students__liste">
 	<?php foreach ($projects as $project) { ?>

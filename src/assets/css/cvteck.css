@@ -1,11 +1,12 @@
-.party1 {
-	top: -1%;
-	left: -10%;
+.cv-vague1 {
+	width: calc(315 * var(--px));
+	left: calc(0 * var(--px));
+	top: calc(-15 * var(--px));
 }
-
-.party2 {
-	top: -6%;
-	left: 35%;
+.cv-vague2 {
+	width: calc(230 * var(--px));
+	left: calc(290 * var(--px));
+	top: calc(-20 * var(--px));
 }
 
 .cvtech {
