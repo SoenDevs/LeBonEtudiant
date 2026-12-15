@@ -282,23 +282,98 @@
 
 
 .pr-vague1 {
-	width: calc(200 * var(--px));
-	left: calc(253 * var(--px));
-	top: calc(345 * var(--px));
+	width: calc(200 * var(--px)); /* largeur sur la maquette */
+	left: calc(253 * var(--px)); /* à 253px du bord gauche */
+	top: calc(345 * var(--px)); /* descendu de 345px */
 	transform: scaleY(-1);
 }
 .pr-rond1 {
-	width: calc(32 * var(--px));
-	left: calc(-16 * var(--px));
-	top: calc(394 * var(--px));
+	width: calc(32 * var(--px)); /* largeur sur la maquette */
+	left: calc(-16 * var(--px)); /* dépasse de 16px à gauche */
+	top: calc(394 * var(--px)); /* descendu de 394px */
 }
 .pr-rond2 {
-	width: calc(44 * var(--px));
-	right: calc(-22 * var(--px));
-	top: calc(503 * var(--px));
+	width: calc(44 * var(--px)); /* largeur sur la maquette */
+	right: calc(-22 * var(--px)); /* dépasse de 22px à droite */
+	top: calc(503 * var(--px)); /* descendu de 503px */
 }
 .pr-vague2 {
-	width: calc(315 * var(--px));
-	left: calc(-120 * var(--px));
-	top: calc(650 * var(--px));
+	width: calc(315 * var(--px)); /* largeur sur la maquette */
+	left: calc(-120 * var(--px)); /* dépasse de 120px à gauche */
+	top: calc(650 * var(--px)); /* descendu de 650px */
+}
+
+.bloc-projets {
+	position: relative;
+	padding-top: 0;
+}
+
+@media (min-width: 1024px) {
+    .profil {
+        overflow: visible;
+        max-width: none;
+        grid-template-columns: 43% 1fr; /* 580 / 1352 : largeur de la photo */
+        column-gap: 3.75rem;
+        padding: 7.3rem 5.3vw 10rem; /* 80 / 1512 : marge de la maquette */
+    }
+    .photo {
+        position: relative;
+        top: 0;
+        height: auto;
+        aspect-ratio: 1;
+        overflow: visible;
+        background: none;
+    }
+    .photo img {
+        border-radius: 24px;
+        background: var(--blue);
+    }
+    .photo a {
+        top: -4.75rem;
+        left: 0;
+    }
+    .contenu {
+        padding-top: 1rem;
+    }
+    .bloc-projets {
+        grid-column: 1 / -1;
+        margin-top: 4rem;
+    }
+    .mini-projets {
+        position: relative;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.5rem;
+    }
+    .pr-pc-haut {
+        top: 0; /* collée sous le header */
+        height: 224px; /* hauteur sur la maquette */
+    }
+    .pr-pc-milieu {
+        top: -165px; /* remontée pour finir derrière les cartes */
+        left: -5.3vw; /* annule la marge de la page */
+        width: calc(100% + 10.6vw); /* toute la largeur de l'écran */
+        height: 240px; /* hauteur sur la maquette */
+    }
+    .pr-pc-rond1 {
+        width: 74px; /* taille sur la maquette */
+        left: 76.1%; /* 1150 / 1512 : centre du rond */
+        top: 58px; /* centre à 58px du header */
+    }
+    .pr-pc-rond2 {
+        width: 74px; /* taille sur la maquette */
+        left: 0; /* bord gauche de la photo */
+        top: 100%; /* bas de la photo */
+        z-index: 1; /* devant la photo */
+    }
+    .pr-pc-rond3 {
+        width: 74px; /* taille sur la maquette */
+        left: 100%; /* bord droit des cartes */
+        top: 100%; /* bas des cartes */
+        z-index: 1; /* devant la carte */
+    }
+    .pr-pc-rond4 {
+        width: 74px; /* taille sur la maquette */
+        left: 48.5%; /* 733 / 1512 : centre du rond */
+        top: calc(100% - 72px); /* centre 72px au-dessus du footer */
+    }
 }
