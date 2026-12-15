@@ -56,6 +56,7 @@
     justify-content: center;
     align-items: center;
     text-decoration: none;
+    cursor: pointer;
 }
 
 .hero__cv {
@@ -71,6 +72,9 @@
 }
 
 .hero__wizard {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     box-sizing: border-box;
     width: 30%;
     height: 100%;
@@ -79,13 +83,38 @@
     border: solid 3px var(--white);
 }
 
+.hero__wizard::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: var(--blue);
+    z-index: -1;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+}
+
+.wizard-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    z-index: 9;
+}
+
+.wizard-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
 .wizard-popup {
     box-sizing: border-box;
-    /* Centré au milieu de l'écran */
     position: fixed;
     top: 50%;
     left: 50%;
-    transform: translate(-50%, -50%);
+    transform: translate(-50%, -45%) scale(0.95);
     z-index: 10;
     width: min(20rem, 90vw);
     padding: 1rem;
@@ -93,14 +122,26 @@
     border-radius: 12px;
     border: solid 4px var(--blue);
     box-shadow: 0 4px 20px #00000026;
-    display: none;
-}
 
-.wizard-popup.active {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 2rem;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition: opacity 0.25s ease,
+        transform 0.25s ease,
+        visibility 0.25s ease;
+}
+
+.wizard-popup.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate(-50%, -50%) scale(1);
 }
 
 .popup__head {
@@ -109,12 +150,14 @@
     display: flex;
     justify-content: start;
     align-items: center;
-    gap: 5.2rem;
+    gap: 4.5rem;
 }
 
 .popup__head>ion-icon {
     font-size: 2rem;
     font-weight: 800;
+    cursor: pointer;
+    transition: 0.5s;
 }
 
 .popup__head>p {
@@ -145,24 +188,26 @@ input[type="checkbox"] {
     appearance: none;
     width: 1.15rem;
     height: 1.15rem;
-    border: 0.15rem solid var(--blue);
+    border: 1px solid var(--blue);
     border-radius: 0.15rem;
     background-color: #F5F1EA;
     display: grid;
     place-content: center;
+    cursor: pointer;
 }
 
 input[type="checkbox"]::before {
     content: "";
     width: 0.65rem;
     height: 0.65rem;
-    transform: scale(0);
-    transition: 120ms transform ease-in-out;
+    transform: scale(0) rotate(-45deg);
+    transition: transform 0.18s ease;
     box-shadow: inset 1rem 1rem var(--blue);
+    border-radius: 1px;
 }
 
 input[type="checkbox"]:checked::before {
-    transform: scale(1);
+    transform: scale(1) rotate(0deg);
 }
 
 .popup__boutons {
@@ -239,7 +284,7 @@ input[type="checkbox"]:checked::before {
     gap: 1rem;
 }
 
-.students > h1 {
+.students>h1 {
     align-self: start;
     font-size: 1.5rem;
     font-weight: 600;
@@ -316,9 +361,66 @@ input[type="checkbox"]:checked::before {
     color: black;
 }
 
-.student--cra h2 { color: #E91E8C; }
-.student--dev h2 { color: rgb(71, 166, 151); }
-.student--mark h2 { color: var(--blue); }
+.student--cra h2 {
+    color: var(--pink);
+}
+
+.student--dev h2 {
+    color: var(--turquoise);
+}
+
+.student--mark h2 {
+    color: var(--blue);
+}
+
+/* ---------- Animations des boutons ---------- */
+
+.hero__cv,
+.hero__wizard,
+.popup__btn {
+    transition: transform 0.2s ease,
+        background-color 0.2s ease,
+        color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.hero__cv:active,
+.hero__wizard:active,
+.popup__btn:active {
+    transform: scale(0.96);
+    box-shadow: none;
+}
+
+@media (hover: hover) {
+
+    .hero__cv:hover,
+    .hero__wizard:hover,
+    .popup__btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 10px #00000020;
+    }
+
+    .popup__head>ion-icon:hover {
+        transform: rotate(180deg);
+    }
+
+    .hero__wizard:hover {
+        color: var(--white);
+    }
+
+    .hero__wizard:hover::before {
+        transform: scaleX(1);
+    }
+
+    .popup__check>div:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 4px 10px #00000015;
+    }
+
+    .popup__boutons>button:hover {
+        transform: scale(1.05);
+    }
+}
 
 .student {
     display: flex;
@@ -414,6 +516,59 @@ input[type="checkbox"]:checked::before {
     .hero__wizard {
         border: solid 2px var(--blue);
         color: var(--blue);
+        transition: 0.3s;
+    }
+
+    .wizard-popup {
+        width: 75%;
+        height: 50rem;
+        padding: 4rem 5rem 4rem 5rem
+    }
+
+    .popup__head {
+        justify-content: space-between;
+        gap: 0;
+    }
+
+    .popup__head>h2 {
+        order: -1;
+        font-size: 1rem;
+    }
+
+    .wizard-step {
+        order: 3;
+        align-items: start;
+    }
+
+    .popup__check {
+        margin-left: 0;
+    }
+
+    .popup__check>div {
+        box-sizing: border-box;
+        padding: 1rem;
+        width: 97%;
+        border-radius: 10px;
+        border: solid 1px var(--blue);
+        cursor: pointer;
+        transition: transform 0.2s ease,
+            background-color 0.2s ease,
+            box-shadow 0.2s ease;
+    }
+
+    .popup__boutons {
+        order: 4;
+        margin-top: auto;
+    }
+
+    .popup__boutons>button {
+        height: 5rem;
+        max-width: 150rem;
+        transition: 0.3s;
+    }
+
+    .popup__bar {
+        order: 2;
     }
 
     /* Grand rond avec la photo, coupé par le bord droit */
@@ -461,7 +616,7 @@ input[type="checkbox"]:checked::before {
         padding: 1.5rem 0 9rem;
     }
 
-    .students > h1 {
+    .students>h1 {
         margin-left: 4rem;
         font-size: 4rem;
     }
@@ -503,26 +658,31 @@ input[type="checkbox"]:checked::before {
 	left: calc(0 * var(--px));     /* collée au bord gauche */
 	top: calc(-32 * var(--px));   /* remontée de 32px pour sortir de sous la photo */
 }
+
 .ix-vague2 {
 	width: calc(230 * var(--px)); /* largeur sur la maquette */
 	left: calc(265 * var(--px)); /* à 265px du bord gauche */
 	top: calc(-10 * var(--px)); /* remonté de 10px */
 }
+
 .ix-rond1 {
 	width: calc(40 * var(--px)); /* largeur sur la maquette */
 	left: calc(-20 * var(--px)); /* dépasse de 20px à gauche */
 	top: calc(305 * var(--px)); /* descendu de 305px */
 }
+
 .ix-rond2 {
 	width: calc(48 * var(--px)); /* largeur sur la maquette */
 	right: calc(-24 * var(--px)); /* dépasse de 24px à droite */
 	top: calc(356 * var(--px)); /* descendu de 356px */
 }
+
 .ix-vague3 {
 	width: calc(230 * var(--px)); /* largeur sur la maquette */
 	left: calc(-5 * var(--px)); /* dépasse de 5px à gauche */
 	bottom: calc(-100 * var(--px)); /* dépasse de 100px en bas */
 }
+
 .ix-vague4 {
 	width: calc(295 * var(--px)); /* largeur sur la maquette */
 	left: calc(130 * var(--px)); /* à 130px du bord gauche */

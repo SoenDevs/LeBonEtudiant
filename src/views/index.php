@@ -24,6 +24,7 @@
 		<span></span>
 		<span></span>
 	</div>
+	<div class="wizard-overlay"></div>
 	<div class="wizard-popup" id="wizardPopup">
 		<div class="popup__head">
 			<ion-icon id="popup__close" class="blue" name="close"></ion-icon>

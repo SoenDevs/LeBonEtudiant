@@ -1,6 +1,8 @@
 const wizardBtn = document.querySelector('.hero__wizard');
 const wizardPopup = document.querySelector('#wizardPopup');
 const wizardClose = document.getElementById('popup__close');
+const wizardOverlay = document.querySelector('.wizard-overlay');
+
 
 const wizardSteps = document.querySelectorAll('.wizard-step');
 const wizardPrev = document.getElementById('wizardPrev');
@@ -50,11 +52,24 @@ cases.forEach(checkbox => {
 
 wizardBtn.addEventListener('click', () => {
     wizardPopup.classList.add('active');
+    wizardOverlay.classList.add('active');
+    wizardPopup.classList.add('popup__wizard--open')
 });
 
 wizardClose.addEventListener('click', () => {
     wizardPopup.classList.remove('active');
+    wizardOverlay.classList.remove('active');
     resetWizard();
+});
+
+document.querySelectorAll('.popup__check > div').forEach(div => {
+    div.addEventListener('click', (e) => {
+        const checkbox = div.querySelector('input[type="checkbox"]');
+        if (e.target !== checkbox) {
+            checkbox.checked = !checkbox.checked;
+            checkbox.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+    });
 });
 
 wizardPrev.addEventListener('click', () => {
