@@ -39,7 +39,7 @@
 }
 
 :root {
-	--px: min(calc(100vw / 402), 1px);
+	--px: calc(100vw / 402); /* 1px de la maquette tel (402px) */
 }
 
 .deco {
@@ -59,6 +59,16 @@
 
 .vague.turquoise {
 	color: var(--turquoise);
+}
+
+.rond.bleu {
+	background: var(--blue);
+}
+
+.decos-pc,
+.vague-pc,
+.rond-pc {
+	display: none;
 }
 
 .rond {
@@ -92,11 +102,62 @@
 	transform: translateY(-50%);
 }
 
-/* Sur PC : pas de vagues ni de petits ronds (sauf les grandes vagues de l'accueil) */
+@media (min-width: 600px) {
+	:root {
+		--px: 1px; /* les décos ne grandissent plus après le tel */
+	}
+}
+
+.decos-pc {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	overflow: hidden;
+	pointer-events: none;
+}
+
+.vague-pc {
+	position: absolute;
+	z-index: -1;
+	left: 0;
+	width: 100%; /* la vague s'étire sur tout l'écran */
+	pointer-events: none;
+}
+
+.vague-pc path {
+	stroke-width: 5;
+	vector-effect: non-scaling-stroke; /* garde la même épaisseur quand ça s'étire */
+}
+
+.vague-pc .rose {
+	stroke: var(--pink);
+}
+
+.vague-pc .turquoise {
+	stroke: var(--turquoise);
+}
+
+.vague-pc .bleu {
+	stroke: var(--blue);
+}
+
+.rond-pc {
+	position: absolute;
+	z-index: -1;
+	transform: translate(-50%, -50%); /* left et top donnent le centre du rond */
+	pointer-events: none;
+}
+
+/* Sur PC : on cache les décos du tel et on affiche celles du PC */
 @media (min-width: 1024px) {
-	.deco,
-	.rond-titre::before {
+	.deco {
 		display: none;
+	}
+
+	.decos-pc,
+	.vague-pc,
+	.rond-pc {
+		display: block;
 	}
 }
 
@@ -124,6 +185,7 @@ main {
 }
 
 .page-contenu {
+    position: relative;
     flex: 1;
 }
 
@@ -154,9 +216,11 @@ main {
 	display: flex;
 	justify-content: space-around;
 	align-items: center;
+	overflow: hidden; /* coupe la lueur aux bords de la nav */
 }
 
 .header a {
+	position: relative;
 	transition: transform 0.2s;
 }
 
@@ -170,6 +234,32 @@ main {
 
 .header a[aria-current="page"] [fill="#F4EBDD"] {
 	fill: var(--turquoise);
+}
+
+.header a[aria-current="page"] [stroke="#F4EBDD"] {
+	stroke: var(--turquoise);
+}
+
+/* Lueur derrière l'icône active */
+.header a[aria-current="page"]::before {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	top: 50%;
+	left: 50%;
+	width: 210px; /* largeur de la lueur sur la maquette */
+	height: 210px;
+	background: radial-gradient(closest-side, var(--lueur, var(--turquoise)), transparent);
+	mask-image: radial-gradient(closest-side, black, transparent); /* adoucit les bords */
+	opacity: 0.27;
+	transform: translate(-50%, -50%);
+	pointer-events: none;
+}
+
+/* Lueur plus claire sur le compte */
+.header a[href="/connexion"][aria-current="page"]::before {
+	--lueur: var(--white);
+	opacity: 0.2;
 }
 
 .ligne {
@@ -299,7 +389,6 @@ main {
 	color: var(--pink);
 }
 
-/* ---------- Footer (mobile) ---------- */
 .footer {
 	position: relative;
 	overflow: hidden;
@@ -365,12 +454,10 @@ main {
 	font-size: 0.7rem;
 }
 
-/* ---------- Header : la nav du haut est cachée sur mobile ---------- */
 .barre__nav {
 	display: none;
 }
 
-/* ---------- PC ---------- */
 @media (min-width: 1024px) {
 	/* On enlève la nav du bas */
 	.header {

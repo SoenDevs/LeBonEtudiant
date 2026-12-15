@@ -11,45 +11,44 @@ main {
 }
 
 .sl-vague1 {
-	width: calc(315 * var(--px));
-	left: calc(-16 * var(--px));
-	top: calc(-27 * var(--px));
+	width: calc(315 * var(--px)); /* largeur sur la maquette */
+	left: calc(-16 * var(--px)); /* dépasse de 16px à gauche */
+	top: calc(-27 * var(--px)); /* remonté de 27px */
 }
 .sl-vague2 {
-	width: calc(230 * var(--px));
-	left: calc(185 * var(--px));
-	top: calc(-38 * var(--px));
+	width: calc(230 * var(--px)); /* largeur sur la maquette */
+	left: calc(185 * var(--px)); /* à 185px du bord gauche */
+	top: calc(-38 * var(--px)); /* remonté de 38px */
 }
 .sl-vague3 {
-	width: calc(295 * var(--px));
-	left: calc(174 * var(--px));
-	bottom: calc(-24 * var(--px));
+	width: calc(295 * var(--px)); /* largeur sur la maquette */
+	left: calc(174 * var(--px)); /* à 174px du bord gauche */
+	bottom: calc(-24 * var(--px)); /* dépasse de 24px en bas */
 }
 .sl-rond {
-	width: calc(64 * var(--px));
-	left: calc(-33 * var(--px));
-	bottom: calc(-42 * var(--px));
+	width: calc(64 * var(--px)); /* largeur sur la maquette */
+	left: calc(-33 * var(--px)); /* dépasse de 33px à gauche */
+	bottom: calc(-42 * var(--px)); /* dépasse de 42px en bas */
 }
 .hi-vague1 {
-	width: calc(230 * var(--px));
-	left: calc(229 * var(--px));
-	top: calc(-25 * var(--px));
+	width: calc(230 * var(--px)); /* largeur sur la maquette */
+	left: calc(229 * var(--px)); /* à 229px du bord gauche */
+	top: calc(-25 * var(--px)); /* remonté de 25px */
 }
 .hi-rond1 {
-	width: calc(40 * var(--px));
-	left: calc(-36 * var(--px));
-	top: calc(165 * var(--px));
+	width: calc(40 * var(--px)); /* largeur sur la maquette */
+	left: calc(-36 * var(--px)); /* dépasse de 36px à gauche */
+	top: calc(165 * var(--px)); /* descendu de 165px */
 }
 .hi-rond2 {
-	width: calc(48 * var(--px));
-	right: calc(-40 * var(--px));
-	top: calc(341 * var(--px));
+	width: calc(48 * var(--px)); /* largeur sur la maquette */
+	right: calc(-40 * var(--px)); /* dépasse de 40px à droite */
+	top: calc(341 * var(--px)); /* descendu de 341px */
 }
 
 .slides {
 	position: relative;
 	overflow: hidden;
-	max-width: 26rem;
 	margin: auto;
 	padding: 1.25rem 1rem 1rem;
 	color: var(--blue);
@@ -334,7 +333,7 @@ main {
 	opacity: 0.7;
 }
 
-@media (min-width: 700px) {
+@media (min-width: 600px) {
 	.slides {
 		max-width: 30rem;
 		padding-top: 2rem;
@@ -458,4 +457,73 @@ main {
 	.nom {
 		font-size: 2rem;
 	}
+}
+
+/* Dès la tablette : les décos du PC, qui touchent les bords de l'écran */
+@media (min-width: 600px) {
+    .slides {
+        overflow: visible; /* ne coupe plus la carte quand on la glisse */
+    }
+    .voir-historique {
+        min-height: 24rem; /* place pour les vagues si l'historique est vide */
+    }
+    .deco {
+        display: none;
+    }
+    .decos-pc,
+    .vague-pc,
+    .rond-pc {
+        display: block;
+    }
+    .sl-pc-haut {
+        top: 0; /* collée sous le header */
+        height: 278px; /* hauteur sur la maquette */
+    }
+    .sl-pc-bas {
+        bottom: 0; /* collée au footer */
+        height: 100px; /* hauteur sur la maquette */
+    }
+    .sl-pc-rond1 {
+        width: 66px; /* taille sur la maquette */
+        left: 91.7%; /* 1000 / 1091 : centre du rond */
+        top: 72px; /* centre à 72px du header */
+    }
+    .sl-pc-rond2 {
+        width: 66px; /* taille sur la maquette */
+        left: 1.1%; /* 12 / 1091 : centre du rond */
+        top: 505px; /* centre à 505px du header */
+    }
+    .sl-pc-rond3 {
+        width: 107px; /* taille sur la maquette */
+        left: 17.0%; /* 186 / 1091 : centre du rond */
+        top: 823px; /* centre à 823px du header */
+    }
+    .sl-pc-rond4 {
+        width: 107px; /* taille sur la maquette */
+        left: 98.2%; /* 1071 / 1091 : centre du rond */
+        top: 914px; /* centre à 914px du header */
+    }
+    .sl-pc-rond5 {
+        width: 107px; /* taille sur la maquette */
+        left: 55.0%; /* 600 / 1091 : centre du rond */
+        top: 957px; /* centre à 957px du header */
+    }
+    .sl-pc-rond6 {
+        width: 107px; /* taille sur la maquette */
+        left: 90.9%; /* 992 / 1091 : centre du rond */
+        top: calc(100% - 8px); /* centre 8px au-dessus du footer */
+    }
+}
+
+@media (min-width: 1024px) {
+    .slides {
+        max-width: none;
+        padding: 2rem 4rem 8rem;
+    }
+    .bloc-historique {
+        margin-top: 10rem;
+    }
+    .fond-gauche {
+        z-index: -2; /* derrière les vagues */
+    }
 }
