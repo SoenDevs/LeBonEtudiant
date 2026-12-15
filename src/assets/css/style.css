@@ -159,7 +159,9 @@
 }
 
 a,
-button {
+button,
+input,
+ion-icon {
 	-webkit-tap-highlight-color: transparent;
 }
 
