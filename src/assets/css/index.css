@@ -437,7 +437,7 @@ input[type="checkbox"]:checked::before {
 
     .popup__boutons {
         order: 4;
-        margin-top: 15rem;
+        margin-top: auto;
     }
 
     .popup__boutons > button {
