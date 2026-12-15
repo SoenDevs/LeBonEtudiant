@@ -28,6 +28,7 @@
 	--blue: #1C4E6D;
 	--dispoPrim: #1c8c1d;
 	--dispoSec: #dfffcf;
+	--px: min(calc(100vw / 402), 1px);
 }
 
 .white {
@@ -36,10 +37,6 @@
 
 .blue {
 	color: var(--blue) !important;
-}
-
-:root {
-	--px: min(calc(100vw / 402), 1px);
 }
 
 .deco {

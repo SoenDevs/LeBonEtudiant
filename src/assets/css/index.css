@@ -56,6 +56,7 @@
     justify-content: center;
     align-items: center;
     text-decoration: none;
+    cursor: pointer;
 }
 
 .hero__cv {
@@ -77,6 +78,21 @@
     color: var(--white);
     border-radius: 5px;
     border: solid 3px var(--white);
+}
+
+.wizard-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    z-index: 9;
+}
+
+.wizard-overlay.active {
+    opacity: 1;
+    visibility: visible;
 }
 
 .wizard-popup {
@@ -109,7 +125,7 @@
     display: flex;
     justify-content: start;
     align-items: center;
-    gap: 5.2rem;
+    gap: 4.5rem;
 }
 
 .popup__head>ion-icon {
@@ -145,11 +161,12 @@ input[type="checkbox"] {
     appearance: none;
     width: 1.15rem;
     height: 1.15rem;
-    border: 0.15rem solid var(--blue);
+    border: 1px solid var(--blue);
     border-radius: 0.15rem;
     background-color: #F5F1EA;
     display: grid;
     place-content: center;
+    cursor: pointer;
 }
 
 input[type="checkbox"]::before {
@@ -159,6 +176,7 @@ input[type="checkbox"]::before {
     transform: scale(0);
     transition: 120ms transform ease-in-out;
     box-shadow: inset 1rem 1rem var(--blue);
+    border-radius: 1px;
 }
 
 input[type="checkbox"]:checked::before {
@@ -218,19 +236,7 @@ input[type="checkbox"]:checked::before {
     transition: width 0.6s ease-in-out;
 }
 
-.party1 {
-	top: -1%;
-	left: -5%;
-}
-
-.party2 {
-	top: -6%;
-	left: 35%;
-}
-
 .students {
-    position: relative;
-    overflow: hidden;
     width: 100%;
     min-height: 25rem;
     display: flex;
@@ -253,7 +259,7 @@ input[type="checkbox"]:checked::before {
 
 .students > h1 {
     align-self: start;
-    font-size: 2rem;
+    font-size: 1.5rem;
     font-weight: 600;
     margin-left: 5%;
 }
@@ -394,6 +400,53 @@ input[type="checkbox"]:checked::before {
     .hero__wizard {
         border: solid 2px var(--blue);
         color: var(--blue);
+    }
+
+    .wizard-popup {
+        width: 75%;
+        height: 50rem;
+        padding: 4rem 5rem 4rem 5rem}
+
+    .popup__head {
+        justify-content: space-between;
+        gap: 0;
+    }
+
+    .popup__head > h2 {
+        order: -1;
+        font-size: 1rem;
+    }
+
+    .wizard-step {
+        order: 3;
+        align-items: start;
+    }
+
+    .popup__check {
+        margin-left: 0;
+    }
+
+    .popup__check > div {
+        box-sizing: border-box;
+        padding: 1rem;
+        width: 97%;
+        border-radius: 10px;
+        border: solid 1px var(--blue);
+        cursor: pointer;
+    }
+
+    .popup__boutons {
+        order: 4;
+        margin-top: 15rem;
+    }
+
+    .popup__boutons > button {
+        height: 5rem;
+        max-width: 150rem ;
+    }
+
+    .popup__bar {
+        order: 2;
     }
 
     /* Grand rond avec la photo, coupé par le bord droit */
