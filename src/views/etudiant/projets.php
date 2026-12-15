@@ -38,7 +38,7 @@
 
 			<label>Image
 				<input type="file" name="image" accept="image/*">
-				<span class="erreur"><?= $errors['image'] ?? '' ?></span>
+				<span class="erreur"><?= htmlspecialchars($errors['image'] ?? '') ?></span>
 			</label>
 
 			<fieldset>

@@ -39,7 +39,7 @@
 
 		<?php if ($moi) { ?>
 			<?php foreach ($errors as $erreur) { ?>
-				<p class="erreur"><?= $erreur ?></p>
+				<p class="erreur"><?= htmlspecialchars($erreur) ?></p>
 			<?php } ?>
 
 			<label class="boite">Photo <input type="file" name="photo" accept="image/*"></label>
