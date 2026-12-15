@@ -72,12 +72,26 @@
 }
 
 .hero__wizard {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     box-sizing: border-box;
     width: 30%;
     height: 100%;
     color: var(--white);
     border-radius: 5px;
     border: solid 3px var(--white);
+}
+
+.hero__wizard::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: var(--blue);
+    z-index: -1;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
 }
 
 .wizard-overlay {
@@ -97,11 +111,10 @@
 
 .wizard-popup {
     box-sizing: border-box;
-    /* Centré au milieu de l'écran */
     position: fixed;
     top: 50%;
     left: 50%;
-    transform: translate(-50%, -50%);
+    transform: translate(-50%, -45%) scale(0.95);
     z-index: 10;
     width: min(20rem, 90vw);
     padding: 1rem;
@@ -109,14 +122,26 @@
     border-radius: 12px;
     border: solid 4px var(--blue);
     box-shadow: 0 4px 20px #00000026;
-    display: none;
-}
 
-.wizard-popup.active {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 2rem;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition: opacity 0.25s ease,
+        transform 0.25s ease,
+        visibility 0.25s ease;
+}
+
+.wizard-popup.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate(-50%, -50%) scale(1);
 }
 
 .popup__head {
@@ -131,6 +156,8 @@
 .popup__head>ion-icon {
     font-size: 2rem;
     font-weight: 800;
+    cursor: pointer;
+    transition: 0.5s;
 }
 
 .popup__head>p {
@@ -173,14 +200,14 @@ input[type="checkbox"]::before {
     content: "";
     width: 0.65rem;
     height: 0.65rem;
-    transform: scale(0);
-    transition: 120ms transform ease-in-out;
+    transform: scale(0) rotate(-45deg);
+    transition: transform 0.18s ease;
     box-shadow: inset 1rem 1rem var(--blue);
     border-radius: 1px;
 }
 
 input[type="checkbox"]:checked::before {
-    transform: scale(1);
+    transform: scale(1) rotate(0deg);
 }
 
 .popup__boutons {
@@ -257,7 +284,7 @@ input[type="checkbox"]:checked::before {
     gap: 1rem;
 }
 
-.students > h1 {
+.students>h1 {
     align-self: start;
     font-size: 1.5rem;
     font-weight: 600;
@@ -334,9 +361,66 @@ input[type="checkbox"]:checked::before {
     color: black;
 }
 
-.student--cra h2 { color: #E91E8C; }
-.student--dev h2 { color: rgb(71, 166, 151); }
-.student--mark h2 { color: var(--blue); }
+.student--cra h2 {
+    color: var(--pink);
+}
+
+.student--dev h2 {
+    color: var(--turquoise);
+}
+
+.student--mark h2 {
+    color: var(--blue);
+}
+
+/* ---------- Animations des boutons ---------- */
+
+.hero__cv,
+.hero__wizard,
+.popup__btn {
+    transition: transform 0.2s ease,
+        background-color 0.2s ease,
+        color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.hero__cv:active,
+.hero__wizard:active,
+.popup__btn:active {
+    transform: scale(0.96);
+    box-shadow: none;
+}
+
+@media (hover: hover) {
+
+    .hero__cv:hover,
+    .hero__wizard:hover,
+    .popup__btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 10px #00000020;
+    }
+
+    .popup__head>ion-icon:hover {
+        transform: rotate(180deg);
+    }
+
+    .hero__wizard:hover {
+        color: var(--white);
+    }
+
+    .hero__wizard:hover::before {
+        transform: scaleX(1);
+    }
+
+    .popup__check>div:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 4px 10px #00000015;
+    }
+
+    .popup__boutons>button:hover {
+        transform: scale(1.05);
+    }
+}
 
 /* ---------- PC ---------- */
 @media (min-width: 1024px) {
@@ -400,19 +484,21 @@ input[type="checkbox"]:checked::before {
     .hero__wizard {
         border: solid 2px var(--blue);
         color: var(--blue);
+        transition: 0.3s;
     }
 
     .wizard-popup {
         width: 75%;
         height: 50rem;
-        padding: 4rem 5rem 4rem 5rem}
+        padding: 4rem 5rem 4rem 5rem
+    }
 
     .popup__head {
         justify-content: space-between;
         gap: 0;
     }
 
-    .popup__head > h2 {
+    .popup__head>h2 {
         order: -1;
         font-size: 1rem;
     }
@@ -426,13 +512,16 @@ input[type="checkbox"]:checked::before {
         margin-left: 0;
     }
 
-    .popup__check > div {
+    .popup__check>div {
         box-sizing: border-box;
         padding: 1rem;
         width: 97%;
         border-radius: 10px;
         border: solid 1px var(--blue);
         cursor: pointer;
+        transition: transform 0.2s ease,
+            background-color 0.2s ease,
+            box-shadow 0.2s ease;
     }
 
     .popup__boutons {
@@ -440,9 +529,10 @@ input[type="checkbox"]:checked::before {
         margin-top: auto;
     }
 
-    .popup__boutons > button {
+    .popup__boutons>button {
         height: 5rem;
-        max-width: 150rem ;
+        max-width: 150rem;
+        transition: 0.3s;
     }
 
     .popup__bar {
@@ -494,7 +584,7 @@ input[type="checkbox"]:checked::before {
         padding: 2rem 0 6rem;
     }
 
-    .students > h1 {
+    .students>h1 {
         margin-left: 4rem;
         font-size: 4rem;
     }
@@ -518,32 +608,37 @@ input[type="checkbox"]:checked::before {
 
 /* ---------- Décos (valeurs en pixels de la maquette, voir --px dans style.css) ---------- */
 .ix-vague1 {
-	width: calc(315 * var(--px));
-	left: calc(0 * var(--px));
-	top: calc(-32 * var(--px));
+    width: calc(315 * var(--px));
+    left: calc(0 * var(--px));
+    top: calc(-32 * var(--px));
 }
+
 .ix-vague2 {
-	width: calc(230 * var(--px));
-	left: calc(265 * var(--px));
-	top: calc(-10 * var(--px));
+    width: calc(230 * var(--px));
+    left: calc(265 * var(--px));
+    top: calc(-10 * var(--px));
 }
+
 .ix-rond1 {
-	width: calc(40 * var(--px));
-	left: calc(-20 * var(--px));
-	top: calc(305 * var(--px));
+    width: calc(40 * var(--px));
+    left: calc(-20 * var(--px));
+    top: calc(305 * var(--px));
 }
+
 .ix-rond2 {
-	width: calc(48 * var(--px));
-	right: calc(-24 * var(--px));
-	top: calc(356 * var(--px));
+    width: calc(48 * var(--px));
+    right: calc(-24 * var(--px));
+    top: calc(356 * var(--px));
 }
+
 .ix-vague3 {
-	width: calc(230 * var(--px));
-	left: calc(-5 * var(--px));
-	bottom: calc(-100 * var(--px));
+    width: calc(230 * var(--px));
+    left: calc(-5 * var(--px));
+    bottom: calc(-100 * var(--px));
 }
+
 .ix-vague4 {
-	width: calc(295 * var(--px));
-	left: calc(130 * var(--px));
-	bottom: calc(-20 * var(--px));
+    width: calc(295 * var(--px));
+    left: calc(130 * var(--px));
+    bottom: calc(-20 * var(--px));
 }

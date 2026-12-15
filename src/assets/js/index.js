@@ -53,6 +53,7 @@ cases.forEach(checkbox => {
 wizardBtn.addEventListener('click', () => {
     wizardPopup.classList.add('active');
     wizardOverlay.classList.add('active');
+    wizardPopup.classList.add('popup__wizard--open')
 });
 
 wizardClose.addEventListener('click', () => {
