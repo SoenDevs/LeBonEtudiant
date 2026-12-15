@@ -142,6 +142,21 @@
     transform: translate(-50%, -50%) scale(1);
 }
 
+.popup__vague {
+    position: absolute;
+    z-index: -1; /* derrière le texte */
+    top: 0; /* collée en haut */
+    left: 0; /* collée au bord gauche */
+    width: 134px; /* largeur sur la maquette */
+    color: var(--pink);
+    transition: color 0.3s;
+    pointer-events: none;
+}
+
+.popup__vague--turquoise {
+    color: var(--turquoise);
+}
+
 .popup__head {
     position: relative;
     width: 100%;
@@ -525,6 +540,11 @@ input[type="checkbox"]:checked::before {
         width: 75%;
         height: 50rem;
         padding: 4rem 5rem 4rem 5rem
+    }
+
+    .popup__vague {
+        width: 150px; /* largeur sur la maquette PC */
+        color: var(--pink); /* toujours rose sur PC */
     }
 
     .popup__head {

@@ -26,6 +26,9 @@
 	</div>
 	<div class="wizard-overlay"></div>
 	<div class="wizard-popup" id="wizardPopup">
+		<svg class="popup__vague" viewBox="0 0 134 100" fill="none">
+			<path d="M-4 93C4 96 10 97 16 97C34 97 41 82 43 62C45 42 52 29 67 29C80 29 92 36 106 36C124 36 131 22 131 -4" stroke="currentColor" stroke-width="4" />
+		</svg>
 		<div class="popup__head">
 			<ion-icon id="popup__close" class="blue" name="close"></ion-icon>
 			<h2 class="blue bricolage-grotesque">Wizard</h2>
