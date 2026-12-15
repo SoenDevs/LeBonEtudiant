@@ -8,6 +8,7 @@ const wizardSteps = document.querySelectorAll('.wizard-step');
 const wizardPrev = document.getElementById('wizardPrev');
 const wizardNext = document.getElementById('wizardNext');
 const wizardProgress = document.querySelector('.popup__progress');
+const wizardVague = document.querySelector('.popup__vague');
 const cases = wizardPopup.querySelectorAll('input[type="checkbox"]');
 
 let currentStep = 0;
@@ -16,6 +17,9 @@ let currentStep = 0;
 function afficherEtape() {
     wizardSteps.forEach((step, i) => step.classList.toggle('active', i === currentStep));
     wizardProgress.style.width = (currentStep * 33.33) + '%';
+
+    // Vague turquoise à l'étape 2, rose aux autres (sur tel)
+    wizardVague.classList.toggle('popup__vague--turquoise', currentStep === 1);
 
     // Pas de "Précédent" sur la première question
     wizardPrev.style.display = currentStep === 0 ? 'none' : '';
