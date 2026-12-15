@@ -320,7 +320,40 @@ input[type="checkbox"]:checked::before {
 .student--dev h2 { color: rgb(71, 166, 151); }
 .student--mark h2 { color: var(--blue); }
 
-/* ---------- PC ---------- */
+.student {
+    display: flex;
+    flex-direction: column;
+}
+
+.student__img {
+    flex-shrink: 0;
+}
+
+.student__infos {
+    flex: 1;
+}
+
+.student__infos > .student__lien {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: auto;
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    background-color: var(--blue);
+    color: white;
+    transition: 0.2s;
+}
+
+.student--cra .student__lien { background-color: var(--pink); }
+.student--dev .student__lien { background-color: #2C7F72; }
+
+.student__infos > .student__lien:hover {
+    filter: brightness(0.85);
+    transform: translateY(-2px);
+}
+
 @media (min-width: 1024px) {
     .hero {
         position: relative;
@@ -330,24 +363,23 @@ input[type="checkbox"]:checked::before {
         justify-content: flex-start;
         border-radius: 0;
         background: none;
-        overflow: visible;
+        overflow: hidden;
         background-color: #F5F1EA;
+        --pc: min(calc(100vw / 1512), calc((100vh - 5rem) / 897)); /* 1px de la maquette (1512 x 897) */
     }
 
-    /* Grandes vagues : elles s'étirent avec le hero et descendent sur "L'actualité" */
     .hero__vagues {
         display: block;
         position: absolute;
         top: 0;
         left: 0;
-        z-index: 2;
         width: 100%;
-        height: 122.8%;
+        height: 100%;
         pointer-events: none;
     }
 
     .hero__vagues path {
-        stroke-width: 4;
+        stroke-width: calc(6 * var(--pc)); /* épaisseur sur la maquette */
         stroke-linecap: round;
         vector-effect: non-scaling-stroke;
     }
@@ -362,7 +394,7 @@ input[type="checkbox"]:checked::before {
 
     .hero__texte>p {
         width: auto;
-        font-size: 5rem;
+        font-size: min(5rem, 5.3vw);
         line-height: 1.3;
         text-align: left;
         color: var(--blue) !important;
@@ -426,7 +458,7 @@ input[type="checkbox"]:checked::before {
     }
 
     .students {
-        padding: 2rem 0 6rem;
+        padding: 1.5rem 0 9rem;
     }
 
     .students > h1 {
@@ -434,51 +466,105 @@ input[type="checkbox"]:checked::before {
         font-size: 4rem;
     }
 
+    /* 3 colonnes égales : les cartes ont toutes la même largeur et la même hauteur */
     .students__liste {
-        flex-direction: row;
-        justify-content: center;
-        align-items: flex-start;
-        gap: 4rem;
+        box-sizing: border-box;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        align-items: stretch;
+        gap: 2.5rem;
+        position: relative;
+        padding: 0 4rem;
     }
 
     .student {
-        width: 22rem;
+        width: 100%;
+        height: auto;
+        min-width: 0;
     }
 
     .student__img {
-        height: 13rem;
+        height: 17rem;
+    }
+
+    .student__infos>div>h2 {
+        font-size: 1.25rem;
+    }
+
+    .student__infos>p,
+    .student__infos>a {
+        font-size: 0.95rem;
     }
 }
 
 
-/* ---------- Décos (valeurs en pixels de la maquette, voir --px dans style.css) ---------- */
 .ix-vague1 {
-	width: calc(315 * var(--px));
-	left: calc(0 * var(--px));
-	top: calc(-32 * var(--px));
+	width: calc(315 * var(--px)); /* largeur du SVG sur la maquette */
+	left: calc(0 * var(--px));     /* collée au bord gauche */
+	top: calc(-32 * var(--px));   /* remontée de 32px pour sortir de sous la photo */
 }
 .ix-vague2 {
-	width: calc(230 * var(--px));
-	left: calc(265 * var(--px));
-	top: calc(-10 * var(--px));
+	width: calc(230 * var(--px)); /* largeur sur la maquette */
+	left: calc(265 * var(--px)); /* à 265px du bord gauche */
+	top: calc(-10 * var(--px)); /* remonté de 10px */
 }
 .ix-rond1 {
-	width: calc(40 * var(--px));
-	left: calc(-20 * var(--px));
-	top: calc(305 * var(--px));
+	width: calc(40 * var(--px)); /* largeur sur la maquette */
+	left: calc(-20 * var(--px)); /* dépasse de 20px à gauche */
+	top: calc(305 * var(--px)); /* descendu de 305px */
 }
 .ix-rond2 {
-	width: calc(48 * var(--px));
-	right: calc(-24 * var(--px));
-	top: calc(356 * var(--px));
+	width: calc(48 * var(--px)); /* largeur sur la maquette */
+	right: calc(-24 * var(--px)); /* dépasse de 24px à droite */
+	top: calc(356 * var(--px)); /* descendu de 356px */
 }
 .ix-vague3 {
-	width: calc(230 * var(--px));
-	left: calc(-5 * var(--px));
-	bottom: calc(-100 * var(--px));
+	width: calc(230 * var(--px)); /* largeur sur la maquette */
+	left: calc(-5 * var(--px)); /* dépasse de 5px à gauche */
+	bottom: calc(-100 * var(--px)); /* dépasse de 100px en bas */
 }
 .ix-vague4 {
-	width: calc(295 * var(--px));
-	left: calc(130 * var(--px));
-	bottom: calc(-20 * var(--px));
+	width: calc(295 * var(--px)); /* largeur sur la maquette */
+	left: calc(130 * var(--px)); /* à 130px du bord gauche */
+	bottom: calc(-20 * var(--px)); /* dépasse de 20px en bas */
+}
+
+@media (min-width: 1024px) {
+    .hero .decos-pc {
+        z-index: 0; /* devant le fond beige */
+    }
+    .ix-pc-rond1 {
+        width: calc(188 * var(--pc)); /* taille sur la maquette */
+        left: 2.3%; /* 35 / 1512 : centre du rond */
+        top: 82.5%; /* 740 / 897 : centre du rond */
+    }
+    .ix-pc-rond2 {
+        width: calc(92 * var(--pc)); /* taille sur la maquette */
+        left: 22.9%; /* 347 / 1512 : centre du rond */
+        top: 80.9%; /* 726 / 897 : centre du rond */
+    }
+    .ix-pc-rond3 {
+        width: calc(202 * var(--pc)); /* taille sur la maquette */
+        left: 43.5%; /* 657 / 1512 : centre du rond */
+        top: 95.0%; /* 852 / 897 : centre du rond */
+    }
+    .ix-pc-haut {
+        top: 0; /* collée sous la photo */
+        height: 375px; /* hauteur sur la maquette */
+    }
+    .ix-pc-bas {
+        bottom: 0; /* collée au footer */
+        height: 200px; /* hauteur sur la maquette */
+    }
+    .ix-pc-rond4 {
+        width: 92px; /* taille sur la maquette */
+        left: calc(100% - 4rem); /* bord droit de la dernière carte */
+        top: 0; /* haut de la carte */
+    }
+    .ix-pc-rond5 {
+        width: 92px; /* taille sur la maquette */
+        left: calc(4rem - 15px); /* bord gauche de la première carte */
+        top: calc(100% + 12px); /* bas de la carte */
+        z-index: 1; /* devant la carte */
+    }
 }

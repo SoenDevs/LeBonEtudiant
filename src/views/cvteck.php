@@ -1,4 +1,17 @@
 <?php ob_start() ?>
+<div class="decos-pc">
+	<svg class="vague-pc cv-pc-haut" viewBox="0 0 980 148" preserveAspectRatio="none" fill="none">
+		<path class="rose" d="M0 133C78 141 101 75 140 22L158 0" />
+		<path class="rose" d="M268 0C350 52 397 91 476 0" />
+		<path class="turquoise" d="M414 0C435 42 465 65 508 65C545 65 575 46 600 30C620 15 637 5 655 0" />
+		<path class="turquoise" d="M732 0C779 26 781 54 808 90C856 155 915 156 980 118" />
+	</svg>
+	<svg class="vague-pc cv-pc-bas" viewBox="0 0 980 200" preserveAspectRatio="none" fill="none">
+		<path class="rose" d="M0 41C109 51 98 182 190 194C288 206 389 15 489 200" />
+	</svg>
+	<span class="rond rond-pc rose cv-pc-rond1"></span>
+	<span class="rond rond-pc turquoise cv-pc-rond2"></span>
+</div>
 <section class="cvtech">
 	<?php render('partials/vague', true, ['forme' => 1, 'classe' => 'rose cv-vague1']) ?>
 	<?php render('partials/vague', true, ['forme' => 2, 'classe' => 'turquoise cv-vague2']) ?>
