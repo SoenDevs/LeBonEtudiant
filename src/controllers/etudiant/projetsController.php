@@ -56,14 +56,10 @@ if (isset($_POST['enregistrer'])) {
 		$errors['lien_portfolio'] = $e->getMessage();
 	}
 
-	if ($_FILES['image']['error'] === 0) {
-		$infos = getimagesize($_FILES['image']['tmp_name']);
-		if ($infos) {
-			$image = 'img/projets/' . uniqid() . image_type_to_extension($infos[2]);
-			move_uploaded_file($_FILES['image']['tmp_name'], 'assets/' . $image);
-		} else {
-			$errors['image'] = 'Le fichier doit être une image.';
-		}
+	try {
+		$image = enregistrerImage($_FILES['image'], 'projets', $image);
+	} catch (Exception $e) {
+		$errors['image'] = $e->getMessage();
 	}
 
 	try {

@@ -124,7 +124,7 @@ textarea {
 }
 
 input:focus,
-select:focus,
+select:not(.statut, .specialite):focus,
 textarea:focus {
 	border-color: var(--turquoise);
 	outline: none;

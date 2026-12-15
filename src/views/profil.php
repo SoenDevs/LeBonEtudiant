@@ -21,6 +21,9 @@
 	<span class="deco rond turquoise pr-rond2"></span>
 	<?php render('partials/vague', true, ['forme' => 1, 'classe' => 'turquoise pr-vague2']) ?>
 	<div class="photo">
+		<svg class="vague-pc pr-pc-milieu" viewBox="0 0 1512 240" preserveAspectRatio="none" fill="none">
+			<path class="rose" d="M660 35C695 15 730 3 767 3C850 3 905 67 940 133C975 202 1030 240 1090 240C1145 240 1190 212 1222 187C1275 149 1325 125 1375 125C1435 125 1480 162 1512 218" />
+		</svg>
 		<img src="/assets/<?= $fiche['photo'] ?>" onerror="this.src='/assets/img/profil-defaut.svg'" alt="">
 		<?php if (!$moi) { ?>
 			<a href="javascript:history.back()"><ion-icon name="arrow-back"></ion-icon></a>
@@ -47,7 +50,7 @@
 						<option value="<?= $s['id'] ?>" <?= $fiche['specialite_id'] == $s['id'] ? 'selected' : '' ?>><?= htmlspecialchars($s['nom']) ?></option>
 					<?php } ?>
 				</select>
-				<select class="statut <?= $fiche['statut'] ?>" name="statut">
+				<select class="statut <?= $fiche['statut'] ?>" name="statut" onchange="this.className = 'statut ' + this.value">
 					<?php foreach (STATUTS as $valeur => $statut) { ?>
 						<option value="<?= $valeur ?>" <?= $fiche['statut'] === $valeur ? 'selected' : '' ?>><?= $statut['label'] ?></option>
 					<?php } ?>
@@ -157,9 +160,6 @@
 	</div>
 
 	<div class="contenu bloc-projets">
-		<svg class="vague-pc pr-pc-milieu" viewBox="0 0 1512 240" preserveAspectRatio="none" fill="none">
-			<path class="rose" d="M660 35C695 15 730 3 767 3C850 3 905 67 940 133C975 202 1030 240 1090 240C1145 240 1190 212 1222 187C1275 149 1325 125 1375 125C1435 125 1480 162 1512 218" />
-		</svg>
 		<h2><?= $moi ? 'Mes projets' : 'Ses projets' ?></h2>
 		<div class="mini-projets">
 			<span class="rond rond-pc rose pr-pc-rond3"></span>
