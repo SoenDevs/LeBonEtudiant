@@ -15,7 +15,7 @@
 	<main>
 		<?php render("partials/header", true) ?>
 		<?php render("partials/message", true) ?>
-		<?= $content ?>
+		<div class="page-contenu"><?= $content ?></div>
 		<?php render("partials/footer", true) ?>
 		<?php render("partials/nav", true) ?>
 	</main>

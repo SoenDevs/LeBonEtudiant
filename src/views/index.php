@@ -1,10 +1,25 @@
 <?php ob_start() ?>
 
 <section class="hero">
-	<p class="white bricolage-grotesque">Nos étudiants, à portée de main</p>
-	<div class="hero__actions">
-		<a class="manrope hero__cv" href="/cvteck">CVthèque</a>
-		<button class="manrope hero__wizard">Wizard</button>
+	<!-- Grandes vagues : seulement sur PC (coordonnées de la maquette PC) -->
+	<svg class="hero__vagues" viewBox="0 0 1512 1100" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+		<path d="M0 346 C40 375, 80 390, 120 375 C170 350, 230 250, 280 170 C320 105, 370 80, 420 80 C480 80, 520 110, 580 125 C650 140, 720 110, 800 0" stroke="#50B9A8" />
+		<path d="M575 0 C530 60, 500 160, 540 230 C580 300, 700 350, 735 430 C770 520, 720 600, 670 660 C620 720, 610 820, 660 870 C690 900, 720 890, 740 894" stroke="#E02A88" />
+		<path d="M835 666 C810 750, 750 820, 660 821 C580 822, 520 770, 440 764 C360 760, 310 820, 285 920 C260 1010, 200 1080, 110 1081 C60 1082, 20 1065, 0 1046" stroke="#E02A88" />
+	</svg>
+	<div class="hero__texte">
+		<p class="white bricolage-grotesque">Nos étudiants,<br>à portée de main.</p>
+		<div class="hero__actions">
+			<a class="manrope hero__cv" href="/cvteck">CVthèque</a>
+			<button class="manrope hero__wizard">Wizard</button>
+		</div>
+	</div>
+	<!-- Image ronde + pastilles : seulement sur PC -->
+	<div class="hero__image"></div>
+	<div class="hero__pastilles">
+		<span></span>
+		<span></span>
+		<span></span>
 	</div>
 	<div class="wizard-popup" id="wizardPopup">
 		<div class="popup__head">
@@ -15,11 +30,11 @@
 			<p class="blue bricolage-grotesque popup__title">Qui recherchez-vous ?</p>
 			<div class="popup__check">
 				<div>
-					<input type="checkbox" id="checkB1">
+					<input type="checkbox" id="checkB1" name="niveau" value="B1">
 					<label class="blue manrope" for="checkB1">Un(e) premier(ère) année</label>
 				</div>
 				<div>
-					<input type="checkbox" id="checkB2">
+					<input type="checkbox" id="checkB2" name="niveau" value="B2">
 					<label class="blue manrope" for="checkB2">Un(e) deuxième année</label>
 				</div>
 			</div>
@@ -28,15 +43,15 @@
 			<p class="blue bricolage-grotesque popup__title">Quelle spécialité ?</p>
 			<div class="popup__check">
 				<div>
-					<input type="checkbox" id="checkS1">
+					<input type="checkbox" id="checkS1" name="specialite" value="2">
 					<label class="blue manrope" for="checkS1">Développement</label>
 				</div>
 				<div>
-					<input type="checkbox" id="checkS2">
+					<input type="checkbox" id="checkS2" name="specialite" value="1">
 					<label class="blue manrope" for="checkS2">Création</label>
 				</div>
 				<div>
-					<input type="checkbox" id="checkS3">
+					<input type="checkbox" id="checkS3" name="specialite" value="3">
 					<label class="blue manrope" for="checkS3">Marketing</label>
 				</div>
 			</div>
@@ -45,17 +60,20 @@
 			<p class="blue bricolage-grotesque popup__title">Quel type de contrat ?</p>
 			<div class="popup__check">
 				<div>
-					<input type="checkbox" id="checkN1">
+					<input type="checkbox" id="checkN1" name="contrat" value="stage">
 					<label class="blue manrope" for="checkN1">Stage</label>
 				</div>
 				<div>
-					<input type="checkbox" id="checkN2">
+					<input type="checkbox" id="checkN2" name="contrat" value="alternance">
 					<label class="blue manrope" for="checkN2">Alternance</label>
 				</div>
 			</div>
 		</div>
 
-		<button class="manrope popup__btn" id="wizardNext">Suivant</button>
+		<div class="popup__boutons">
+			<button class="manrope popup__btn popup__btn--precedent" id="wizardPrev">Précédent</button>
+			<button class="manrope popup__btn" id="wizardNext">Suivant</button>
+		</div>
 
 		<div class="popup__bar">
 			<div class="popup__progress"></div>
@@ -63,9 +81,12 @@
 	</div>
 </section>
 <section class="students">
-	<svg class="absolute party1" xmlns="http://www.w3.org/2000/svg" width="326" height="97" viewBox="0 0 326 97" fill="none">
-		<path d="M2.47153 77.5487C2.47153 77.5487 66.9634 127.159 111.642 48.7199C112.097 47.9132 112.536 47.1031 112.962 46.2803C116.326 39.8392 149.227 -16.9745 212.814 27.3757C216.962 30.268 221.287 32.9031 225.817 35.1533C243.087 43.6941 291.525 64.9284 322.194 3.00068" stroke-width="6" stroke-miterlimit="10" stroke-linecap="round" stroke="#50B9A8" />
-	</svg>
+	<?php render('partials/vague', true, ['forme' => 1, 'classe' => 'turquoise ix-vague1']) ?>
+	<?php render('partials/vague', true, ['forme' => 2, 'classe' => 'rose ix-vague2']) ?>
+	<span class="deco rond rose ix-rond1"></span>
+	<span class="deco rond rose ix-rond2"></span>
+	<?php render('partials/vague', true, ['forme' => 2, 'classe' => 'rose ix-vague3']) ?>
+	<?php render('partials/vague', true, ['forme' => 3, 'classe' => 'turquoise ix-vague4']) ?>
 	<h1 class="blue bricolage-grotesque">L'actualité</h1>
 	<div class="students__liste">
 		<?php foreach ($projects as $project) { ?>

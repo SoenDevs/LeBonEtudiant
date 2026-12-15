@@ -2,19 +2,45 @@ body {
 	overflow-x: hidden;
 }
 
-.party1 {
-	top: -1%;
-	left: -10%;
+.bloc-slides,
+.bloc-historique {
+	position: relative;
 }
 
-.party2 {
-	top: -2%;
-	left: 50%;
+.sl-vague1 {
+	width: calc(315 * var(--px));
+	left: calc(-16 * var(--px));
+	top: calc(-27 * var(--px));
 }
-
-.party3 {
-	top: 83%;
-	left: 35%;
+.sl-vague2 {
+	width: calc(230 * var(--px));
+	left: calc(185 * var(--px));
+	top: calc(-38 * var(--px));
+}
+.sl-vague3 {
+	width: calc(295 * var(--px));
+	left: calc(174 * var(--px));
+	bottom: calc(-24 * var(--px));
+}
+.sl-rond {
+	width: calc(64 * var(--px));
+	left: calc(-33 * var(--px));
+	bottom: calc(-42 * var(--px));
+}
+.hi-vague1 {
+	width: calc(230 * var(--px));
+	left: calc(229 * var(--px));
+	top: calc(-25 * var(--px));
+}
+.hi-rond1 {
+	width: calc(40 * var(--px));
+	left: calc(-36 * var(--px));
+	top: calc(165 * var(--px));
+}
+.hi-rond2 {
+	width: calc(48 * var(--px));
+	right: calc(-40 * var(--px));
+	top: calc(341 * var(--px));
 }
 
 .slides {

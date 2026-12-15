@@ -1,4 +1,6 @@
 .profil {
+	position: relative;
+	overflow: hidden;
 	max-width: 32rem;
 	margin: auto;
 	padding-bottom: 1rem;
@@ -276,4 +278,27 @@
 	.profil .btn {
 		width: auto;
 	}
+}
+
+
+.pr-vague1 {
+	width: calc(200 * var(--px));
+	left: calc(253 * var(--px));
+	top: calc(345 * var(--px));
+	transform: scaleY(-1);
+}
+.pr-rond1 {
+	width: calc(32 * var(--px));
+	left: calc(-16 * var(--px));
+	top: calc(394 * var(--px));
+}
+.pr-rond2 {
+	width: calc(44 * var(--px));
+	right: calc(-22 * var(--px));
+	top: calc(503 * var(--px));
+}
+.pr-vague2 {
+	width: calc(315 * var(--px));
+	left: calc(-120 * var(--px));
+	top: calc(650 * var(--px));
 }
