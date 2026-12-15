@@ -1,12 +1,15 @@
 <?php ob_start() ?>
 
 <section class="hero">
-	<!-- Grandes vagues : seulement sur PC (coordonnées de la maquette PC) -->
-	<svg class="hero__vagues" viewBox="0 0 1512 1100" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
-		<path d="M0 346 C40 375, 80 390, 120 375 C170 350, 230 250, 280 170 C320 105, 370 80, 420 80 C480 80, 520 110, 580 125 C650 140, 720 110, 800 0" stroke="#50B9A8" />
-		<path d="M575 0 C530 60, 500 160, 540 230 C580 300, 700 350, 735 430 C770 520, 720 600, 670 660 C620 720, 610 820, 660 870 C690 900, 720 890, 740 894" stroke="#E02A88" />
-		<path d="M835 666 C810 750, 750 820, 660 821 C580 822, 520 770, 440 764 C360 760, 310 820, 285 920 C260 1010, 200 1080, 110 1081 C60 1082, 20 1065, 0 1046" stroke="#E02A88" />
+	<svg class="hero__vagues" viewBox="0 0 1512 897" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+		<path d="M0 346C35 368 70 381 107 381C195 381 245 305 268 220C290 138 345 83 420 83C452 83 484 91 512 106C552 128 595 142 635 142C710 142 770 90 798 0" stroke="#50B9A8" />
+		<path d="M573 0C535 40 515 82 515 128C515 200 570 258 640 298C705 335 748 385 748 454C748 500 730 543 700 576C660 620 628 675 628 732C628 790 640 840 660 897" stroke="#E02A88" />
 	</svg>
+	<div class="decos-pc">
+		<span class="rond rond-pc turquoise ix-pc-rond1"></span>
+		<span class="rond rond-pc rose ix-pc-rond2"></span>
+		<span class="rond rond-pc bleu ix-pc-rond3"></span>
+	</div>
 	<div class="hero__texte">
 		<p class="white bricolage-grotesque">Nos étudiants,<br>à portée de main.</p>
 		<div class="hero__actions">
@@ -82,17 +85,28 @@
 	</div>
 </section>
 <section class="students">
+	<div class="decos-pc">
+		<svg class="vague-pc ix-pc-haut" viewBox="0 0 1512 375" preserveAspectRatio="none" fill="none">
+			<path class="rose" d="M0 373C60 350 95 280 112 225C135 135 195 85 262 85C300 85 330 95 360 111C410 135 455 142 490 142C560 142 615 90 641 0" />
+		</svg>
+		<svg class="vague-pc ix-pc-bas" viewBox="0 0 1512 200" preserveAspectRatio="none" fill="none">
+			<path class="turquoise" d="M755 200C780 173 815 160 853 160C895 160 937 176 977 200" />
+			<path class="turquoise" d="M1245 200C1264 176 1272 152 1289 128C1325 72 1375 42 1430 42C1460 42 1487 48 1512 60" />
+		</svg>
+	</div>
 	<?php render('partials/vague', true, ['forme' => 1, 'classe' => 'turquoise ix-vague1']) ?>
 	<?php render('partials/vague', true, ['forme' => 2, 'classe' => 'rose ix-vague2']) ?>
 	<span class="deco rond rose ix-rond1"></span>
 	<span class="deco rond rose ix-rond2"></span>
 	<?php render('partials/vague', true, ['forme' => 2, 'classe' => 'rose ix-vague3']) ?>
 	<?php render('partials/vague', true, ['forme' => 3, 'classe' => 'turquoise ix-vague4']) ?>
-	<h1 class="blue bricolage-grotesque">L'actualité</h1>
+	<h1 class="blue bricolage-grotesque rond-titre">L'actualité</h1>
 	<div class="students__liste">
+	<span class="rond rond-pc rose ix-pc-rond4"></span>
+	<span class="rond rond-pc turquoise ix-pc-rond5"></span>
 	<?php foreach ($projects as $project) { ?>
 		<?php $m = $project['membres'][0] ?? []; ?>
-		<div class="student <?= ($m['specialite_id'] ?? null) == 1 ? 'student--cra' : (($m['specialite_id'] ?? null) == 2 ? 'student--dev' : 'student--mark') ?>">
+		<div class="student <?= ($m['specialite_id'] ?? null) == 1 ? 'student--cra' : (($m['specialite_id'] ?? null) == 3 ? 'student--dev' : 'student--mark') ?>">
 			<div class="student__img">
 				<img src="/assets/<?= $project['image'] ?>" onerror="this.src='/assets/img/projet-defaut.svg'" alt="">
 			</div>
@@ -125,7 +139,9 @@
 				</div>
 				<p class="manrope"><?= $project['date_projet'] ?></p>
 				<p class="manrope"><?= htmlspecialchars($project['accroche'] ?? '') ?></p>
-				<a class="manrope" href="<?= htmlspecialchars($project['lien_portfolio'] ?? '') ?>">Lien Portfolio</a>
+				<?php if ($project['lien_portfolio']) { ?>
+					<a class="manrope student__lien" href="<?= htmlspecialchars($project['lien_portfolio']) ?>" target="_blank">Lien Portfolio <ion-icon name="open-outline"></ion-icon></a>
+				<?php } ?>
 			</div>
 		</div>
 	<?php } ?>

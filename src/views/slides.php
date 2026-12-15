@@ -1,5 +1,21 @@
 <?php ob_start() ?>
 
+<div class="decos-pc">
+	<svg class="vague-pc sl-pc-haut" viewBox="0 0 1091 278" preserveAspectRatio="none" fill="none">
+		<path class="rose" d="M0 226C169 277 138 75 228 30C329 -21 420 147 528 0" />
+		<path class="turquoise" d="M510 0C603 168 726 -2 826 52C846 63 865 84 875 105C889 135 893 167 906 197C941 278 1018 288 1091 260" />
+	</svg>
+	<svg class="vague-pc sl-pc-bas" viewBox="0 0 1091 100" preserveAspectRatio="none" fill="none">
+		<path class="turquoise" d="M0 6C209 204 324 -121 556 100" />
+	</svg>
+	<span class="rond rond-pc rose sl-pc-rond1"></span>
+	<span class="rond rond-pc turquoise sl-pc-rond2"></span>
+	<span class="rond rond-pc rose sl-pc-rond3"></span>
+	<span class="rond rond-pc turquoise sl-pc-rond4"></span>
+	<span class="rond rond-pc bleu sl-pc-rond5"></span>
+	<span class="rond rond-pc rose sl-pc-rond6"></span>
+</div>
+
 <section class="slides <?= $historique ? 'voir-historique' : '' ?>">
 	<div class="bloc-slides">
 		<?php render('partials/vague', true, ['forme' => 1, 'classe' => 'rose sl-vague1']) ?>
