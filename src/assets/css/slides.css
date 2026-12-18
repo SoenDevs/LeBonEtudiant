@@ -53,6 +53,7 @@ body {
 
 .bloc-historique {
 	display: none;
+	scroll-margin-top: 10rem; /* laisse voir le header après une suppression */
 }
 
 .voir-historique .bloc-slides {
@@ -297,6 +298,28 @@ body {
 	display: grid;
 	justify-items: end;
 	gap: 0.5rem;
+}
+
+.retirer {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.retirer button {
+	display: flex;
+	padding: 0.4rem;
+	border: 0;
+	border-radius: 6px;
+	background: #F7C6DE;
+	color: var(--pink);
+	font-size: 1.1rem;
+	cursor: pointer;
+}
+
+.retirer button:hover {
+	background: var(--pink);
+	color: white;
 }
 
 .mail {

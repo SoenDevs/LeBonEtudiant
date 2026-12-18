@@ -32,14 +32,14 @@
 					<img src="../assets/<?= $fiche['photo'] ?>" onerror="this.src='/assets/img/profil-defaut.svg'" alt="">
 					<div class="cvtech__infos">
 						<div>
-							<p class="manrope"><?= $fiche['prenom'] . ' ' . $fiche['nom'] ?></p>
+							<p class="manrope"><?= htmlspecialchars($fiche['prenom'] . ' ' . $fiche['nom']) ?></p>
 							<div class="manrope cvtech__year"><?= $fiche['niveau'] ?></div>
 						</div>
 						<div>
 							<div class="manrope cvtech__spe" style="background-color: <?= $fiche['specialite_couleur'] ?>;"><?= $fiche['specialite_nom'] == "Développement Web" ? "Développeur" : ($fiche['specialite_nom'] == "Marketing Digital" ? "Marketing" : "Designer") ?></div>
 							<div class="manrope cvtech__<?= $fiche['statut'] ?>"><?= ucfirst(str_replace("_", " ", $fiche['statut'])) ?></div>
 						</div>
-						<p class="manrope"><?= $fiche['accroche'] ?></p>
+						<p class="manrope"><?= htmlspecialchars($fiche['accroche'] ?? '') ?></p>
 					</div>
 				</div>
 			</a>

@@ -160,7 +160,7 @@
 	</div>
 
 	<div class="contenu bloc-projets">
-		<h2><?= $moi ? 'Mes projets' : 'Ses projets' ?></h2>
+		<h2 class="bricolage-grotesque rond-titre"><?= $moi ? 'Mes projets' : 'Ses projets' ?></h2>
 		<div class="mini-projets">
 			<span class="rond rond-pc rose pr-pc-rond3"></span>
 			<?php foreach ($projets as $p) { ?>

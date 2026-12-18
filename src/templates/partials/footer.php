@@ -24,10 +24,10 @@
 	<div class="footer__colonne">
 		<p class="footer__titre">Réseaux Sociaux</p>
 		<div class="footer__reseaux">
-			<a href="#" aria-label="Instagram"><ion-icon name="logo-instagram"></ion-icon></a>
-			<a href="#" aria-label="TikTok"><ion-icon name="logo-tiktok"></ion-icon></a>
-			<a href="#" aria-label="Facebook"><ion-icon name="logo-facebook"></ion-icon></a>
-			<a href="#" aria-label="YouTube"><ion-icon name="logo-youtube"></ion-icon></a>
+			<a href="https://www.instagram.com/lamanuformation/" target="_blank" aria-label="Instagram"><ion-icon name="logo-instagram"></ion-icon></a>
+			<a href="https://www.tiktok.com/@lamanuformation" target="_blank" aria-label="TikTok"><ion-icon name="logo-tiktok"></ion-icon></a>
+			<a href="https://www.facebook.com/LaManuFormation/" target="_blank" aria-label="Facebook"><ion-icon name="logo-facebook"></ion-icon></a>
+			<a href="https://www.youtube.com/channel/UCEs8-w_WXp1gVBLjZIVRJKw" target="_blank" aria-label="YouTube"><ion-icon name="logo-youtube"></ion-icon></a>
 		</div>
 		<p>© <?= date('Y') ?> LeBonÉtudiant</p>
 		<p class="footer__credits">

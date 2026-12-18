@@ -20,6 +20,13 @@ if (isset($_POST['coeur'])) {
 	redirectTo("/profil?id=$id");
 }
 
+// Retirer une personne de l'historique
+if (isset($_POST['retirer'])) {
+	$id = $_POST['id'];
+	setcookie("garde[$id]", '', time() - 3600, '/');
+	redirectTo('/slides?historique' . (isset($_GET['tout']) ? '&tout' : '') . '#historique');
+}
+
 if (isset($_POST['recommencer'])) {
 	foreach ($_COOKIE['vu'] ?? [] as $id => $valeur) {
 		setcookie("vu[$id]", '', time() - 3600, '/');
