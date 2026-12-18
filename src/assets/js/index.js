@@ -13,15 +13,12 @@ const cases = wizardPopup.querySelectorAll('input[type="checkbox"]');
 
 let currentStep = 0;
 
-// Affiche l'étape en cours, la barre et les bons boutons
 function afficherEtape() {
     wizardSteps.forEach((step, i) => step.classList.toggle('active', i === currentStep));
     wizardProgress.style.width = (currentStep * 33.33) + '%';
 
-    // Vague turquoise à l'étape 2, rose aux autres (sur tel)
     wizardVague.classList.toggle('popup__vague--turquoise', currentStep === 1);
 
-    // Pas de "Précédent" sur la première question
     wizardPrev.style.display = currentStep === 0 ? 'none' : '';
 
     if (currentStep === wizardSteps.length - 1) {
@@ -38,13 +35,11 @@ function resetWizard() {
     afficherEtape();
 }
 
-// Valeur cochée pour une question ('' si rien n'est coché)
 function valeur(nom) {
     const coche = wizardPopup.querySelector(`input[name="${nom}"]:checked`);
     return coche ? coche.value : '';
 }
 
-// Une seule réponse par question : cocher une case décoche les autres
 cases.forEach(checkbox => {
     checkbox.addEventListener('change', () => {
         if (!checkbox.checked) return;
@@ -87,8 +82,8 @@ wizardNext.addEventListener('click', () => {
     if (currentStep < wizardSteps.length - 1) {
         currentStep++;
         afficherEtape();
-    } else {
-        // Dernière question : on lance la recherche sur la CVthèque
+    }
+    else {
         wizardNext.disabled = true;
         wizardProgress.style.width = '100%';
         setTimeout(() => {
