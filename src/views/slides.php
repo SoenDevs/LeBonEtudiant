@@ -91,7 +91,7 @@
 		<?php } ?>
 	</div>
 
-	<div class="bloc-historique">
+	<div class="bloc-historique" id="historique">
 		<?php render('partials/vague', true, ['forme' => 2, 'classe' => 'turquoise hi-vague1']) ?>
 		<span class="deco rond rose hi-rond1"></span>
 		<span class="deco rond rose hi-rond2"></span>
@@ -121,7 +121,11 @@
 						</a>
 
 						<div class="droite">
-							<span class="niveau"><?= $et['niveau'] ?></span>
+							<form class="retirer" method="post">
+								<span class="niveau"><?= $et['niveau'] ?></span>
+								<input type="hidden" name="id" value="<?= $et['id'] ?>">
+								<button name="retirer" title="Retirer de l'historique" aria-label="Retirer <?= htmlspecialchars($et['prenom']) ?> de l'historique"><ion-icon name="trash-outline"></ion-icon></button>
+							</form>
 							<?php if ($et['email_public']) { ?>
 								<a class="mail" href="mailto:<?= htmlspecialchars($et['email']) ?>">Envoyer un mail</a>
 							<?php } else { ?>

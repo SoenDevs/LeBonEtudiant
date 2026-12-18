@@ -1,3 +1,9 @@
+# Taille maximum des images (2 Mo par défaut, trop peu pour une photo de tel)
+php_value upload_max_filesize 10M
+php_value post_max_size 100M
+# Envoi trop lourd : notre message s'affiche à la place de l'avertissement PHP
+php_flag display_startup_errors off
+
 RewriteEngine On
 RewriteRule ^assets/ - [L]
 RewriteRule ^(.*)$ router.php [L,QSA]

@@ -78,14 +78,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 	}
 
 	$photo = $fiche['photo'] ?? '';
-	if ($_FILES['photo']['error'] === 0) {
-		$infos = getimagesize($_FILES['photo']['tmp_name']);
-		if ($infos) {
-			$photo = 'img/etudiants/' . uniqid() . image_type_to_extension($infos[2]);
-			move_uploaded_file($_FILES['photo']['tmp_name'], 'assets/' . $photo);
-		} else {
-			$errors['photo'] = 'Le fichier doit être une image.';
-		}
+	try {
+		$photo = enregistrerImage($_FILES['photo'], 'etudiants', $photo);
+	} catch (Exception $e) {
+		$errors['photo'] = $e->getMessage();
 	}
 
 	try {

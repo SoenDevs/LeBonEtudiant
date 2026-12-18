@@ -70,26 +70,29 @@
 
 .cvtech__students {
     width: 100%;
-    height: auto;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 16px;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 0 12px;
 }
 
 .cvtech__student {
-    width: 175px;
-    height: 196px;
+    box-sizing: border-box;
+    height: 100%; /* toutes les cartes d'une ligne ont la même hauteur */
     padding: 8px 8px 12px 8px;
     border-radius: 10px;
     border: 2px solid var(--blue);
+    background: white;
 }
 
 .cvtech__student > img {
     width: 100%;
-    height: 50%;
+    display: block;
+    aspect-ratio: 1; /* photo carrée */
+    margin-bottom: 0.6rem;
     object-fit: cover;
+    object-position: center 20%; /* garde le visage, en haut de la photo */
     border-radius: 5px;
 }
 
@@ -98,16 +101,15 @@
     flex-direction: column;
     gap: 0.5rem;
     width: 100%;
-    height: 50%;
 }
 
 .cvtech__infos > div {
-    height: 25%;
     width: 100%;
     display: flex;
+    flex-wrap: wrap;
     justify-content: start;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.4rem;
 }
 
 .cvtech__infos > p {
@@ -125,8 +127,7 @@
 }
 
 .cvtech__year {
-    height: 85%;
-    width: 20%;
+    padding: 0.15rem 0.7rem;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -215,9 +216,9 @@
     }
 
     .cvtech__students {
-        display: grid;
         grid-template-columns: repeat(3, 1fr);
         gap: 24px;
+        padding: 0;
     }
 
     .cvtech__students > a {
@@ -225,11 +226,13 @@
     }
 
     .cvtech__student {
-        width: 100%;
-        height: 310px;
         padding: 14px 14px 18px 14px;
         border-radius: 14px;
-        box-sizing: border-box;
+    }
+
+    .cvtech__student > img {
+        margin-bottom: 1rem;
+        border-radius: 8px;
     }
 
     .cvtech__infos > div > p {
@@ -246,6 +249,19 @@
     .cvtech__en_discussion,
     .cvtech__occupe {
         font-size: 1rem;
+    }
+}
+
+/* Tablette et grands écrans : plus de colonnes */
+@media (min-width: 600px) and (max-width: 1023px) {
+    .cvtech__students {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (min-width: 1280px) {
+    .cvtech__students {
+        grid-template-columns: repeat(4, 1fr);
     }
 }
 
